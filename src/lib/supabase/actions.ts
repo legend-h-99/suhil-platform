@@ -7,7 +7,8 @@ export type ActionResult<T = null> =
   | { success: true; data: T }
   | { success: false; error: string };
 
-export async function fetchRows<T>(
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function fetchRows<T = any>(
   table: string,
   options?: {
     select?: string;

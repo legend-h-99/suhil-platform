@@ -7,19 +7,12 @@ import {
   Building2,
   Users,
   GraduationCap,
-  ClipboardList,
   DollarSign,
   Wrench,
   Shield,
-  BookOpen,
-  BarChart3,
-  Bot,
   CheckSquare,
-  FileText,
-  Database,
   LayoutDashboard,
   Handshake,
-  Award,
   Settings,
 } from "lucide-react";
 
@@ -39,47 +32,40 @@ const NAV_GROUPS: NavGroup[] = [
     label: "الرئيسية",
     items: [
       { title: "لوحة المعلومات", href: "/dashboard", icon: LayoutDashboard },
-      { title: "المهام", href: "/dashboard/tasks", icon: CheckSquare },
+      { title: "المهام والخطط", href: "/tasks", icon: CheckSquare },
     ],
   },
   {
     label: "الحوكمة والإدارة",
     items: [
-      { title: "الحوكمة والمجالس", href: "/dashboard/governance", icon: Building2 },
-      { title: "العمادة", href: "/dashboard/deanship", icon: Award },
+      { title: "الحوكمة والمجالس", href: "/governance", icon: Building2 },
     ],
   },
   {
     label: "شؤون التدريب",
     items: [
-      { title: "شؤون المدربين", href: "/dashboard/trainers", icon: Users },
-      { title: "شؤون المتدربين", href: "/dashboard/trainees", icon: GraduationCap },
-      { title: "القبول والتسجيل", href: "/dashboard/admissions", icon: ClipboardList },
-      { title: "التدريب التعاوني", href: "/dashboard/coop-training", icon: Handshake },
+      { title: "شؤون المدربين", href: "/hr", icon: Users },
+      { title: "القبول والمتدربين", href: "/admissions", icon: GraduationCap },
+      { title: "التدريب التعاوني", href: "/coop-training", icon: Handshake },
     ],
   },
   {
     label: "الخدمات المساندة",
     items: [
-      { title: "الشؤون المالية", href: "/dashboard/finance", icon: DollarSign },
-      { title: "الشؤون الإدارية", href: "/dashboard/admin-affairs", icon: FileText },
-      { title: "الخدمات العامة", href: "/dashboard/general-services", icon: Wrench },
+      { title: "الشؤون المالية", href: "/finance", icon: DollarSign },
+      { title: "الخدمات العامة", href: "/services", icon: Wrench },
     ],
   },
   {
     label: "الجودة والتقارير",
     items: [
-      { title: "الجودة", href: "/dashboard/quality", icon: Shield },
-      { title: "البحث والابتكار", href: "/dashboard/research", icon: BookOpen },
-      { title: "التقارير", href: "/dashboard/reports", icon: BarChart3 },
+      { title: "الجودة والبحث", href: "/quality", icon: Shield },
     ],
   },
   {
     label: "النظام",
     items: [
-      { title: "الذكاء الاصطناعي", href: "/dashboard/ai", icon: Bot },
-      { title: "البيانات", href: "/dashboard/data", icon: Database },
-      { title: "الإعدادات", href: "/dashboard/settings", icon: Settings },
+      { title: "الإعدادات", href: "/settings", icon: Settings },
     ],
   },
 ];
