@@ -1,53 +1,21 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import {
-  CheckSquare,
-  Clock,
-  FileText,
-  Users,
   Building2,
+  Users,
+  GraduationCap,
   DollarSign,
   Wrench,
-  GraduationCap,
+  FileText,
+  Handshake,
+  CheckSquare,
+  Bot,
 } from "lucide-react";
 import Link from "next/link";
+import { KPICards } from "@/components/dashboard/kpi-cards";
+import { RecentActivity } from "@/components/dashboard/recent-activity";
+import { SystemHealth } from "@/components/dashboard/system-health";
 
 export const dynamic = "force-dynamic";
-
-const stats = [
-  {
-    title: "المهام النشطة",
-    value: "—",
-    icon: CheckSquare,
-    description: "عند الاتصال بقاعدة البيانات",
-    href: "/tasks",
-    color: "text-blue-600",
-  },
-  {
-    title: "طلبات الاعتماد",
-    value: "—",
-    icon: Clock,
-    description: "عند الاتصال بقاعدة البيانات",
-    href: "/tasks",
-    color: "text-orange-600",
-  },
-  {
-    title: "الخطط التشغيلية",
-    value: "—",
-    icon: FileText,
-    description: "عند الاتصال بقاعدة البيانات",
-    href: "/tasks",
-    color: "text-green-600",
-  },
-  {
-    title: "المتدربون",
-    value: "—",
-    icon: Users,
-    description: "عند الاتصال بقاعدة البيانات",
-    href: "/admissions",
-    color: "text-purple-600",
-  },
-];
 
 const quickLinks = [
   { title: "الحوكمة والمجالس", href: "/governance", icon: Building2, desc: "المجالس، الاجتماعات، القرارات" },
@@ -56,6 +24,9 @@ const quickLinks = [
   { title: "الشؤون المالية", href: "/finance", icon: DollarSign, desc: "الميزانيات، المشتريات" },
   { title: "الخدمات العامة", href: "/services", icon: Wrench, desc: "الصيانة، الأمن، العيادة" },
   { title: "الجودة والبحث", href: "/quality", icon: FileText, desc: "المعايير، البحوث، الابتكار" },
+  { title: "التدريب التعاوني", href: "/coop-training", icon: Handshake, desc: "الشركات، المتدربون" },
+  { title: "المهام والخطط", href: "/tasks", icon: CheckSquare, desc: "المهام، الخطط التشغيلية" },
+  { title: "المساعد الذكي", href: "/chat", icon: Bot, desc: "استفسارات وإرشادات ذكية" },
 ];
 
 export default function DashboardPage() {
@@ -68,27 +39,10 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <Link key={stat.title} href={stat.href}>
-            <Card className="hover:bg-muted/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  {stat.title}
-                </CardTitle>
-                <stat.icon className={`h-4 w-4 ${stat.color}`} />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <p className="text-xs text-muted-foreground">
-                  {stat.description}
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      {/* KPI Cards — fetches from /api/analytics */}
+      <KPICards language="ar" />
 
+      {/* Quick Links Grid */}
       <div>
         <h3 className="text-lg font-semibold mb-3">الوصول السريع</h3>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -110,34 +64,10 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Activity + System Health Row */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">آخر الأنشطة</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span>لا توجد أنشطة حالياً</span>
-                <Badge variant="outline">قريباً</Badge>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">إشعارات مهمة</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span>لا توجد إشعارات</span>
-                <Badge variant="outline">قريباً</Badge>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <RecentActivity language="ar" />
+        <SystemHealth language="ar" />
       </div>
     </div>
   );
