@@ -96,17 +96,40 @@ export default function ChatPage() {
         <CardContent className="flex-1 overflow-y-auto p-4 space-y-4" ref={scrollRef}>
           {messages.length === 0 && (
             <div className="flex items-center justify-center h-full">
-              <div className="text-center text-muted-foreground space-y-2">
-                <Bot className="h-12 w-12 mx-auto opacity-50" />
-                <p className="text-sm">
+              <div className="text-center text-muted-foreground space-y-3">
+                <Bot className="h-14 w-14 mx-auto opacity-40" />
+                <p className="text-base font-medium">
                   {language === "ar"
-                    ? "مرحباً! كيف يمكنني مساعدتك اليوم؟"
-                    : "Hello! How can I help you today?"}
+                    ? "مرحباً! أنا مساعدك الذكي في سهيل ٢ 🎓"
+                    : "Hello! I'm your Suhil 2 AI Assistant 🎓"}
                 </p>
-                <div className="flex flex-wrap gap-2 justify-center mt-4">
+                <p className="text-xs text-muted-foreground">
+                  {language === "ar"
+                    ? "اسألني عن المتدربين، المدربين، الأقسام، الميزانية، الجودة وأكثر..."
+                    : "Ask me about trainees, trainers, departments, budget, quality and more..."}
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center mt-4 max-w-md mx-auto">
                   {(language === "ar"
-                    ? ["ما هي إجراءات طلب الإجازة؟", "كم عدد المتدربين؟", "حالة الميزانية"]
-                    : ["Leave request process?", "Trainee count?", "Budget status"]
+                    ? [
+                        "📊 كم عدد المتدربين؟",
+                        "👨‍🏫 المدربين",
+                        "🏛️ الأقسام التدريبية",
+                        "📚 التخصصات المتاحة",
+                        "💰 حالة الميزانية",
+                        "🏅 معايير الجودة",
+                        "✅ المهام",
+                        "🎓 القبول",
+                      ]
+                    : [
+                        "📊 How many trainees?",
+                        "👨‍🏫 Trainers",
+                        "🏛️ Departments",
+                        "📚 Specializations",
+                        "💰 Budget status",
+                        "🏅 Quality standards",
+                        "✅ Tasks",
+                        "🎓 Admissions",
+                      ]
                   ).map((q) => (
                     <Button
                       key={q}

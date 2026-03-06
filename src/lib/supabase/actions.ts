@@ -77,12 +77,10 @@ function getMockData(table: string): any[] {
       specialization: { name_ar: t.program_ar }, current_gpa: t.gpa,
       academic_status: t.status_ar === "منتظم" ? "active" : t.status_ar,
     })),
-    specializations: [
-      { id: "sp-1", name_ar: "تقنية المعلومات", code: "IT", department: "قسم تقنية المعلومات", max_capacity: 120, is_active: true },
-      { id: "sp-2", name_ar: "الشبكات", code: "NET", department: "قسم تقنية المعلومات", max_capacity: 80, is_active: true },
-      { id: "sp-3", name_ar: "الإدارة المكتبية", code: "OA", department: "قسم العلوم الإدارية", max_capacity: 60, is_active: true },
-      { id: "sp-4", name_ar: "المحاسبة", code: "ACC", department: "قسم العلوم الإدارية", max_capacity: 60, is_active: true },
-    ],
+    specializations: mock.MOCK_SPECIALIZATIONS.map((s: Record<string, unknown>) => ({
+      ...s, name_ar: s.name_ar, code: s.code, department: s.dept_ar,
+      max_capacity: s.capacity, is_active: true,
+    })),
 
     // ── Finance ────────────────────────────────────────────────
     budgets: mock.MOCK_BUDGETS.map((b: Record<string, unknown>) => ({
