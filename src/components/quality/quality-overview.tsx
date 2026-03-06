@@ -30,6 +30,36 @@ interface StandardData {
   status_ar: string;
 }
 
+/* ── Custom Y-axis tick: truncate long Arabic names ──────── */
+const MAX_LABEL_CHARS = 16;
+
+function TruncatedTick({
+  x,
+  y,
+  payload,
+}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
+any) {
+  const fullName: string = payload?.value ?? "";
+  const display =
+    fullName.length > MAX_LABEL_CHARS
+      ? fullName.slice(0, MAX_LABEL_CHARS) + "…"
+      : fullName;
+
+  return (
+    <text
+      x={x}
+      y={y}
+      dy={4}
+      textAnchor="end"
+      fill="#555"
+      fontSize={11}
+      fontWeight={400}
+    >
+      {display}
+    </text>
+  );
+}
+
 export function QualityOverview({
   kpis,
   standards,
@@ -47,8 +77,7 @@ export function QualityOverview({
   ];
 
   const chartData = standards.map((s) => ({
-    name: s.name_ar.length > 15 ? s.name_ar.substring(0, 15) + "..." : s.name_ar,
-    fullName: s.name_ar,
+    name: s.name_ar,
     score: s.score,
     status: s.status_ar,
   }));
@@ -80,23 +109,28 @@ export function QualityOverview({
           <CardTitle>نتائج تقييم معايير الجودة (NCAAA)</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={chartData} layout="vertical">
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart
+              data={chartData}
+              layout="vertical"
+              margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+            >
               <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12 }} />
               <YAxis
                 type="category"
                 dataKey="name"
-                tick={{ fontSize: 11 }}
-                width={140}
+                tick={<TruncatedTick />}
+                width={130}
               />
               <Tooltip
                 contentStyle={{ direction: "rtl", textAlign: "right" }}
-                formatter={(value, _name, props) => [
+                formatter={(value: number, _name: string, props: any) => [
                   `${value}% — ${props.payload.status}`,
-                  props.payload.fullName,
+                  props.payload.name,
                 ]}
+                labelFormatter={(label: string) => label}
               />
-              <Bar dataKey="score" barSize={20} radius={[0, 4, 4, 0]}>
+              <Bar dataKey="score" barSize={24} radius={[0, 4, 4, 0]}>
                 {chartData.map((entry, index) => (
                   <Cell key={index} fill={getBarColor(entry.score)} />
                 ))}
