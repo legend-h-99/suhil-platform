@@ -37,13 +37,18 @@ export function RecentActivity({ language = "ar" }: RecentActivityProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Fetch recent activities — placeholder for now
-    // In production, this would call /api/analytics/activity
-    const timer = setTimeout(() => {
-      setActivities([]);
+    import("@/lib/mock/data").then(({ MOCK_ACTIVITIES }) => {
+      setActivities(
+        MOCK_ACTIVITIES.map((a) => ({
+          id: a.id,
+          type: a.type as Activity["type"],
+          title_ar: a.title_ar,
+          title_en: a.title_en,
+          timestamp: a.timestamp,
+        }))
+      );
       setLoading(false);
-    }, 500);
-    return () => clearTimeout(timer);
+    });
   }, []);
 
   return (

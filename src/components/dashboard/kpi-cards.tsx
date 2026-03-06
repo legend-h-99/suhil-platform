@@ -56,10 +56,16 @@ export function KPICards({ language = "ar" }: KPICardsProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Try API first, fall back to mock data
     fetch("/api/analytics")
       .then((r) => r.json())
       .then((data) => setKpis(data.kpis ?? []))
-      .catch(() => {})
+      .catch(() => {
+        // Use mock data when API is unavailable
+        import("@/lib/mock/data").then(({ MOCK_KPIS }) => {
+          setKpis(MOCK_KPIS as KPI[]);
+        });
+      })
       .finally(() => setLoading(false));
   }, []);
 

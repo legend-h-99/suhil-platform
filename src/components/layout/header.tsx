@@ -1,8 +1,8 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,27 +13,26 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Bell, Globe, LogOut, Settings, User } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { useMockAuth } from "@/lib/mock";
 
-interface HeaderProps {
-  userName?: string;
-  userRole?: string;
-}
-
-export function Header({ userName, userRole }: HeaderProps) {
+export function Header() {
   const router = useRouter();
-  const supabase = createClient();
   const { locale, t, toggleLocale } = useI18n();
+  const { user, logout } = useMockAuth();
 
-  const displayName = userName ?? (locale === "ar" ? "مستخدم" : "User");
-  const displayRole = userRole ?? (locale === "ar" ? "موظف" : "Staff");
+  const displayName = user
+    ? (locale === "ar" ? user.name_ar : user.name_en)
+    : (locale === "ar" ? "مستخدم" : "User");
+  const displayRole = user
+    ? (locale === "ar" ? user.role_ar : user.role_en)
+    : (locale === "ar" ? "موظف" : "Staff");
 
-  async function handleLogout() {
-    await supabase.auth.signOut();
+  function handleLogout() {
+    logout();
     router.push("/login");
-    router.refresh();
   }
 
-  const initials = displayName
+  const initials = user?.avatar_initials ?? displayName
     .split(" ")
     .map((n) => n[0])
     .join("")
