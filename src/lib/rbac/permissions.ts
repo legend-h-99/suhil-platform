@@ -131,7 +131,8 @@ export type Ability =
   | "add_research"
   | "edit_research"
   | "manage_maintenance"
-  | "manage_governance";
+  | "manage_governance"
+  | "add_report";
 
 export const ROLE_ABILITIES: Record<string, Ability[]> = {
   college_dean: [
@@ -140,20 +141,20 @@ export const ROLE_ABILITIES: Record<string, Ability[]> = {
     "add_purchase_order", "edit_purchase_order",
     "add_trainee", "edit_trainee", "add_trainer", "edit_trainer",
     "add_section", "edit_section", "add_research", "edit_research",
-    "manage_maintenance", "manage_governance",
+    "manage_maintenance", "manage_governance", "add_report",
   ],
   vice_dean_trainees: [
     "add_task", "edit_task", "approve_leave",
-    "add_trainee", "edit_trainee",
+    "add_trainee", "edit_trainee", "add_report",
   ],
   vice_dean_training: [
     "add_task", "edit_task", "approve_leave",
-    "add_trainer", "edit_trainer", "add_section", "edit_section",
+    "add_trainer", "edit_trainer", "add_section", "edit_section", "add_report",
   ],
   vice_dean_quality: [
     "add_task", "edit_task", "approve_leave", "approve_budget",
     "add_purchase_order", "edit_purchase_order",
-    "add_research", "edit_research", "manage_maintenance",
+    "add_research", "edit_research", "manage_maintenance", "add_report",
   ],
   council_secretary: [
     "add_meeting", "edit_meeting", "manage_governance",
@@ -161,7 +162,7 @@ export const ROLE_ABILITIES: Record<string, Ability[]> = {
   ],
   department_head: [
     "add_task", "edit_task", "add_section", "edit_section",
-    "edit_trainer",
+    "edit_trainer", "add_report",
   ],
   trainer: [
     "edit_task",

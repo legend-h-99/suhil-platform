@@ -1,17 +1,30 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/shared/page-header";
 import { Bot, Send, User, Globe } from "lucide-react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
 }
+
+/** Quick-access suggestions mapped to route prefixes for RBAC filtering */
+const SUGGESTIONS: { ar: string; en: string; routes: string[] }[] = [
+  { ar: "📊 كم عدد المتدربين؟", en: "📊 How many trainees?", routes: ["/admissions", "/coop-training"] },
+  { ar: "👨‍🏫 المدربين", en: "👨‍🏫 Trainers", routes: ["/hr"] },
+  { ar: "🏛️ الأقسام التدريبية", en: "🏛️ Departments", routes: ["/training-sections", "/hr"] },
+  { ar: "📚 التخصصات المتاحة", en: "📚 Specializations", routes: ["/training-sections", "/admissions"] },
+  { ar: "💰 حالة الميزانية", en: "💰 Budget status", routes: ["/finance"] },
+  { ar: "🏅 معايير الجودة", en: "🏅 Quality standards", routes: ["/quality"] },
+  { ar: "✅ المهام", en: "✅ Tasks", routes: ["/tasks"] },
+  { ar: "🎓 القبول", en: "🎓 Admissions", routes: ["/admissions"] },
+];
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -20,6 +33,13 @@ export default function ChatPage() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [language, setLanguage] = useState<"ar" | "en">("ar");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { canVisit, roleKey } = useRBAC();
+
+  /** Filter quick-access suggestions by what the user's role can access */
+  const filteredSuggestions = useMemo(
+    () => SUGGESTIONS.filter((s) => s.routes.some((r) => canVisit(r))),
+    [canVisit],
+  );
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -37,7 +57,7 @@ export default function ChatPage() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, sessionId, language }),
+        body: JSON.stringify({ message: text, sessionId, language, roleKey }),
       });
       const data = await res.json();
 
@@ -109,40 +129,20 @@ export default function ChatPage() {
                     : "Ask me about trainees, trainers, departments, budget, quality and more..."}
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center mt-4 max-w-md mx-auto">
-                  {(language === "ar"
-                    ? [
-                        "📊 كم عدد المتدربين؟",
-                        "👨‍🏫 المدربين",
-                        "🏛️ الأقسام التدريبية",
-                        "📚 التخصصات المتاحة",
-                        "💰 حالة الميزانية",
-                        "🏅 معايير الجودة",
-                        "✅ المهام",
-                        "🎓 القبول",
-                      ]
-                    : [
-                        "📊 How many trainees?",
-                        "👨‍🏫 Trainers",
-                        "🏛️ Departments",
-                        "📚 Specializations",
-                        "💰 Budget status",
-                        "🏅 Quality standards",
-                        "✅ Tasks",
-                        "🎓 Admissions",
-                      ]
-                  ).map((q) => (
-                    <Button
-                      key={q}
-                      variant="outline"
-                      size="sm"
-                      className="text-xs"
-                      onClick={() => {
-                        setInput(q);
-                      }}
-                    >
-                      {q}
-                    </Button>
-                  ))}
+                  {filteredSuggestions.map((s) => {
+                    const label = language === "ar" ? s.ar : s.en;
+                    return (
+                      <Button
+                        key={label}
+                        variant="outline"
+                        size="sm"
+                        className="text-xs"
+                        onClick={() => setInput(label)}
+                      >
+                        {label}
+                      </Button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

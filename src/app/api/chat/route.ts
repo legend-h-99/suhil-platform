@@ -21,8 +21,60 @@ import {
   MOCK_QUALITY_KPIS,
 } from "@/lib/mock/data";
 
+// ─── Chat topic categories for RBAC filtering ──────────
+type ChatTopic =
+  | "general"     // greetings, help, KPIs — always allowed
+  | "trainees"    // trainee stats
+  | "trainers"    // trainer info
+  | "departments" // department info
+  | "specializations"
+  | "budget"      // finance / budget
+  | "quality"     // quality / NCAAA / research
+  | "tasks"       // tasks & plans
+  | "leave"       // leave requests
+  | "admissions"  // admissions / enrollment
+  | "coop"        // cooperative training
+  | "maintenance" // maintenance / services
+  | "sections"    // training sections / schedules
+  | "reports"     // reports
+  | "research";   // research & innovation
+
+/** Which topics each role can query in the chat */
+const ROLE_CHAT_TOPICS: Record<string, ChatTopic[]> = {
+  college_dean: [
+    "general", "trainees", "trainers", "departments", "specializations",
+    "budget", "quality", "tasks", "leave", "admissions", "coop",
+    "maintenance", "sections", "reports", "research",
+  ],
+  vice_dean_trainees: [
+    "general", "trainees", "admissions", "coop", "tasks", "leave",
+  ],
+  vice_dean_training: [
+    "general", "trainers", "departments", "sections", "specializations", "tasks", "leave",
+  ],
+  vice_dean_quality: [
+    "general", "quality", "research", "budget", "tasks", "leave", "maintenance", "reports",
+  ],
+  council_secretary: [
+    "general", "tasks",
+  ],
+  department_head: [
+    "general", "trainers", "trainees", "sections", "specializations", "tasks",
+  ],
+  trainer: [
+    "general", "sections", "tasks",
+  ],
+  finance_head: [
+    "general", "budget", "tasks", "reports",
+  ],
+  registrar: [
+    "general", "trainees", "admissions", "tasks",
+  ],
+};
+
 // ─── Intent patterns ────────────────────────────────────
 interface IntentRule {
+  topic: ChatTopic;
   patterns: RegExp[];
   handler: (lang: "ar" | "en") => string;
 }
@@ -30,6 +82,7 @@ interface IntentRule {
 const INTENT_RULES: IntentRule[] = [
   // ── Greetings ──
   {
+    topic: "general",
     patterns: [/مرحبا|السلام|هلا|أهلا|صباح|مساء/i, /hello|hi|hey|good morning/i],
     handler: (lang) =>
       lang === "ar"
@@ -39,6 +92,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Trainee count & stats ──
   {
+    topic: "trainees",
     patterns: [/كم.*متدرب|عدد.*متدرب|إحصائ.*متدرب|المتدربين|المتدربون/i, /how many.*trainee|trainee.*count|trainee.*stat/i],
     handler: (lang) => {
       const total = MOCK_TRAINEES.length;
@@ -75,6 +129,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Trainer info ──
   {
+    topic: "trainers",
     patterns: [/كم.*مدرب|عدد.*مدرب|المدربين|المدربون|هيئة.*تدريب/i, /how many.*trainer|trainer.*count|instructor|faculty/i],
     handler: (lang) => {
       const total = MOCK_TRAINERS.length;
@@ -106,6 +161,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Departments ──
   {
+    topic: "departments",
     patterns: [/أقسام|الأقسام|قسم/i, /department/i],
     handler: (lang) => {
       const list = MOCK_DEPARTMENTS.map((d) =>
@@ -122,6 +178,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Specializations ──
   {
+    topic: "specializations",
     patterns: [/تخصص|التخصصات|البرامج.*التدريب/i, /specializ|program|major/i],
     handler: (lang) => {
       const list = MOCK_SPECIALIZATIONS.map((s) =>
@@ -140,6 +197,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Budget / Finance ──
   {
+    topic: "budget",
     patterns: [/ميزاني|مالي|المصروف|الصرف|المبلغ|حالة.*مال/i, /budget|financ|spend|expens/i],
     handler: (lang) => {
       const fmt = (n: number) => n.toLocaleString("ar-SA");
@@ -159,6 +217,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Quality / NCAAA ──
   {
+    topic: "quality",
     patterns: [/جود|معيار|معايير|اعتماد|NCAAA|تقييم.*جود/i, /quality|standard|accredit|NCAAA/i],
     handler: (lang) => {
       const avgScore = Math.round(MOCK_STANDARDS.reduce((s, st) => s + st.score, 0) / MOCK_STANDARDS.length);
@@ -179,6 +238,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Tasks ──
   {
+    topic: "tasks",
     patterns: [/مهام|المهام|مهمة|حالة.*مهام/i, /task|to.?do/i],
     handler: (lang) => {
       const total = MOCK_TASKS.length;
@@ -209,6 +269,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Leave requests ──
   {
+    topic: "leave",
     patterns: [/إجاز|الإجازات|طلب.*إجاز|إجراء.*إجاز/i, /leave|vacation|time.?off/i],
     handler: (lang) => {
       const pending = MOCK_LEAVE_REQUESTS.filter((l) => l.status_ar === "معلق").length;
@@ -231,6 +292,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Admissions ──
   {
+    topic: "admissions",
     patterns: [/قبول|التسجيل|طلب.*قبول|التحاق|شروط.*قبول/i, /admiss|enroll|apply|applicat/i],
     handler: (lang) => {
       const accepted = MOCK_APPLICATIONS.filter((a) => a.status_ar === "مقبول").length;
@@ -262,6 +324,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Coop Training ──
   {
+    topic: "coop",
     patterns: [/تعاون|التدريب.*التعاون|الشركات|التدريب.*الميدان/i, /coop|cooperat|partner.*compan|field.*train/i],
     handler: (lang) => {
       const totalTrainees = MOCK_COMPANIES.reduce((s, c) => s + c.trainees, 0);
@@ -285,6 +348,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Plans ──
   {
+    topic: "tasks",
     patterns: [/خط.*تشغيل|الخطط|خطة/i, /plan|operational/i],
     handler: (lang) => {
       const list = MOCK_PLANS.map((p) =>
@@ -301,6 +365,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Maintenance ──
   {
+    topic: "maintenance",
     patterns: [/صيانة|طلب.*صيانة|خدمات.*عام/i, /mainten|service.*request|facilit/i],
     handler: (lang) => {
       const list = MOCK_MAINTENANCE.map((m) =>
@@ -317,6 +382,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Training Sections / Schedules ──
   {
+    topic: "sections",
     patterns: [/شعب|الشعب|جدول.*تدريب|الجداول|شعبة|المقرر/i, /section|schedule|class|timetable/i],
     handler: (lang) => {
       const total = MOCK_TRAINING_SECTIONS.length;
@@ -345,6 +411,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Reports ──
   {
+    topic: "reports",
     patterns: [/تقرير|التقارير|تقارير/i, /report/i],
     handler: (lang) => {
       const approved = MOCK_REPORTS.filter((r) => r.status_ar === "معتمد").length;
@@ -371,6 +438,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Research & Innovation (Enhanced) ──
   {
+    topic: "research",
     patterns: [/بحث|بحوث|مشروع.*بحث|ابتكار|مقترح/i, /research|innovat|proposal/i],
     handler: (lang) => {
       const activeResearch = MOCK_RESEARCH_PROJECTS.filter((r) => r.status_ar === "قيد التنفيذ").length;
@@ -403,6 +471,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── KPIs / Dashboard ──
   {
+    topic: "general",
     patterns: [/مؤشر|KPI|لوحة.*معلومات|إحصائ.*عام|ملخص/i, /KPI|dashboard|overview|summary|stat/i],
     handler: (lang) => {
       const list = MOCK_KPIS.map((k) => {
@@ -421,6 +490,7 @@ const INTENT_RULES: IntentRule[] = [
 
   // ── Help / What can you do ──
   {
+    topic: "general",
     patterns: [/ماذا.*تستطيع|ما.*يمكنك|مساعد|كيف.*أستخدم|المساعد/i, /what can you|help|how.*use|capabilities/i],
     handler: (lang) =>
       lang === "ar"
@@ -457,10 +527,18 @@ const INTENT_RULES: IntentRule[] = [
   },
 ];
 
-function findResponse(message: string, language: "ar" | "en"): string {
+function findResponse(message: string, language: "ar" | "en", roleKey?: string): string {
+  const allowedTopics = roleKey ? (ROLE_CHAT_TOPICS[roleKey] ?? ROLE_CHAT_TOPICS.college_dean) : null;
+
   for (const rule of INTENT_RULES) {
     for (const pattern of rule.patterns) {
       if (pattern.test(message)) {
+        // If role filtering is active and topic is not allowed, deny access
+        if (allowedTopics && !allowedTopics.includes(rule.topic)) {
+          return language === "ar"
+            ? `🔒 عذراً، ليس لديك صلاحية للوصول إلى هذه المعلومات.\n\nيمكنك الاستفسار عن المواضيع المتاحة لدورك. اكتب «مساعدة» لمعرفة ما يمكنك الاستفسار عنه.`
+            : `🔒 Sorry, you don't have permission to access this information.\n\nYou can ask about topics available to your role. Type "help" to see what you can ask about.`;
+        }
         return rule.handler(language);
       }
     }
@@ -475,14 +553,14 @@ function findResponse(message: string, language: "ar" | "en"): string {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { message, sessionId, language = "ar" } = body;
+    const { message, sessionId, language = "ar", roleKey } = body;
 
     if (!message?.trim()) {
       return NextResponse.json({ error: "Message required" }, { status: 400 });
     }
 
-    // Generate intelligent response from mock data
-    const aiResponse = findResponse(message.trim(), language);
+    // Generate intelligent response from mock data (filtered by role)
+    const aiResponse = findResponse(message.trim(), language, roleKey);
 
     return NextResponse.json({
       sessionId: sessionId || `demo-${Date.now()}`,
