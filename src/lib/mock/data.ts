@@ -5,12 +5,12 @@
 
 // ─── Departments (أقسام تدريبية) ────────────────────────
 export const MOCK_DEPARTMENTS = [
-  { id: "dept-1", name_ar: "قسم تقنية الحاسب", name_en: "Computer Technology Dept.", head_ar: "م. خالد القحطاني", head_en: "Eng. Khalid Al-Qahtani", trainers: 8, trainees: 210, specializations: 3, status: "active" },
-  { id: "dept-2", name_ar: "قسم الشبكات وأمن المعلومات", name_en: "Networks & Cybersecurity Dept.", head_ar: "م. عبدالعزيز الشهري", head_en: "Eng. Abdulaziz Al-Shahri", trainers: 6, trainees: 145, specializations: 2, status: "active" },
-  { id: "dept-3", name_ar: "قسم العلوم الإدارية", name_en: "Administrative Sciences Dept.", head_ar: "أ. سلطان الغامدي", head_en: "Sultan Al-Ghamdi", trainers: 5, trainees: 180, specializations: 3, status: "active" },
-  { id: "dept-4", name_ar: "قسم التقنية الكهربائية", name_en: "Electrical Technology Dept.", head_ar: "م. فهد الحربي", head_en: "Eng. Fahd Al-Harbi", trainers: 4, trainees: 95, specializations: 2, status: "active" },
-  { id: "dept-5", name_ar: "قسم التقنية الميكانيكية", name_en: "Mechanical Technology Dept.", head_ar: "م. ناصر العتيبي", head_en: "Eng. Nasser Al-Otaibi", trainers: 4, trainees: 88, specializations: 2, status: "active" },
-  { id: "dept-6", name_ar: "قسم العلوم الأساسية", name_en: "Basic Sciences Dept.", head_ar: "د. أحمد المنصور", head_en: "Dr. Ahmed Al-Mansour", trainers: 6, trainees: 0, specializations: 0, status: "active" },
+  { id: "dept-1", name_ar: "قسم تقنية الحاسب", name_en: "Computer Technology Dept.", head_ar: "م. خالد القحطاني", head_en: "Eng. Khalid Al-Qahtani", trainers: 11, trainees: 320, specializations: 3, status: "active" },
+  { id: "dept-2", name_ar: "قسم الشبكات وأمن المعلومات", name_en: "Networks & Cybersecurity Dept.", head_ar: "م. عبدالعزيز الشهري", head_en: "Eng. Abdulaziz Al-Shahri", trainers: 8, trainees: 225, specializations: 2, status: "active" },
+  { id: "dept-3", name_ar: "قسم العلوم الإدارية", name_en: "Administrative Sciences Dept.", head_ar: "أ. سلطان الغامدي", head_en: "Sultan Al-Ghamdi", trainers: 7, trainees: 280, specializations: 3, status: "active" },
+  { id: "dept-4", name_ar: "قسم التقنية الكهربائية", name_en: "Electrical Technology Dept.", head_ar: "م. فهد الحربي", head_en: "Eng. Fahd Al-Harbi", trainers: 6, trainees: 155, specializations: 2, status: "active" },
+  { id: "dept-5", name_ar: "قسم التقنية الميكانيكية", name_en: "Mechanical Technology Dept.", head_ar: "م. ناصر العتيبي", head_en: "Eng. Nasser Al-Otaibi", trainers: 6, trainees: 140, specializations: 2, status: "active" },
+  { id: "dept-6", name_ar: "قسم العلوم الأساسية", name_en: "Basic Sciences Dept.", head_ar: "د. أحمد المنصور", head_en: "Dr. Ahmed Al-Mansour", trainers: 10, trainees: 0, specializations: 0, status: "active" },
 ];
 
 // ─── Specializations (تخصصات) ───────────────────────────
@@ -51,6 +51,28 @@ export const MOCK_TRAINERS = [
   { id: "tr-18", name_ar: "م. عادل الرشيدي", name_en: "Eng. Adel Al-Rashidi", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "إدارة الشبكات", qualification: "ماجستير", courses: 5, rating: 4.7, status: "active" },
   { id: "tr-19", name_ar: "أ. منصور الحازمي", name_en: "Mansour Al-Hazmi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الفيزياء", qualification: "بكالوريوس", courses: 4, rating: 4.0, status: "active" },
   { id: "tr-20", name_ar: "م. طارق السلمي", name_en: "Eng. Tariq Al-Sulami", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الكهربائية", specialization_ar: "القوى الكهربائية", qualification: "بكالوريوس", courses: 3, rating: 4.2, status: "active" },
+  // ─── Additional trainers (tr-21 to tr-35) ───────────────
+  // تقنية الحاسب
+  { id: "tr-21", name_ar: "م. راشد الدهام", name_en: "Eng. Rashed Al-Dahham", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تطوير البرمجيات", qualification: "ماجستير", courses: 5, rating: 4.6, status: "active" },
+  { id: "tr-22", name_ar: "م. وليد الشيباني", name_en: "Eng. Waleed Al-Shaibani", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "قواعد البيانات", qualification: "بكالوريوس", courses: 3, rating: 4.1, status: "active" },
+  { id: "tr-23", name_ar: "م. أسامة النفيعي", name_en: "Eng. Osama Al-Nafie", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "الدعم الفني", qualification: "بكالوريوس", courses: 4, rating: 3.9, status: "active" },
+  // الشبكات وأمن المعلومات
+  { id: "tr-24", name_ar: "م. مازن القحطاني", name_en: "Eng. Mazen Al-Qahtani", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "أمن المعلومات", qualification: "دكتوراه", courses: 4, rating: 4.8, status: "active" },
+  { id: "tr-25", name_ar: "م. حمد السهلي", name_en: "Eng. Hamad Al-Sahli", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "إدارة الشبكات", qualification: "ماجستير", courses: 3, rating: 4.4, status: "active" },
+  // العلوم الإدارية
+  { id: "tr-26", name_ar: "أ. هدى العمري", name_en: "Huda Al-Amri", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "المحاسبة", qualification: "ماجستير", courses: 4, rating: 4.5, status: "active" },
+  { id: "tr-27", name_ar: "أ. سعاد المالكي", name_en: "Suad Al-Malki", rank_ar: "مدربة أولى", rank_en: "Senior Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التسويق", qualification: "ماجستير", courses: 3, rating: 4.6, status: "active" },
+  // التقنية الكهربائية
+  { id: "tr-28", name_ar: "م. جمال الشريف", name_en: "Eng. Jamal Al-Sharif", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "التقنية الكهربائية", specialization_ar: "الإلكترونيات", qualification: "دكتوراه", courses: 5, rating: 4.7, status: "active" },
+  { id: "tr-29", name_ar: "م. زيد المحمدي", name_en: "Eng. Zaid Al-Mohammadi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الكهربائية", specialization_ar: "القوى الكهربائية", qualification: "بكالوريوس", courses: 3, rating: 4.0, status: "active" },
+  // التقنية الميكانيكية
+  { id: "tr-30", name_ar: "م. ياسين الغامدي", name_en: "Eng. Yaseen Al-Ghamdi", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "التقنية الميكانيكية", specialization_ar: "التبريد والتكييف", qualification: "ماجستير", courses: 4, rating: 4.5, status: "active" },
+  { id: "tr-31", name_ar: "م. عاصم الحربي", name_en: "Eng. Asem Al-Harbi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الميكانيكية", specialization_ar: "اللحام والتشكيل", qualification: "بكالوريوس", courses: 3, rating: 4.2, status: "active" },
+  // العلوم الأساسية
+  { id: "tr-32", name_ar: "د. سامي الزهراني", name_en: "Dr. Sami Al-Zahrani", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الكيمياء", qualification: "دكتوراه", courses: 5, rating: 4.6, status: "active" },
+  { id: "tr-33", name_ar: "أ. خالد الرحيلي", name_en: "Khalid Al-Ruhaili", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "اللغة الإنجليزية", qualification: "ماجستير", courses: 7, rating: 4.3, status: "active" },
+  { id: "tr-34", name_ar: "أ. منيرة الدوسري", name_en: "Muneera Al-Dosari", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الرياضيات", qualification: "ماجستير", courses: 5, rating: 4.4, status: "active" },
+  { id: "tr-35", name_ar: "أ. ريم السبيعي", name_en: "Reem Al-Subai'i", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الفيزياء", qualification: "بكالوريوس", courses: 4, rating: 3.8, status: "active" },
 ];
 
 // ─── KPI Snapshots ──────────────────────────────────────
@@ -58,7 +80,7 @@ export const MOCK_KPIS = [
   { kpi_key: "active_tasks", value: 47, label_ar: "المهام النشطة", label_en: "Active Tasks", metadata: { icon: "CheckSquare", color: "blue", trend: "up", change: 12 } },
   { kpi_key: "pending_approvals", value: 13, label_ar: "طلبات الاعتماد", label_en: "Pending Approvals", metadata: { icon: "Clock", color: "orange", trend: "down", change: -3 } },
   { kpi_key: "operational_plans", value: 8, label_ar: "الخطط التشغيلية", label_en: "Operational Plans", metadata: { icon: "FileText", color: "green", trend: "flat", change: 0 } },
-  { kpi_key: "total_trainees", value: 1247, label_ar: "المتدربون", label_en: "Trainees", metadata: { icon: "Users", color: "purple", trend: "up", change: 8 } },
+  { kpi_key: "total_trainees", value: 1890, label_ar: "المتدربون", label_en: "Trainees", metadata: { icon: "Users", color: "purple", trend: "up", change: 8 } },
   { kpi_key: "budget_utilization", value: 67, label_ar: "نسبة صرف الميزانية", label_en: "Budget Utilization", metadata: { icon: "DollarSign", color: "emerald", unit: "%", trend: "up", change: 5 } },
   { kpi_key: "quality_score", value: 89, label_ar: "مؤشر الجودة", label_en: "Quality Score", metadata: { icon: "Shield", color: "indigo", unit: "%", trend: "up", change: 3 } },
 ];
@@ -202,6 +224,70 @@ export const MOCK_TRAINEES = [
   // اللحام والتشكيل (more)
   { id: "t-49", name_ar: "نبيل الرويلي", name_en: "Nabil Al-Ruwaili", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 4, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
   { id: "t-50", name_ar: "جابر الشلوي", name_en: "Jaber Al-Shalawi", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 2, gpa: 2.95, status_ar: "منسحب", status_en: "Withdrawn" },
+  // ─── Additional trainees (t-51 to t-100) ────────────────
+  // تطوير البرمجيات
+  { id: "t-51", name_ar: "عبدالرحيم الحازمي", name_en: "Abdulrahim Al-Hazmi", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 3, gpa: 3.85, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-52", name_ar: "ريان الشمراني", name_en: "Rayan Al-Shamrani", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 1, gpa: 4.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-53", name_ar: "حمود الزهراني", name_en: "Hammoud Al-Zahrani", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 5, gpa: 4.65, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-54", name_ar: "لؤي السبيعي", name_en: "Louay Al-Subai'i", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 2, gpa: 2.70, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // قواعد البيانات
+  { id: "t-55", name_ar: "معتز القرني", name_en: "Mutaz Al-Qarni", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 4, gpa: 3.90, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-56", name_ar: "شهاب العنزي", name_en: "Shihab Al-Anazi", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 1, gpa: 3.40, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-57", name_ar: "يزيد الدوسري", name_en: "Yazeed Al-Dosari", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 3, gpa: 4.30, status_ar: "منتظم", status_en: "Active" },
+  // الدعم الفني
+  { id: "t-58", name_ar: "باسل الخثعمي", name_en: "Basel Al-Khathami", program_ar: "الدعم الفني", program_en: "Tech Support", level: 2, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-59", name_ar: "رضا الغامدي", name_en: "Reda Al-Ghamdi", program_ar: "الدعم الفني", program_en: "Tech Support", level: 4, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-60", name_ar: "أمجد السلمي", name_en: "Amjad Al-Sulami", program_ar: "الدعم الفني", program_en: "Tech Support", level: 1, gpa: 2.45, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // أمن المعلومات
+  { id: "t-61", name_ar: "حاتم الشمري", name_en: "Hatem Al-Shamri", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 4, gpa: 4.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-62", name_ar: "قصي العتيبي", name_en: "Qusay Al-Otaibi", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 2, gpa: 3.65, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-63", name_ar: "شادي الحربي", name_en: "Shadi Al-Harbi", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 1, gpa: 3.20, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-64", name_ar: "جهاد المالكي", name_en: "Jihad Al-Malki", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 3, gpa: 2.85, status_ar: "مؤجل", status_en: "Deferred" },
+  // إدارة الشبكات
+  { id: "t-65", name_ar: "وسيم الجهني", name_en: "Waseem Al-Juhani", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 4, gpa: 4.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-66", name_ar: "حسام البقمي", name_en: "Hussam Al-Bugami", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 2, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-67", name_ar: "عادل الخالدي", name_en: "Adel Al-Khalidi", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 5, gpa: 4.40, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-68", name_ar: "رعد المطيري", name_en: "Raad Al-Mutairi", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 1, gpa: 3.10, status_ar: "منتظم", status_en: "Active" },
+  // الإدارة المكتبية
+  { id: "t-69", name_ar: "عمار الرشيدي", name_en: "Ammar Al-Rashidi", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 3, gpa: 3.75, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-70", name_ar: "أنور الشهري", name_en: "Anwar Al-Shahri", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 1, gpa: 3.95, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-71", name_ar: "بلال العمري", name_en: "Bilal Al-Amri", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 4, gpa: 4.20, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-72", name_ar: "ضياء الرويلي", name_en: "Dhiaa Al-Ruwaili", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 2, gpa: 2.55, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // المحاسبة
+  { id: "t-73", name_ar: "إياد الغامدي", name_en: "Eyad Al-Ghamdi", program_ar: "المحاسبة", program_en: "Accounting", level: 5, gpa: 4.50, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-74", name_ar: "كمال الشلوي", name_en: "Kamal Al-Shalawi", program_ar: "المحاسبة", program_en: "Accounting", level: 3, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-75", name_ar: "نادر البقمي", name_en: "Nader Al-Bugami", program_ar: "المحاسبة", program_en: "Accounting", level: 1, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-76", name_ar: "صهيب المري", name_en: "Suhaib Al-Marri", program_ar: "المحاسبة", program_en: "Accounting", level: 2, gpa: 2.30, status_ar: "منسحب", status_en: "Withdrawn" },
+  // التسويق
+  { id: "t-77", name_ar: "طلحة الخالدي", name_en: "Talha Al-Khalidi", program_ar: "التسويق", program_en: "Marketing", level: 4, gpa: 3.85, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-78", name_ar: "ظافر الجهني", name_en: "Dhafer Al-Juhani", program_ar: "التسويق", program_en: "Marketing", level: 2, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-79", name_ar: "عصام المالكي", name_en: "Essam Al-Malki", program_ar: "التسويق", program_en: "Marketing", level: 1, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  // القوى الكهربائية
+  { id: "t-80", name_ar: "فيصل الرويلي", name_en: "Faisal Al-Ruwaili", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 3, gpa: 3.90, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-81", name_ar: "جمال الشلوي", name_en: "Jamal Al-Shalawi", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 1, gpa: 3.15, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-82", name_ar: "هشام العمري", name_en: "Hisham Al-Amri", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 5, gpa: 4.70, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-83", name_ar: "إلياس الخالدي", name_en: "Ilyas Al-Khalidi", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 2, gpa: 2.60, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // الإلكترونيات
+  { id: "t-84", name_ar: "كريم الجهني", name_en: "Kareem Al-Juhani", program_ar: "الإلكترونيات", program_en: "Electronics", level: 4, gpa: 4.05, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-85", name_ar: "ليث البقمي", name_en: "Laith Al-Bugami", program_ar: "الإلكترونيات", program_en: "Electronics", level: 1, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-86", name_ar: "منتصر المري", name_en: "Muntasir Al-Marri", program_ar: "الإلكترونيات", program_en: "Electronics", level: 3, gpa: 3.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-87", name_ar: "نضال الرويلي", name_en: "Nidal Al-Ruwaili", program_ar: "الإلكترونيات", program_en: "Electronics", level: 5, gpa: 4.35, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  // التبريد والتكييف
+  { id: "t-88", name_ar: "عثمان الشلوي", name_en: "Othman Al-Shalawi", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 4, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-89", name_ar: "بشار العمري", name_en: "Bashar Al-Amri", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 1, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-90", name_ar: "رشيد الخالدي", name_en: "Rashid Al-Khalidi", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 3, gpa: 2.90, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-91", name_ar: "سيف الجهني", name_en: "Saif Al-Juhani", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 2, gpa: 3.65, status_ar: "منتظم", status_en: "Active" },
+  // اللحام والتشكيل
+  { id: "t-92", name_ar: "توفيق البقمي", name_en: "Tawfiq Al-Bugami", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 4, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-93", name_ar: "عزام المري", name_en: "Azzam Al-Marri", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 1, gpa: 3.05, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-94", name_ar: "حمزة الرويلي", name_en: "Hamza Al-Ruwaili", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 3, gpa: 3.40, status_ar: "منتظم", status_en: "Active" },
+  // حالات متنوعة إضافية
+  { id: "t-95", name_ar: "وائل الشمراني", name_en: "Wael Al-Shamrani", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 4, gpa: 4.75, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-96", name_ar: "صالح الخثعمي", name_en: "Saleh Al-Khathami", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 5, gpa: 4.90, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-97", name_ar: "مصطفى الحازمي", name_en: "Mustafa Al-Hazmi", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 3, gpa: 2.15, status_ar: "مفصول", status_en: "Dismissed" },
+  { id: "t-98", name_ar: "أحمد الزهراني", name_en: "Ahmed Al-Zahrani", program_ar: "المحاسبة", program_en: "Accounting", level: 4, gpa: 3.95, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-99", name_ar: "خليل الدوسري", name_en: "Khalil Al-Dosari", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 3, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-100", name_ar: "نواف الشهري", name_en: "Nawaf Al-Shahri", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 4, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
 ];
 
 // ─── Finance ────────────────────────────────────────────
@@ -427,8 +513,8 @@ export const MOCK_INSTITUTION = {
   accreditation_status_en: "Institutionally Accredited",
   departments_count: 6,
   specializations_count: 12,
-  total_trainers: 20,
-  total_trainees: 1247,
+  total_trainers: 35,
+  total_trainees: 1890,
 };
 
 // ─── Recent Activity ────────────────────────────────────
