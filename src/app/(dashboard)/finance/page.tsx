@@ -1,6 +1,8 @@
 import { fetchRows } from "@/lib/supabase/actions";
 import { PageHeader } from "@/components/shared/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FinanceOverview } from "@/components/finance/finance-overview";
+import { MOCK_MONTHLY_BUDGET } from "@/lib/mock/data";
 import { BudgetsList } from "./budgets-list";
 import { TransactionsList } from "./transactions-list";
 import { PurchaseOrdersList } from "./purchase-orders-list";
@@ -22,6 +24,8 @@ export default async function FinancePage() {
         title="الشؤون المالية والإدارية"
         description="الميزانيات، المعاملات المالية، المشتريات، المستودعات"
       />
+
+      <FinanceOverview budgets={budgets} transactions={transactions} monthlyBudget={MOCK_MONTHLY_BUDGET} />
 
       <Tabs defaultValue="budgets" dir="rtl">
         <TabsList className="mb-4">

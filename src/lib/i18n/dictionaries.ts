@@ -60,6 +60,7 @@ export interface Dictionary {
   navFinance: string;
   navServices: string;
   navQualityResearch: string;
+  navTrainingSections: string;
   navChat: string;
   navSettings: string;
 
@@ -148,7 +149,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     navCoopTraining: "التدريب التعاوني",
     navFinance: "الشؤون المالية",
     navServices: "الخدمات العامة",
-    navQualityResearch: "الجودة والبحث",
+    navQualityResearch: "وكالة الجودة",
+    navTrainingSections: "الشعب التدريبية",
     navChat: "المساعد الذكي",
     navSettings: "الإعدادات",
 
@@ -236,7 +238,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     navCoopTraining: "Coop Training",
     navFinance: "Finance",
     navServices: "General Services",
-    navQualityResearch: "Quality & Research",
+    navQualityResearch: "Quality Agency",
+    navTrainingSections: "Training Sections",
     navChat: "AI Assistant",
     navSettings: "Settings",
 

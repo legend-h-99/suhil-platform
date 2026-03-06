@@ -1,6 +1,7 @@
 import { fetchRows } from "@/lib/supabase/actions";
 import { PageHeader } from "@/components/shared/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { HROverview } from "@/components/hr/hr-overview";
 import { LeaveRequestsList } from "./leave-requests-list";
 import { AttendanceList } from "./attendance-list";
 import { TrainingSchedulesList } from "./training-schedules-list";
@@ -34,6 +35,8 @@ export default async function HRPage() {
         title="شؤون المدربين والموظفين"
         description="الإجازات، الحضور، الجداول، التقييم"
       />
+
+      <HROverview leaveRequests={leaveRequests} attendance={attendance} />
 
       <Tabs defaultValue="leave" dir="rtl">
         <TabsList className="mb-4">

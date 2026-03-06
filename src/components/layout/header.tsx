@@ -11,7 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bell, Globe, LogOut, Settings, User } from "lucide-react";
+import { Globe, LogOut, Settings, User } from "lucide-react";
+import { NotificationBell } from "./notification-bell";
 import { useI18n } from "@/lib/i18n";
 import { useMockAuth } from "@/lib/mock";
 
@@ -58,12 +59,7 @@ export function Header() {
           {locale === "ar" ? "English" : "عربي"}
         </Button>
 
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-5 w-5" />
-          <span className="absolute -top-1 -left-1 h-4 w-4 rounded-full bg-destructive text-[10px] font-bold text-white flex items-center justify-center">
-            3
-          </span>
-        </Button>
+        <NotificationBell />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

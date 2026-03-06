@@ -15,6 +15,7 @@ import {
   Handshake,
   Settings,
   Bot,
+  BookOpen,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n";
@@ -49,6 +50,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { titleKey: "navHR", href: "/hr", icon: Users },
       { titleKey: "navAdmissions", href: "/admissions", icon: GraduationCap },
+      { titleKey: "navTrainingSections", href: "/training-sections", icon: BookOpen },
       { titleKey: "navCoopTraining", href: "/coop-training", icon: Handshake },
     ],
   },

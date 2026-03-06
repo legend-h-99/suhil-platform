@@ -391,6 +391,44 @@ export const MOCK_COMPANIES = [
   { id: "co-6", name_ar: "شركة الكهرباء السعودية", name_en: "Saudi Electricity Co.", city_ar: "الرياض", city_en: "Riyadh", trainees: 2, status_ar: "نشط", status_en: "Active" },
 ];
 
+// ─── Notifications (الإشعارات) ─────────────────────────
+export const MOCK_NOTIFICATIONS = [
+  { id: "n-1", type: "leave_approval", title_ar: "طلب إجازة بانتظار الاعتماد", title_en: "Leave request pending approval", body_ar: "م. خالد القحطاني — إجازة سنوية 5 أيام", body_en: "Khalid Al-Qahtani — Annual Leave 5 days", role_keys: ["college_dean", "vice_dean_training", "vice_dean_admin"], read: false, timestamp: "2026-03-06T09:30:00" },
+  { id: "n-2", type: "task_due", title_ar: "مهمة مستحقة غداً", title_en: "Task due tomorrow", body_ar: "مراجعة عقود الصيانة — الموعد: 12 مارس", body_en: "Review maintenance contracts — Due: Mar 12", role_keys: ["vice_dean_admin"], read: false, timestamp: "2026-03-06T08:00:00" },
+  { id: "n-3", type: "meeting_reminder", title_ar: "تذكير باجتماع مجلس الكلية", title_en: "College Council meeting reminder", body_ar: "الأحد 10 مارس — الساعة 10:00 صباحاً", body_en: "Sunday Mar 10 — 10:00 AM", role_keys: ["college_dean", "vice_dean_training", "vice_dean_admin", "department_head"], read: false, timestamp: "2026-03-06T07:00:00" },
+  { id: "n-4", type: "quality_alert", title_ar: "تنبيه: تقييم معيار NCAAA-6 مجدول", title_en: "Alert: NCAAA-6 assessment scheduled", body_ar: "تقييم الموارد البشرية — 1 أبريل 2026", body_en: "Human Resources assessment — Apr 1, 2026", role_keys: ["college_dean", "quality_manager"], read: false, timestamp: "2026-03-05T14:00:00" },
+  { id: "n-5", type: "system", title_ar: "تحديث النظام مكتمل", title_en: "System update completed", body_ar: "الإصدار 0.2.0 — تم تفعيل لوحة المعلومات المحسنة", body_en: "Version 0.2.0 — Enhanced dashboard activated", role_keys: ["college_dean", "vice_dean_training", "vice_dean_admin", "department_head", "trainer", "finance_officer", "quality_manager"], read: true, timestamp: "2026-03-05T06:00:00" },
+  { id: "n-6", type: "leave_approval", title_ar: "تم اعتماد إجازتك", title_en: "Your leave has been approved", body_ar: "إجازة مرضية — 7 إلى 8 مارس", body_en: "Sick Leave — Mar 7 to 8", role_keys: ["trainer"], read: false, timestamp: "2026-03-06T10:00:00" },
+  { id: "n-7", type: "task_due", title_ar: "مهمة جديدة: تقييم أداء المدربين", title_en: "New task: Trainer performance evaluation", body_ar: "الموعد النهائي: 25 مارس — الأولوية: متوسط", body_en: "Deadline: Mar 25 — Priority: Medium", role_keys: ["vice_dean_training", "department_head"], read: false, timestamp: "2026-03-05T11:30:00" },
+  { id: "n-8", type: "quality_alert", title_ar: "اكتمال تقييم معيار إدارة الجودة", title_en: "Quality Management standard assessment completed", body_ar: "النتيجة: 91% — مستوفى", body_en: "Score: 91% — Met", role_keys: ["college_dean", "quality_manager"], read: true, timestamp: "2026-03-04T15:00:00" },
+  { id: "n-9", type: "system", title_ar: "ميزانية التدريب تقترب من الحد", title_en: "Training budget nearing limit", body_ar: "نسبة الصرف: 84% — المتبقي: 70,000 ريال", body_en: "Utilization: 84% — Remaining: SAR 70,000", role_keys: ["college_dean", "vice_dean_admin", "finance_officer"], read: false, timestamp: "2026-03-04T09:00:00" },
+  { id: "n-10", type: "meeting_reminder", title_ar: "اجتماع لجنة الجودة الأسبوع القادم", title_en: "Quality Committee meeting next week", body_ar: "الأحد 15 مارس — الساعة 11:00 صباحاً", body_en: "Sunday Mar 15 — 11:00 AM", role_keys: ["college_dean", "quality_manager"], read: true, timestamp: "2026-03-03T08:00:00" },
+  { id: "n-11", type: "task_due", title_ar: "تذكير: إعداد جدول الاختبارات النهائية", title_en: "Reminder: Prepare final exam schedule", body_ar: "الموعد النهائي: 5 أبريل", body_en: "Deadline: April 5", role_keys: ["vice_dean_training", "department_head"], read: true, timestamp: "2026-03-02T10:00:00" },
+  { id: "n-12", type: "leave_approval", title_ar: "طلب إجازة جديد — م. فيصل الدوسري", title_en: "New leave request — Faisal Al-Dosari", body_ar: "إجازة سنوية — 15 إلى 25 أبريل (10 أيام)", body_en: "Annual Leave — Apr 15 to 25 (10 days)", role_keys: ["college_dean", "vice_dean_training", "department_head"], read: false, timestamp: "2026-03-06T11:00:00" },
+];
+
+// ─── Institution Info (بيانات المؤسسة) ──────────────────
+export const MOCK_INSTITUTION = {
+  name_ar: "الكلية التقنية بالرياض",
+  name_en: "Riyadh Technical College",
+  category: "A",
+  city_ar: "الرياض",
+  city_en: "Riyadh",
+  address_ar: "طريق الملك عبدالعزيز، حي العليا، الرياض 12345",
+  address_en: "King Abdulaziz Road, Al Olaya, Riyadh 12345",
+  phone: "+966-11-000-0000",
+  email: "info@rtc.edu.sa",
+  website: "https://rtc.edu.sa",
+  license_number: "TVTC-A-2024-001",
+  license_date: "1445-07-01",
+  accreditation_status_ar: "معتمد مؤسسياً",
+  accreditation_status_en: "Institutionally Accredited",
+  departments_count: 6,
+  specializations_count: 12,
+  total_trainers: 20,
+  total_trainees: 1247,
+};
+
 // ─── Recent Activity ────────────────────────────────────
 export const MOCK_ACTIVITIES = [
   { id: "act-1", type: "approval", title_ar: "اعتماد إجازة أ. محمد الدوسري", title_en: "Approved Mohammed Al-Dosari's leave", timestamp: "2026-03-06T09:30:00", user_ar: "أ. فهد العتيبي", user_en: "Fahd Al-Otaibi" },
