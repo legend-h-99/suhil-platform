@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Handshake,
   Settings,
+  Bot,
 } from "lucide-react";
 
 interface NavItem {
@@ -65,6 +66,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "النظام",
     items: [
+      { title: "المساعد الذكي", href: "/chat", icon: Bot },
       { title: "الإعدادات", href: "/settings", icon: Settings },
     ],
   },
