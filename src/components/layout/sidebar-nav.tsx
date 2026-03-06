@@ -16,6 +16,7 @@ import {
   Settings,
   Bot,
   BookOpen,
+  Network,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n";
@@ -43,28 +44,34 @@ const NAV_GROUPS: NavGroup[] = [
     labelKey: "navGovernance",
     items: [
       { titleKey: "navGovernanceCouncils", href: "/governance", icon: Building2 },
+      { titleKey: "navOrgChart", href: "/org-chart", icon: Network },
     ],
   },
   {
-    labelKey: "navTraining",
+    labelKey: "navTraineeAffairs",
     items: [
-      { titleKey: "navHR", href: "/hr", icon: Users },
       { titleKey: "navAdmissions", href: "/admissions", icon: GraduationCap },
-      { titleKey: "navTrainingSections", href: "/training-sections", icon: BookOpen },
       { titleKey: "navCoopTraining", href: "/coop-training", icon: Handshake },
     ],
   },
   {
-    labelKey: "navSupport",
+    labelKey: "navTrainingAffairs",
     items: [
-      { titleKey: "navFinance", href: "/finance", icon: DollarSign },
-      { titleKey: "navServices", href: "/services", icon: Wrench },
+      { titleKey: "navHR", href: "/hr", icon: Users },
+      { titleKey: "navTrainingSections", href: "/training-sections", icon: BookOpen },
     ],
   },
   {
     labelKey: "navQuality",
     items: [
       { titleKey: "navQualityResearch", href: "/quality", icon: Shield },
+      { titleKey: "navFinance", href: "/finance", icon: DollarSign },
+    ],
+  },
+  {
+    labelKey: "navSupport",
+    items: [
+      { titleKey: "navServices", href: "/services", icon: Wrench },
     ],
   },
   {

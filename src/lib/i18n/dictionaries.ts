@@ -46,6 +46,8 @@ export interface Dictionary {
   navMain: string;
   navGovernance: string;
   navTraining: string;
+  navTraineeAffairs: string;
+  navTrainingAffairs: string;
   navSupport: string;
   navQuality: string;
   navSystem: string;
@@ -54,6 +56,7 @@ export interface Dictionary {
   navDashboard: string;
   navTasks: string;
   navGovernanceCouncils: string;
+  navOrgChart: string;
   navHR: string;
   navAdmissions: string;
   navCoopTraining: string;
@@ -134,16 +137,19 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
     // Navigation groups
     navMain: "الرئيسية",
-    navGovernance: "الحوكمة والإدارة",
-    navTraining: "شؤون التدريب",
+    navGovernance: "الحوكمة",
+    navTraining: "وكالة شؤون المدربين",
+    navTraineeAffairs: "وكالة شؤون المتدربين",
+    navTrainingAffairs: "وكالة شؤون المدربين",
     navSupport: "الخدمات المساندة",
-    navQuality: "الجودة والتقارير",
+    navQuality: "وكالة الجودة",
     navSystem: "النظام",
 
     // Navigation items
     navDashboard: "لوحة المعلومات",
     navTasks: "المهام والخطط",
     navGovernanceCouncils: "الحوكمة والمجالس",
+    navOrgChart: "الهيكل التنظيمي",
     navHR: "شؤون المدربين",
     navAdmissions: "القبول والمتدربين",
     navCoopTraining: "التدريب التعاوني",
@@ -224,21 +230,24 @@ export const dictionaries: Record<Locale, Dictionary> = {
     // Navigation groups
     navMain: "Main",
     navGovernance: "Governance",
-    navTraining: "Training",
+    navTraining: "Training Affairs",
+    navTraineeAffairs: "Trainee Affairs",
+    navTrainingAffairs: "Training Affairs",
     navSupport: "Support Services",
-    navQuality: "Quality & Reports",
+    navQuality: "Quality Agency",
     navSystem: "System",
 
     // Navigation items
     navDashboard: "Dashboard",
     navTasks: "Tasks & Plans",
     navGovernanceCouncils: "Governance & Councils",
+    navOrgChart: "Org Chart",
     navHR: "Staff Affairs",
     navAdmissions: "Admissions & Trainees",
     navCoopTraining: "Coop Training",
     navFinance: "Finance",
     navServices: "General Services",
-    navQualityResearch: "Quality Agency",
+    navQualityResearch: "Quality",
     navTrainingSections: "Training Sections",
     navChat: "AI Assistant",
     navSettings: "Settings",

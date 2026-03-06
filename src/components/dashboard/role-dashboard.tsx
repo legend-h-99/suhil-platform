@@ -23,6 +23,8 @@ import {
   Lightbulb,
   ClipboardList,
   BarChart3,
+  Gavel,
+  UserCheck,
 } from "lucide-react";
 import { KPICards } from "@/components/dashboard/kpi-cards";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
@@ -374,18 +376,27 @@ function ViceDeanTrainingDashboard(props: RoleDashboardProps) {
   );
 }
 
-/** vice_dean_admin: Admin & finance focused */
-function ViceDeanAdminDashboard(props: RoleDashboardProps) {
+/** vice_dean_quality: Quality + Finance + Admin */
+function ViceDeanQualityDashboard(props: RoleDashboardProps) {
+  const qk = props.qualityKpis;
+  const activeResearch = props.researchProjects.filter((r) => r.status_ar === "قيد التنفيذ");
   const urgentMaintenance = props.maintenance.filter((m) => m.priority_ar === "عاجل");
   const pendingPO = props.purchaseOrders.filter((po) => po.status_ar === "قيد الاعتماد");
   const totalBudgetAllocated = props.budgets.reduce((s, b) => s + b.allocated, 0);
   const totalBudgetSpent = props.budgets.reduce((s, b) => s + b.spent, 0);
-  const utilizationPct = Math.round((totalBudgetSpent / totalBudgetAllocated) * 100);
+  const utilizationPct = totalBudgetAllocated > 0 ? Math.round((totalBudgetSpent / totalBudgetAllocated) * 100) : 0;
 
   return (
     <>
-      {/* KPI row */}
+      {/* Quality KPI row */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <KPICard
+          title="مؤشر الجودة الشامل"
+          value={`${qk.overall_quality_score}%`}
+          subtitle={`${qk.standards_met} من ${qk.standards_total} معايير مستوفاة`}
+          icon={Shield}
+          color="indigo"
+        />
         <KPICard
           title="اجمالي الميزانية"
           value={`${(totalBudgetAllocated / 1000000).toFixed(1)}M`}
@@ -393,10 +404,44 @@ function ViceDeanAdminDashboard(props: RoleDashboardProps) {
           icon={DollarSign}
           color="emerald"
         />
-        <KPICard title="اجازات معلقة" value={props.pendingLeaves.length} subtitle="بانتظار الاعتماد" icon={ClipboardList} color="orange" />
         <KPICard title="طلبات الشراء المعلقة" value={pendingPO.length} subtitle="بانتظار الموافقة" icon={FileText} color="blue" />
         <KPICard title="صيانة عاجلة" value={urgentMaintenance.length} subtitle="تحتاج اهتمام فوري" icon={Wrench} color="red" />
       </div>
+
+      {/* NCAAA Standards */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Shield className="h-4 w-4 text-indigo-500" />
+            معايير NCAAA
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {props.standards.map((st) => (
+              <div key={st.id} className="space-y-1">
+                <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="text-xs font-mono">{st.code}</Badge>
+                    <span className="font-medium">{st.name_ar}</span>
+                  </div>
+                  <span className={`text-xs px-2 py-0.5 rounded-full ${
+                    st.status_ar === "مستوفى" ? "bg-green-100 text-green-700" : "bg-orange-100 text-orange-700"
+                  }`}>
+                    {st.status_ar} — {st.score}%
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-muted">
+                  <div
+                    className={`h-full rounded-full ${st.score >= 85 ? "bg-green-500" : st.score >= 70 ? "bg-orange-500" : "bg-red-500"}`}
+                    style={{ width: `${st.score}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Charts */}
       <div className="grid gap-4 md:grid-cols-2">
@@ -470,6 +515,72 @@ function ViceDeanAdminDashboard(props: RoleDashboardProps) {
         </Card>
       </div>
 
+      {/* Research & Innovation */}
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Research projects */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <FileText className="h-4 w-4 text-blue-500" />
+              المشاريع البحثية ({activeResearch.length} نشط)
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {props.researchProjects.map((rp) => (
+                <div key={rp.id} className="text-sm border-b pb-3 last:border-0">
+                  <div className="flex items-start justify-between mb-1">
+                    <p className="font-medium">{rp.title_ar}</p>
+                    <span className={`flex-shrink-0 mr-2 text-xs px-2 py-0.5 rounded-full ${
+                      rp.status_ar === "قيد التنفيذ" ? "bg-blue-100 text-blue-700" :
+                      rp.status_ar === "مكتمل" ? "bg-green-100 text-green-700" :
+                      rp.status_ar === "معتمد" ? "bg-indigo-100 text-indigo-700" :
+                      "bg-orange-100 text-orange-700"
+                    }`}>
+                      {rp.status_ar}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    الباحث: {rp.pi_ar} — الميزانية: {rp.budget.toLocaleString("ar-SA")} ر.س
+                  </p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Innovation proposals */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Lightbulb className="h-4 w-4 text-orange-500" />
+              مقترحات الابتكار
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {props.innovationProposals.map((ip) => (
+                <div key={ip.id} className="flex items-start justify-between text-sm border-b pb-2 last:border-0">
+                  <div>
+                    <p className="font-medium">{ip.title_ar}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {ip.proposer_ar} — {ip.category_ar} — {ip.date}
+                    </p>
+                  </div>
+                  <span className={`flex-shrink-0 mr-2 text-xs px-2 py-1 rounded-full ${
+                    ip.status_ar === "معتمد" ? "bg-green-100 text-green-700" :
+                    ip.status_ar === "قيد المراجعة" ? "bg-blue-100 text-blue-700" :
+                    "bg-orange-100 text-orange-700"
+                  }`}>
+                    {ip.status_ar}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Budget details */}
       <Card>
         <CardHeader>
@@ -520,7 +631,7 @@ function DepartmentHeadDashboard(props: RoleDashboardProps) {
   const itPrograms = ["تطوير البرمجيات", "قواعد البيانات", "الدعم الفني"];
   const deptTrainees = props.trainees.filter((t) => itPrograms.includes(t.program_ar));
   const deptSections = props.sections.filter((sec) => itPrograms.includes(sec.specialization_ar));
-  const deptTrainers = props.trainers.filter((tr) => tr.dept_ar === "تقنية المعلومات");
+  const deptTrainers = props.trainers.filter((tr) => tr.dept_ar === "تقنية الحاسب");
 
   const deptTraineesByStatus = deptTrainees.reduce((acc, t) => {
     acc[t.status_ar] = (acc[t.status_ar] || 0) + 1;
@@ -541,7 +652,7 @@ function DepartmentHeadDashboard(props: RoleDashboardProps) {
     <>
       {/* KPI row */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <KPICard title="متدربو القسم" value={deptTrainees.length} subtitle="قسم تقنية المعلومات" icon={GraduationCap} color="purple" />
+        <KPICard title="متدربو القسم" value={deptTrainees.length} subtitle="قسم تقنية الحاسب" icon={GraduationCap} color="purple" />
         <KPICard title="شعب القسم" value={deptSections.length} subtitle={`${deptTrainers.length} مدرب`} icon={BookOpen} color="blue" />
         <KPICard title="المعدل التراكمي" value={avgGpa} subtitle="متوسط المعدل" icon={TrendingUp} color="green" />
         <KPICard title="المهام النشطة" value={deptTasks.length} subtitle="مهام القسم" icon={CheckSquare} color="orange" />
@@ -558,7 +669,7 @@ function DepartmentHeadDashboard(props: RoleDashboardProps) {
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-blue-500" />
-            شعب قسم تقنية المعلومات
+            شعب قسم تقنية الحاسب
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -744,7 +855,187 @@ function TrainerDashboard(props: RoleDashboardProps & { userName: string }) {
   );
 }
 
-/** finance_officer: Finance focused */
+/** vice_dean_trainees: Trainee affairs — admissions, counseling, activities, coop, employment */
+function ViceDeanTraineesDashboard(props: RoleDashboardProps) {
+  const activeTrainees = props.trainees.filter((t) => t.status_ar === "منتظم");
+  const coopTrainees = props.trainees.filter((t) => t.status_ar === "متدرب تعاوني");
+  const warningTrainees = props.trainees.filter((t) => t.status_ar === "انذار اكاديمي");
+
+  return (
+    <>
+      {/* KPI row */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <KPICard title="اجمالي المتدربين" value={props.trainees.length} subtitle="جميع الحالات" icon={GraduationCap} color="purple" />
+        <KPICard title="المتدربون المنتظمون" value={activeTrainees.length} subtitle="منتظم حاليا" icon={Users} color="green" />
+        <KPICard title="التدريب التعاوني" value={coopTrainees.length} subtitle={`في ${props.companies.length} شركة`} icon={Handshake} color="blue" />
+        <KPICard title="انذار اكاديمي" value={warningTrainees.length} subtitle="يحتاجون متابعة" icon={AlertTriangle} color="red" />
+      </div>
+
+      {/* Charts */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <TraineeDistributionChart data={props.traineeDistribution} />
+        <TraineeStatusCard traineesByStatus={props.traineesByStatus} total={props.totalTrainees} />
+      </div>
+
+      {/* Coop summary */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Handshake className="h-4 w-4 text-purple-500" />
+            ملخص التدريب التعاوني
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {props.companies.map((co) => (
+              <div key={co.id} className="flex items-center justify-between p-3 rounded-lg border">
+                <div>
+                  <p className="font-medium text-sm">{co.name_ar}</p>
+                  <p className="text-xs text-muted-foreground">{co.city_ar}</p>
+                </div>
+                <Badge variant="secondary">{co.trainees} متدرب</Badge>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <UrgentTasksCard tasks={props.urgentTasks} />
+
+      <QuickLinksGrid />
+    </>
+  );
+}
+
+/** council_secretary: Governance / councils / meetings / decisions */
+function CouncilSecretaryDashboard(props: RoleDashboardProps) {
+  const totalTasks = props.urgentTasks.length;
+
+  return (
+    <>
+      {/* KPI row */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <KPICard title="المجالس" value={4} subtitle="مجالس فعالة" icon={Gavel} color="indigo" />
+        <KPICard title="الاجتماعات" value={12} subtitle="هذا الفصل" icon={CalendarDays} color="blue" />
+        <KPICard title="القرارات" value={28} subtitle="قرارات صادرة" icon={CheckSquare} color="green" />
+        <KPICard title="مهام المتابعة" value={totalTasks} subtitle="مهام عاجلة / عالية" icon={AlertTriangle} color="orange" />
+      </div>
+
+      {/* Governance card */}
+      <Link href="/governance">
+        <Card className="hover:bg-muted/50 transition-colors">
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-indigo-500" />
+              الحوكمة والمجالس
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-3">
+              ادارة المجالس والاجتماعات وتوثيق القرارات ومتابعة التنفيذ
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="p-3 rounded-lg border text-center">
+                <p className="text-lg font-bold text-indigo-600">مجلس الكلية</p>
+                <p className="text-xs text-muted-foreground">اجتماع شهري</p>
+              </div>
+              <div className="p-3 rounded-lg border text-center">
+                <p className="text-lg font-bold text-blue-600">المجلس الاكاديمي</p>
+                <p className="text-xs text-muted-foreground">اجتماع نصف شهري</p>
+              </div>
+              <div className="p-3 rounded-lg border text-center">
+                <p className="text-lg font-bold text-green-600">لجنة الجودة</p>
+                <p className="text-xs text-muted-foreground">اجتماع شهري</p>
+              </div>
+              <div className="p-3 rounded-lg border text-center">
+                <p className="text-lg font-bold text-purple-600">لجنة التدريب</p>
+                <p className="text-xs text-muted-foreground">اجتماع اسبوعي</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
+
+      <UrgentTasksCard tasks={props.urgentTasks} />
+
+      <QuickLinksGrid />
+    </>
+  );
+}
+
+/** registrar: Admissions & registration focused */
+function RegistrarDashboard(props: RoleDashboardProps) {
+  const activeTrainees = props.trainees.filter((t) => t.status_ar === "منتظم");
+  const newAdmissions = props.trainees.filter((t) => t.level === 1);
+  const warningTrainees = props.trainees.filter((t) => t.status_ar === "انذار اكاديمي");
+
+  return (
+    <>
+      {/* KPI row */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <KPICard title="اجمالي المتدربين" value={props.trainees.length} subtitle="مسجلون حاليا" icon={GraduationCap} color="purple" />
+        <KPICard title="المنتظمون" value={activeTrainees.length} subtitle="حالة منتظم" icon={UserCheck} color="green" />
+        <KPICard title="المستجدون" value={newAdmissions.length} subtitle="المستوى الاول" icon={Users} color="blue" />
+        <KPICard title="انذار اكاديمي" value={warningTrainees.length} subtitle="يحتاجون متابعة" icon={AlertTriangle} color="red" />
+      </div>
+
+      {/* Charts */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <TraineeDistributionChart data={props.traineeDistribution} />
+        <TraineeStatusCard traineesByStatus={props.traineesByStatus} total={props.totalTrainees} />
+      </div>
+
+      {/* Trainees table */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <GraduationCap className="h-4 w-4 text-purple-500" />
+            سجل المتدربين
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-muted-foreground">
+                  <th className="py-2 text-right font-medium">الاسم</th>
+                  <th className="py-2 text-right font-medium">التخصص</th>
+                  <th className="py-2 text-center font-medium">المستوى</th>
+                  <th className="py-2 text-center font-medium">المعدل</th>
+                  <th className="py-2 text-center font-medium">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                {props.trainees.slice(0, 15).map((t) => (
+                  <tr key={t.id} className="border-b last:border-0">
+                    <td className="py-2 font-medium">{t.name_ar}</td>
+                    <td className="py-2 text-muted-foreground">{t.program_ar}</td>
+                    <td className="py-2 text-center">{t.level}</td>
+                    <td className="py-2 text-center">{t.gpa}</td>
+                    <td className="py-2 text-center">
+                      <span className={`text-xs px-2 py-0.5 rounded-full ${
+                        t.status_ar === "منتظم" ? "bg-green-100 text-green-700" :
+                        t.status_ar === "متدرب تعاوني" ? "bg-blue-100 text-blue-700" :
+                        t.status_ar === "انذار اكاديمي" ? "bg-red-100 text-red-700" :
+                        "bg-gray-100 text-gray-700"
+                      }`}>
+                        {t.status_ar}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+
+      <QuickLinksGrid />
+    </>
+  );
+}
+
+/** finance_head: Finance focused (same as old finance_officer) */
 function FinanceOfficerDashboard(props: RoleDashboardProps) {
   const totalAllocated = props.budgets.reduce((s, b) => s + b.allocated, 0);
   const totalSpent = props.budgets.reduce((s, b) => s + b.spent, 0);
@@ -907,173 +1198,6 @@ function FinanceOfficerDashboard(props: RoleDashboardProps) {
   );
 }
 
-/** quality_manager: Quality focused */
-function QualityManagerDashboard(props: RoleDashboardProps) {
-  const qk = props.qualityKpis;
-  const activeResearch = props.researchProjects.filter((r) => r.status_ar === "قيد التنفيذ");
-  const approvedInnovation = props.innovationProposals.filter((i) => i.status_ar === "معتمد");
-
-  return (
-    <>
-      {/* KPI row */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <KPICard
-          title="مؤشر الجودة الشامل"
-          value={`${qk.overall_quality_score}%`}
-          subtitle={`${qk.standards_met} من ${qk.standards_total} معايير مستوفاة`}
-          icon={Shield}
-          color="indigo"
-        />
-        <KPICard
-          title="التقييمات المكتملة"
-          value={`${qk.assessments_completed}/${qk.assessments_total}`}
-          subtitle="تقييمات معايير NCAAA"
-          icon={CheckSquare}
-          color="green"
-        />
-        <KPICard title="البحوث النشطة" value={activeResearch.length} subtitle={`من اجمالي ${props.researchProjects.length}`} icon={FileText} color="blue" />
-        <KPICard title="ابتكارات معتمدة" value={approvedInnovation.length} subtitle={`من اجمالي ${props.innovationProposals.length}`} icon={Lightbulb} color="orange" />
-      </div>
-
-      {/* NCAAA Standards */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <Shield className="h-4 w-4 text-indigo-500" />
-            معايير NCAAA
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {props.standards.map((st) => (
-              <div key={st.id} className="space-y-1">
-                <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="text-xs font-mono">{st.code}</Badge>
-                    <span className="font-medium">{st.name_ar}</span>
-                  </div>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${
-                    st.status_ar === "مستوفى" ? "bg-green-100 text-green-700" : "bg-orange-100 text-orange-700"
-                  }`}>
-                    {st.status_ar} — {st.score}%
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-muted">
-                  <div
-                    className={`h-full rounded-full ${st.score >= 85 ? "bg-green-500" : st.score >= 70 ? "bg-orange-500" : "bg-red-500"}`}
-                    style={{ width: `${st.score}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        {/* Research projects */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <FileText className="h-4 w-4 text-blue-500" />
-              المشاريع البحثية
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {props.researchProjects.map((rp) => (
-                <div key={rp.id} className="text-sm border-b pb-3 last:border-0">
-                  <div className="flex items-start justify-between mb-1">
-                    <p className="font-medium">{rp.title_ar}</p>
-                    <span className={`flex-shrink-0 mr-2 text-xs px-2 py-0.5 rounded-full ${
-                      rp.status_ar === "قيد التنفيذ" ? "bg-blue-100 text-blue-700" :
-                      rp.status_ar === "مكتمل" ? "bg-green-100 text-green-700" :
-                      rp.status_ar === "معتمد" ? "bg-indigo-100 text-indigo-700" :
-                      "bg-orange-100 text-orange-700"
-                    }`}>
-                      {rp.status_ar}
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    الباحث: {rp.pi_ar} — الميزانية: {rp.budget.toLocaleString("ar-SA")} ر.س
-                  </p>
-                  {rp.budget > 0 && (
-                    <div className="h-1.5 rounded-full bg-muted mt-1">
-                      <div
-                        className="h-full rounded-full bg-blue-500"
-                        style={{ width: `${Math.round((rp.spent / rp.budget) * 100)}%` }}
-                      />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Innovation proposals */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <Lightbulb className="h-4 w-4 text-orange-500" />
-              مقترحات الابتكار
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {props.innovationProposals.map((ip) => (
-                <div key={ip.id} className="flex items-start justify-between text-sm border-b pb-2 last:border-0">
-                  <div>
-                    <p className="font-medium">{ip.title_ar}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {ip.proposer_ar} — {ip.category_ar} — {ip.date}
-                    </p>
-                  </div>
-                  <span className={`flex-shrink-0 mr-2 text-xs px-2 py-1 rounded-full ${
-                    ip.status_ar === "معتمد" ? "bg-green-100 text-green-700" :
-                    ip.status_ar === "قيد المراجعة" ? "bg-blue-100 text-blue-700" :
-                    "bg-orange-100 text-orange-700"
-                  }`}>
-                    {ip.status_ar}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Quality KPI details */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-indigo-500" />
-            مؤشرات اداء الجودة
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="p-3 rounded-lg border text-center">
-              <p className="text-2xl font-bold text-indigo-600">{qk.improvement_plans}</p>
-              <p className="text-xs text-muted-foreground">خطة تحسين</p>
-            </div>
-            <div className="p-3 rounded-lg border text-center">
-              <p className="text-2xl font-bold text-green-600">{qk.staff_trained_quality}</p>
-              <p className="text-xs text-muted-foreground">موظف مدرب على الجودة</p>
-            </div>
-            <div className="p-3 rounded-lg border text-center">
-              <p className="text-2xl font-bold text-blue-600">{qk.next_accreditation}</p>
-              <p className="text-xs text-muted-foreground">موعد الاعتماد القادم</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <QuickLinksGrid />
-    </>
-  );
-}
-
 // ── Main component ───────────────────────────────────────────
 
 export default function RoleDashboard(props: RoleDashboardProps) {
@@ -1089,11 +1213,13 @@ export default function RoleDashboard(props: RoleDashboardProps) {
 
       {roleKey === "college_dean" && <DeanDashboard {...props} />}
       {roleKey === "vice_dean_training" && <ViceDeanTrainingDashboard {...props} />}
-      {roleKey === "vice_dean_admin" && <ViceDeanAdminDashboard {...props} />}
+      {roleKey === "vice_dean_trainees" && <ViceDeanTraineesDashboard {...props} />}
+      {roleKey === "vice_dean_quality" && <ViceDeanQualityDashboard {...props} />}
       {roleKey === "department_head" && <DepartmentHeadDashboard {...props} />}
       {roleKey === "trainer" && <TrainerDashboard {...props} userName={nameAr} />}
-      {roleKey === "finance_officer" && <FinanceOfficerDashboard {...props} />}
-      {roleKey === "quality_manager" && <QualityManagerDashboard {...props} />}
+      {roleKey === "council_secretary" && <CouncilSecretaryDashboard {...props} />}
+      {roleKey === "finance_head" && <FinanceOfficerDashboard {...props} />}
+      {roleKey === "registrar" && <RegistrarDashboard {...props} />}
     </div>
   );
 }
