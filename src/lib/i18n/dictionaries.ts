@@ -96,7 +96,7 @@ export interface Dictionary {
 export const dictionaries: Record<Locale, Dictionary> = {
   ar: {
     // Common
-    appName: "نظام الكلية التقنية",
+    appName: "سهيل ٢",
     dashboard: "لوحة المعلومات",
     settings: "الإعدادات",
     search: "بحث...",
@@ -120,12 +120,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
     logout: "تسجيل الخروج",
     email: "البريد الإلكتروني",
     password: "كلمة المرور",
-    loginTitle: "نظام الكلية التقنية",
+    loginTitle: "سهيل ٢",
     loginDescription: "سجل الدخول للوصول إلى نظام الإدارة",
 
     // Dashboard
     dashboardTitle: "لوحة المعلومات",
-    dashboardWelcome: "مرحباً بك في نظام إدارة الكلية التقنية",
+    dashboardWelcome: "مرحباً بك في منصة سهيل ٢",
     quickAccess: "الوصول السريع",
     recentActivity: "آخر الأنشطة",
     noActivity: "لا توجد أنشطة حالياً",
@@ -184,7 +184,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
   en: {
     // Common
-    appName: "Technical College ERP",
+    appName: "Suhil 2",
     dashboard: "Dashboard",
     settings: "Settings",
     search: "Search...",
@@ -208,12 +208,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
     logout: "Sign Out",
     email: "Email",
     password: "Password",
-    loginTitle: "Technical College ERP",
+    loginTitle: "Suhil 2",
     loginDescription: "Sign in to access the management system",
 
     // Dashboard
     dashboardTitle: "Dashboard",
-    dashboardWelcome: "Welcome to the Technical College Management System",
+    dashboardWelcome: "Welcome to Suhil 2 Platform",
     quickAccess: "Quick Access",
     recentActivity: "Recent Activity",
     noActivity: "No recent activity",

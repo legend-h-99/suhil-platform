@@ -48,10 +48,10 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">
-            منصة الكلية التقنية
+            سهيل ٢
           </CardTitle>
           <CardDescription>
-            نظام إدارة متكامل للكليات التقنية فئة أ
+            منصة إدارة متكاملة للكليات التقنية
           </CardDescription>
         </CardHeader>
         <CardContent>

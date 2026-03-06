@@ -13,7 +13,7 @@ export default function DashboardLayout({
         {/* Sidebar */}
         <aside className="hidden lg:flex w-64 flex-col border-l bg-card overflow-y-auto h-screen sticky top-0">
           <div className="flex h-14 items-center border-b px-4">
-            <span className="text-lg font-bold">TVTC ERP</span>
+            <span className="text-lg font-bold">سهيل ٢</span>
           </div>
           <SidebarNav />
         </aside>

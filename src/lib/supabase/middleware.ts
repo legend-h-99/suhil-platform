@@ -7,7 +7,13 @@ export async function updateSession(request: NextRequest) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!supabaseUrl || !supabaseKey || !supabaseUrl.startsWith("http")) {
+  if (
+    !supabaseUrl ||
+    !supabaseKey ||
+    !supabaseUrl.startsWith("http") ||
+    supabaseUrl.includes("placeholder")
+  ) {
+    // Skip auth when Supabase is not configured (dev preview mode)
     return supabaseResponse;
   }
 

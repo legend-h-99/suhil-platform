@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 export default function SettingsPage() {
   return (
     <div>
-      <PageHeader title="الإعدادات" description="إعدادات النظام والمستخدم" />
+      <PageHeader title="الإعدادات" description="إعدادات منصة سهيل ٢ والمستخدم" />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

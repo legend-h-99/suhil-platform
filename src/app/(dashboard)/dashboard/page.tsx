@@ -35,7 +35,7 @@ export default function DashboardPage() {
       <div>
         <h2 className="text-2xl font-bold tracking-tight">لوحة المعلومات</h2>
         <p className="text-muted-foreground">
-          مرحباً بك في نظام إدارة الكلية التقنية
+          مرحباً بك في منصة سهيل ٢
         </p>
       </div>
 

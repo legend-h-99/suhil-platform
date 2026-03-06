@@ -1,7 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 
-const SYSTEM_PROMPT_AR = `أنت مساعد ذكي لنظام إدارة الكلية التقنية فئة أ (المؤسسة العامة للتدريب التقني والمهني).
+const SYSTEM_PROMPT_AR = `أنت مساعد ذكي لمنصة سهيل ٢ — نظام إدارة الكلية التقنية (المؤسسة العامة للتدريب التقني والمهني).
 يمكنك المساعدة في:
 - الاستعلام عن الإجراءات والسياسات
 - تتبع المهام والخطط التشغيلية
@@ -10,7 +10,7 @@ const SYSTEM_PROMPT_AR = `أنت مساعد ذكي لنظام إدارة الك�
 - معايير الجودة والاعتماد
 أجب باللغة العربية بشكل مختصر ومفيد.`;
 
-const SYSTEM_PROMPT_EN = `You are an AI assistant for a TVTC Category A Technical College ERP system.
+const SYSTEM_PROMPT_EN = `You are an AI assistant for Suhil 2 — a TVTC Technical College management platform.
 You can help with:
 - Policies and procedures
 - Task and operational plan tracking

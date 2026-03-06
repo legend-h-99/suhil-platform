@@ -9,8 +9,8 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "منصة الكلية التقنية | Technical College ERP",
-  description: "نظام إدارة متكامل للكليات التقنية فئة أ",
+  title: "سهيل ٢ | Suhil 2",
+  description: "منصة إدارة متكاملة للكليات التقنية",
 };
 
 export default function RootLayout({
