@@ -13,8 +13,8 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
+  LabelList,
 } from "recharts";
-import type { PieLabelRenderProps } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const LEAVE_COLORS: Record<string, string> = {
@@ -29,6 +29,38 @@ const ATTENDANCE_COLORS: Record<string, string> = {
   "غائب": "#EF4444",
   "إجازة": "#3B82F6",
 };
+
+/* ── Custom outside label for pie chart ────────────────────── */
+const RADIAN = Math.PI / 180;
+
+function renderOuterLabel({
+  cx,
+  cy,
+  midAngle,
+  outerRadius,
+  percent,
+  name,
+}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
+any) {
+  const radius = (outerRadius as number) + 24;
+  const x = (cx as number) + radius * Math.cos(-midAngle * RADIAN);
+  const y = (cy as number) + radius * Math.sin(-midAngle * RADIAN);
+  const pct = `${((percent as number) * 100).toFixed(0)}%`;
+
+  return (
+    <text
+      x={x}
+      y={y}
+      fill="#555"
+      textAnchor={x > (cx as number) ? "start" : "end"}
+      dominantBaseline="central"
+      fontSize={12}
+      fontWeight={500}
+    >
+      {name} ({pct})
+    </text>
+  );
+}
 
 interface HROverviewProps {
   leaveRequests: any[];
@@ -72,19 +104,22 @@ export function HROverview({ leaveRequests, attendance }: HROverviewProps) {
           <CardTitle>توزيع الإجازات</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
                 data={leaveData}
                 cx="50%"
-                cy="50%"
-                outerRadius={80}
+                cy="45%"
+                outerRadius={75}
+                innerRadius={35}
                 dataKey="value"
                 nameKey="name"
-                label={(props: PieLabelRenderProps) => {
-                  const { name, percent } = props;
-                  return `${name} (${((percent ?? 0) * 100).toFixed(0)}%)`;
+                label={renderOuterLabel}
+                labelLine={{
+                  stroke: "#999",
+                  strokeWidth: 1,
                 }}
+                paddingAngle={3}
               >
                 {leaveData.map((entry, index) => (
                   <Cell
@@ -94,15 +129,17 @@ export function HROverview({ leaveRequests, attendance }: HROverviewProps) {
                 ))}
               </Pie>
               <Tooltip
-                formatter={(value, name) => [`${value}`, name]}
+                formatter={(value, name) => [`${value} إجازة`, name]}
                 contentStyle={{ direction: "rtl", textAlign: "right" }}
               />
               <Legend
                 layout="horizontal"
                 verticalAlign="bottom"
                 align="center"
+                iconSize={10}
+                wrapperStyle={{ paddingTop: 12 }}
                 formatter={(value: string) => (
-                  <span style={{ direction: "rtl" }}>{value}</span>
+                  <span style={{ direction: "rtl", fontSize: 12 }}>{value}</span>
                 )}
               />
             </PieChart>
@@ -116,8 +153,8 @@ export function HROverview({ leaveRequests, attendance }: HROverviewProps) {
           <CardTitle>حضور اليوم</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={attendanceData}>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={attendanceData} margin={{ top: 15, right: 10, left: 0, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
               <XAxis dataKey="name" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
@@ -129,6 +166,11 @@ export function HROverview({ leaveRequests, attendance }: HROverviewProps) {
                 {attendanceData.map((entry, index) => (
                   <Cell key={`att-cell-${index}`} fill={entry.fill} />
                 ))}
+                <LabelList
+                  dataKey="value"
+                  position="top"
+                  style={{ fontSize: 12, fill: "#555", fontWeight: 500 }}
+                />
               </Bar>
             </BarChart>
           </ResponsiveContainer>

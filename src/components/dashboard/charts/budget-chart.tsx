@@ -29,7 +29,7 @@ export default function BudgetChart({ data }: { data: BudgetData[] }) {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <AreaChart data={data}>
+          <AreaChart data={data} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
             <defs>
               <linearGradient id="allocatedGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#93c5fd" stopOpacity={0.4} />
@@ -40,10 +40,11 @@ export default function BudgetChart({ data }: { data: BudgetData[] }) {
                 <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.05} />
               </linearGradient>
             </defs>
-            <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} />
             <YAxis
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 11 }}
               tickFormatter={formatSAR}
+              width={55}
             />
             <Tooltip
               contentStyle={{ direction: "rtl", textAlign: "right" }}
@@ -53,8 +54,10 @@ export default function BudgetChart({ data }: { data: BudgetData[] }) {
               ]}
             />
             <Legend
+              iconSize={10}
+              wrapperStyle={{ paddingTop: 8 }}
               formatter={(value: string) => (
-                <span style={{ direction: "rtl" }}>{value}</span>
+                <span style={{ direction: "rtl", fontSize: 12 }}>{value}</span>
               )}
             />
             <Area

@@ -14,16 +14,48 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import type { PieLabelRenderProps } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const EXPENSE_COLORS: Record<string, string> = {
   "صرف": "#EF4444",
   "إيراد": "#22C55E",
+  "ايراد": "#22C55E",
 };
 
 function formatSAR(value: number): string {
   return `${(value / 1000).toLocaleString("ar-SA")}K`;
+}
+
+/* ── Custom outside label for pie chart ────────────────────── */
+const RADIAN = Math.PI / 180;
+
+function renderOuterLabel({
+  cx,
+  cy,
+  midAngle,
+  outerRadius,
+  percent,
+  name,
+}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
+any) {
+  const radius = (outerRadius as number) + 24;
+  const x = (cx as number) + radius * Math.cos(-midAngle * RADIAN);
+  const y = (cy as number) + radius * Math.sin(-midAngle * RADIAN);
+  const pct = `${((percent as number) * 100).toFixed(0)}%`;
+
+  return (
+    <text
+      x={x}
+      y={y}
+      fill="#555"
+      textAnchor={x > (cx as number) ? "start" : "end"}
+      dominantBaseline="central"
+      fontSize={12}
+      fontWeight={500}
+    >
+      {name} ({pct})
+    </text>
+  );
 }
 
 interface FinanceOverviewProps {
@@ -58,8 +90,8 @@ export function FinanceOverview({
           <CardTitle>صرف الميزانية</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
-            <AreaChart data={monthlyBudget}>
+          <ResponsiveContainer width="100%" height={300}>
+            <AreaChart data={monthlyBudget} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
               <defs>
                 <linearGradient id="spentGradFinance" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.6} />
@@ -67,10 +99,11 @@ export function FinanceOverview({
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-              <XAxis dataKey="month_ar" tick={{ fontSize: 12 }} />
+              <XAxis dataKey="month_ar" tick={{ fontSize: 11 }} />
               <YAxis
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 11 }}
                 tickFormatter={formatSAR}
+                width={55}
               />
               <Tooltip
                 contentStyle={{ direction: "rtl", textAlign: "right" }}
@@ -107,19 +140,22 @@ export function FinanceOverview({
           <CardTitle>تصنيف المعاملات</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
                 data={expenseData}
                 cx="50%"
-                cy="50%"
-                outerRadius={80}
+                cy="45%"
+                outerRadius={75}
+                innerRadius={35}
                 dataKey="value"
                 nameKey="name"
-                label={(props: PieLabelRenderProps) => {
-                  const { name, percent } = props;
-                  return `${name} (${((percent ?? 0) * 100).toFixed(0)}%)`;
+                label={renderOuterLabel}
+                labelLine={{
+                  stroke: "#999",
+                  strokeWidth: 1,
                 }}
+                paddingAngle={3}
               >
                 {expenseData.map((entry, index) => (
                   <Cell
@@ -139,8 +175,10 @@ export function FinanceOverview({
                 layout="horizontal"
                 verticalAlign="bottom"
                 align="center"
+                iconSize={10}
+                wrapperStyle={{ paddingTop: 12 }}
                 formatter={(value: string) => (
-                  <span style={{ direction: "rtl" }}>{value}</span>
+                  <span style={{ direction: "rtl", fontSize: 12 }}>{value}</span>
                 )}
               />
             </PieChart>

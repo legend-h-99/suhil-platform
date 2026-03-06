@@ -31,16 +31,18 @@ export default function WeeklyAttendanceChart({
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={data}>
-            <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 12 }} />
+          <BarChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+            <XAxis dataKey="day" tick={{ fontSize: 11 }} />
+            <YAxis tick={{ fontSize: 11 }} />
             <Tooltip
               contentStyle={{ direction: "rtl", textAlign: "right" }}
-              formatter={(value, name) => [`${value}`, name]}
+              formatter={(value, name) => [`${value} متدرب`, name]}
             />
             <Legend
+              iconSize={10}
+              wrapperStyle={{ paddingTop: 8 }}
               formatter={(value: string) => (
-                <span style={{ direction: "rtl" }}>{value}</span>
+                <span style={{ direction: "rtl", fontSize: 12 }}>{value}</span>
               )}
             />
             <Bar
