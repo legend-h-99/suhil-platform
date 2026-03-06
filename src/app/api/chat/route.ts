@@ -13,6 +13,12 @@ import {
   MOCK_APPLICATIONS,
   MOCK_COMPANIES,
   MOCK_MAINTENANCE,
+  MOCK_TRAINING_SECTIONS,
+  MOCK_QUALITY_ASSESSMENTS,
+  MOCK_RESEARCH_PROJECTS,
+  MOCK_INNOVATION_PROPOSALS,
+  MOCK_REPORTS,
+  MOCK_QUALITY_KPIS,
 } from "@/lib/mock/data";
 
 // ─── Intent patterns ────────────────────────────────────
@@ -166,8 +172,8 @@ const INTENT_RULES: IntentRule[] = [
       }).join("\n\n");
 
       return lang === "ar"
-        ? `🏅 معايير الجودة والاعتماد (NCAAA):\n\n${list}\n\n📊 المتوسط العام: ${avgScore}%\n✅ مستوفى: ${met} | ⚠️ جزئي: ${partial}`
-        : `🏅 Quality Standards (NCAAA):\n\n${list}\n\n📊 Overall average: ${avgScore}%\n✅ Met: ${met} | ⚠️ Partially: ${partial}`;
+        ? `🏅 معايير الجودة والاعتماد (NCAAA):\n\n${list}\n\n📊 المتوسط العام: ${avgScore}%\n✅ مستوفى: ${met} | ⚠️ جزئي: ${partial}\n\n📝 تقييمات الاعتماد: ${MOCK_QUALITY_ASSESSMENTS.filter((a: any) => a.status_ar === "مكتمل").length} مكتمل من ${MOCK_QUALITY_ASSESSMENTS.length}`
+        : `🏅 Quality Standards (NCAAA):\n\n${list}\n\n📊 Overall average: ${avgScore}%\n✅ Met: ${met} | ⚠️ Partially: ${partial}\n\n📝 Accreditation assessments: ${MOCK_QUALITY_ASSESSMENTS.filter((a: any) => a.status_en === "Completed").length} completed of ${MOCK_QUALITY_ASSESSMENTS.length}`;
     },
   },
 
@@ -309,6 +315,92 @@ const INTENT_RULES: IntentRule[] = [
     },
   },
 
+  // ── Training Sections / Schedules ──
+  {
+    patterns: [/شعب|الشعب|جدول.*تدريب|الجداول|شعبة|المقرر/i, /section|schedule|class|timetable/i],
+    handler: (lang) => {
+      const total = MOCK_TRAINING_SECTIONS.length;
+      const bySpec = MOCK_TRAINING_SECTIONS.reduce((acc, s) => {
+        acc[s.specialization_ar] = (acc[s.specialization_ar] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>);
+      const specList = Object.entries(bySpec)
+        .sort((a, b) => b[1] - a[1])
+        .map(([s, c]) => `  • ${s}: ${c} شعب`)
+        .join("\n");
+      const totalEnrolled = MOCK_TRAINING_SECTIONS.reduce((s, sec) => s + sec.enrolled, 0);
+      const totalCapacity = MOCK_TRAINING_SECTIONS.reduce((s, sec) => s + sec.capacity, 0);
+
+      return lang === "ar"
+        ? `📅 الشعب التدريبية (الفصل الحالي):\n\n` +
+            `• إجمالي الشعب: ${total}\n` +
+            `• إجمالي المسجلين: ${totalEnrolled}/${totalCapacity} (${Math.round((totalEnrolled / totalCapacity) * 100)}%)\n\n` +
+            `📋 التوزيع حسب التخصص:\n${specList}`
+        : `📅 Training Sections (Current Semester):\n\n` +
+            `• Total sections: ${total}\n` +
+            `• Total enrolled: ${totalEnrolled}/${totalCapacity} (${Math.round((totalEnrolled / totalCapacity) * 100)}%)\n\n` +
+            `📋 By specialization:\n${specList}`;
+    },
+  },
+
+  // ── Reports ──
+  {
+    patterns: [/تقرير|التقارير|تقارير/i, /report/i],
+    handler: (lang) => {
+      const approved = MOCK_REPORTS.filter((r) => r.status_ar === "معتمد").length;
+      const draft = MOCK_REPORTS.filter((r) => r.status_ar === "مسودة").length;
+      const list = MOCK_REPORTS.map((r) =>
+        lang === "ar"
+          ? `• ${r.title_ar}\n  النوع: ${r.type_ar} | المؤلف: ${r.author_ar} | ${r.status_ar}`
+          : `• ${r.title_en}\n  Type: ${r.type_en} | Author: ${r.author_en} | ${r.status_en}`
+      ).join("\n\n");
+
+      return lang === "ar"
+        ? `📄 التقارير:\n\n` +
+            `• الإجمالي: ${MOCK_REPORTS.length}\n` +
+            `• معتمدة: ${approved}\n` +
+            `• مسودة: ${draft}\n\n` +
+            `📋 التفاصيل:\n\n${list}`
+        : `📄 Reports:\n\n` +
+            `• Total: ${MOCK_REPORTS.length}\n` +
+            `• Approved: ${approved}\n` +
+            `• Draft: ${draft}\n\n` +
+            `📋 Details:\n\n${list}`;
+    },
+  },
+
+  // ── Research & Innovation (Enhanced) ──
+  {
+    patterns: [/بحث|بحوث|مشروع.*بحث|ابتكار|مقترح/i, /research|innovat|proposal/i],
+    handler: (lang) => {
+      const activeResearch = MOCK_RESEARCH_PROJECTS.filter((r) => r.status_ar === "قيد التنفيذ").length;
+      const totalBudget = MOCK_RESEARCH_PROJECTS.reduce((s, r) => s + r.budget, 0);
+      const approvedInnovation = MOCK_INNOVATION_PROPOSALS.filter((i) => i.status_ar === "معتمد").length;
+
+      const rList = MOCK_RESEARCH_PROJECTS.map((r) =>
+        lang === "ar"
+          ? `• ${r.title_ar}\n  الباحث: ${r.pi_ar} | الميزانية: ${r.budget.toLocaleString("ar-SA")} ر.س | ${r.status_ar}`
+          : `• ${r.title_en}\n  PI: ${r.pi_en} | Budget: ${r.budget.toLocaleString()} SAR | ${r.status_en}`
+      ).join("\n\n");
+
+      return lang === "ar"
+        ? `🔬 البحث العلمي والابتكار:\n\n` +
+            `📊 المشاريع البحثية (${MOCK_RESEARCH_PROJECTS.length}):\n` +
+            `• نشطة: ${activeResearch}\n` +
+            `• إجمالي الميزانيات: ${totalBudget.toLocaleString("ar-SA")} ر.س\n\n` +
+            `${rList}\n\n` +
+            `💡 مقترحات الابتكار: ${MOCK_INNOVATION_PROPOSALS.length} (${approvedInnovation} معتمد)\n` +
+            `📈 مؤشر الجودة الشامل: ${MOCK_QUALITY_KPIS.overall_quality_score}%`
+        : `🔬 Research & Innovation:\n\n` +
+            `📊 Research Projects (${MOCK_RESEARCH_PROJECTS.length}):\n` +
+            `• Active: ${activeResearch}\n` +
+            `• Total budget: ${totalBudget.toLocaleString()} SAR\n\n` +
+            `${rList}\n\n` +
+            `💡 Innovation proposals: ${MOCK_INNOVATION_PROPOSALS.length} (${approvedInnovation} approved)\n` +
+            `📈 Overall quality score: ${MOCK_QUALITY_KPIS.overall_quality_score}%`;
+    },
+  },
+
   // ── KPIs / Dashboard ──
   {
     patterns: [/مؤشر|KPI|لوحة.*معلومات|إحصائ.*عام|ملخص/i, /KPI|dashboard|overview|summary|stat/i],
@@ -343,7 +435,10 @@ const INTENT_RULES: IntentRule[] = [
             `📋 «الإجازات» — طلبات الإجازات\n` +
             `🎓 «القبول» — شروط وإحصائيات القبول\n` +
             `🤝 «التدريب التعاوني» — الشركات الشريكة\n` +
-            `🔧 «الصيانة» — طلبات الصيانة`
+            `🔧 «الصيانة» — طلبات الصيانة\n` +
+            `📅 «الشعب» — الشعب التدريبية والجداول\n` +
+            `📄 «التقارير» — التقارير والإحصائيات\n` +
+            `🔬 «البحث العلمي» — المشاريع البحثية والابتكار`
         : `🤖 I'm Suhil 2's AI Assistant. I can answer:\n\n` +
             `📊 "How many trainees?" — Trainee statistics\n` +
             `👨‍🏫 "Trainers" — Faculty info\n` +
@@ -355,7 +450,10 @@ const INTENT_RULES: IntentRule[] = [
             `📋 "Leave" — Leave requests\n` +
             `🎓 "Admissions" — Enrollment info\n` +
             `🤝 "Coop training" — Partner companies\n` +
-            `🔧 "Maintenance" — Service requests`,
+            `🔧 "Maintenance" — Service requests\n` +
+            `📅 "Sections" — Training sections & schedules\n` +
+            `📄 "Reports" — Reports & statistics\n` +
+            `🔬 "Research" — Research projects & innovation`,
   },
 ];
 

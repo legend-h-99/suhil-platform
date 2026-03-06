@@ -5,6 +5,8 @@ import { StandardsList } from "./standards-list";
 import { AssessmentsList } from "./assessments-list";
 import { ResearchList } from "./research-list";
 import { InnovationList } from "./innovation-list";
+import { QualityOverview } from "@/components/quality/quality-overview";
+import { MOCK_QUALITY_KPIS, MOCK_STANDARDS } from "@/lib/mock/data";
 
 export const dynamic = "force-dynamic";
 
@@ -23,17 +25,21 @@ export default async function QualityPage() {
   ]);
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        title="الجودة والبحث والابتكار"
-        description="معايير الجودة، التقييمات، البحوث، الابتكار"
+        title="وكالة الجودة والتميز المؤسسي"
+        description="معايير الاعتماد الأكاديمي NCAAA — التقييمات — البحث العلمي — الابتكار"
       />
 
+      {/* Quality KPIs + Standards Chart */}
+      <QualityOverview kpis={MOCK_QUALITY_KPIS} standards={MOCK_STANDARDS} />
+
+      {/* Detailed Tabs */}
       <Tabs defaultValue="standards" dir="rtl">
         <TabsList className="mb-4">
           <TabsTrigger value="standards">معايير الجودة</TabsTrigger>
           <TabsTrigger value="assessments">التقييمات</TabsTrigger>
-          <TabsTrigger value="research">البحوث</TabsTrigger>
+          <TabsTrigger value="research">البحث العلمي</TabsTrigger>
           <TabsTrigger value="innovation">الابتكار</TabsTrigger>
         </TabsList>
 

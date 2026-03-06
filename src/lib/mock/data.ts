@@ -46,6 +46,11 @@ export const MOCK_TRAINERS = [
   { id: "tr-13", name_ar: "م. يوسف العسيري", name_en: "Eng. Yousef Al-Asiri", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الكهربائية", specialization_ar: "الإلكترونيات", qualification: "بكالوريوس", courses: 4, rating: 4.3, status: "active" },
   { id: "tr-14", name_ar: "م. بندر القرني", name_en: "Eng. Bandar Al-Qarni", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الميكانيكية", specialization_ar: "اللحام والتشكيل", qualification: "بكالوريوس", courses: 3, rating: 4.0, status: "active" },
   { id: "tr-15", name_ar: "م. فيصل الدوسري", name_en: "Eng. Faisal Al-Dosari", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية المعلومات", specialization_ar: "تطوير البرمجيات", qualification: "ماجستير", courses: 3, rating: 4.7, status: "active" },
+  { id: "tr-16", name_ar: "م. حسن الشريف", name_en: "Eng. Hassan Al-Sharif", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية المعلومات", specialization_ar: "الدعم الفني", qualification: "بكالوريوس", courses: 4, rating: 4.3, status: "active" },
+  { id: "tr-17", name_ar: "أ. ياسر البلوي", name_en: "Yasser Al-Balawi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "الإدارة المكتبية", qualification: "ماجستير", courses: 3, rating: 4.5, status: "active" },
+  { id: "tr-18", name_ar: "م. عادل الرشيدي", name_en: "Eng. Adel Al-Rashidi", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "إدارة الشبكات", qualification: "ماجستير", courses: 5, rating: 4.7, status: "active" },
+  { id: "tr-19", name_ar: "أ. منصور الحازمي", name_en: "Mansour Al-Hazmi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الفيزياء", qualification: "بكالوريوس", courses: 4, rating: 4.0, status: "active" },
+  { id: "tr-20", name_ar: "م. طارق السلمي", name_en: "Eng. Tariq Al-Sulami", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "التقنية الكهربائية", specialization_ar: "القوى الكهربائية", qualification: "بكالوريوس", courses: 3, rating: 4.2, status: "active" },
 ];
 
 // ─── KPI Snapshots ──────────────────────────────────────
@@ -87,6 +92,8 @@ export const MOCK_LEAVE_REQUESTS = [
   { id: "lr-4", employee_ar: "د. سارة المطيري", employee_en: "Dr. Sarah Al-Mutairi", type_ar: "إجازة سنوية", type_en: "Annual Leave", from: "2026-04-01", to: "2026-04-10", days: 10, status_ar: "معلق", status_en: "Pending" },
   { id: "lr-5", employee_ar: "م. أحمد الزهراني", employee_en: "Ahmed Al-Zahrani", type_ar: "إجازة مرضية", type_en: "Sick Leave", from: "2026-03-07", to: "2026-03-08", days: 2, status_ar: "معتمد", status_en: "Approved" },
   { id: "lr-6", employee_ar: "م. فيصل الدوسري", employee_en: "Faisal Al-Dosari", type_ar: "إجازة سنوية", type_en: "Annual Leave", from: "2026-04-15", to: "2026-04-25", days: 10, status_ar: "معلق", status_en: "Pending" },
+  { id: "lr-7", employee_ar: "م. عادل الرشيدي", employee_en: "Adel Al-Rashidi", type_ar: "إجازة سنوية", type_en: "Annual Leave", from: "2026-03-22", to: "2026-03-27", days: 5, status_ar: "معتمد", status_en: "Approved" },
+  { id: "lr-8", employee_ar: "أ. منصور الحازمي", employee_en: "Mansour Al-Hazmi", type_ar: "إجازة مرضية", type_en: "Sick Leave", from: "2026-03-09", to: "2026-03-10", days: 2, status_ar: "معلق", status_en: "Pending" },
 ];
 
 export const MOCK_ATTENDANCE = [
@@ -96,6 +103,10 @@ export const MOCK_ATTENDANCE = [
   { id: "a-4", employee_ar: "د. سارة المطيري", employee_en: "Dr. Sarah Al-Mutairi", date: "2026-03-06", check_in: "—", check_out: "—", status_ar: "إجازة", status_en: "On Leave" },
   { id: "a-5", employee_ar: "م. عبدالعزيز الشهري", employee_en: "Abdulaziz Al-Shahri", date: "2026-03-06", check_in: "07:50", check_out: "14:25", status_ar: "حاضر", status_en: "Present" },
   { id: "a-6", employee_ar: "م. سعد المطيري", employee_en: "Saad Al-Mutairi", date: "2026-03-06", check_in: "07:55", check_out: "14:30", status_ar: "حاضر", status_en: "Present" },
+  { id: "a-7", employee_ar: "م. يوسف العسيري", employee_en: "Yousef Al-Asiri", date: "2026-03-06", check_in: "07:40", check_out: "14:30", status_ar: "حاضر", status_en: "Present" },
+  { id: "a-8", employee_ar: "م. بندر القرني", employee_en: "Bandar Al-Qarni", date: "2026-03-06", check_in: "08:10", check_out: "14:20", status_ar: "متأخر", status_en: "Late" },
+  { id: "a-9", employee_ar: "أ. عمر الشمراني", employee_en: "Omar Al-Shamrani", date: "2026-03-06", check_in: "07:35", check_out: "14:30", status_ar: "حاضر", status_en: "Present" },
+  { id: "a-10", employee_ar: "م. حسن الشريف", employee_en: "Hassan Al-Sharif", date: "2026-03-06", check_in: "—", check_out: "—", status_ar: "غائب", status_en: "Absent" },
 ];
 
 // ─── Admissions ─────────────────────────────────────────
@@ -108,37 +119,89 @@ export const MOCK_APPLICATIONS = [
   { id: "app-6", name_ar: "نايف القحطاني", name_en: "Naif Al-Qahtani", program_ar: "القوى الكهربائية", program_en: "Electrical Power", gpa: 3.95, status_ar: "مقبول", status_en: "Accepted", date: "2026-02-18" },
   { id: "app-7", name_ar: "خالد البشري", name_en: "Khalid Al-Bishri", program_ar: "التبريد والتكييف", program_en: "HVAC", gpa: 3.60, status_ar: "قيد المراجعة", status_en: "Under Review", date: "2026-02-24" },
   { id: "app-8", name_ar: "مشعل الشمري", name_en: "Mishaal Al-Shamri", program_ar: "تطوير البرمجيات", program_en: "Software Development", gpa: 4.70, status_ar: "مقبول", status_en: "Accepted", date: "2026-02-12" },
+  { id: "app-9", name_ar: "عبدالمجيد الرويلي", name_en: "Abdulmajid Al-Ruwaili", program_ar: "أمن المعلومات", program_en: "Cybersecurity", gpa: 4.10, status_ar: "مقبول", status_en: "Accepted", date: "2026-02-17" },
+  { id: "app-10", name_ar: "سامي الجهني", name_en: "Sami Al-Juhani", program_ar: "الإلكترونيات", program_en: "Electronics", gpa: 3.30, status_ar: "قيد المراجعة", status_en: "Under Review", date: "2026-02-25" },
+  { id: "app-11", name_ar: "وليد البقمي", name_en: "Walid Al-Bugami", program_ar: "اللحام والتشكيل", program_en: "Welding & Fabrication", gpa: 3.70, status_ar: "مقبول", status_en: "Accepted", date: "2026-02-19" },
+  { id: "app-12", name_ar: "ريان المري", name_en: "Rayan Al-Marri", program_ar: "التسويق", program_en: "Marketing", gpa: 2.80, status_ar: "مرفوض", status_en: "Rejected", date: "2026-02-26" },
 ];
 
 export const MOCK_TRAINEES = [
-  // IT Department
+  // IT Department — تطوير البرمجيات
   { id: "t-1", name_ar: "يوسف العمري", name_en: "Yousef Al-Amri", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 5, gpa: 3.92, status_ar: "منتظم", status_en: "Active" },
   { id: "t-2", name_ar: "عادل الشمراني", name_en: "Adel Al-Shamrani", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 5, gpa: 4.10, status_ar: "متدرب تعاوني", status_en: "Coop" },
   { id: "t-3", name_ar: "محمد الحارثي", name_en: "Mohammed Al-Harthi", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 3, gpa: 3.65, status_ar: "منتظم", status_en: "Active" },
+  // IT Department — قواعد البيانات
   { id: "t-4", name_ar: "عبدالله المحمدي", name_en: "Abdullah Al-Mohammadi", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 4, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
   { id: "t-5", name_ar: "سعيد القرني", name_en: "Saeed Al-Qarni", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 3, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  // IT Department — الدعم الفني
   { id: "t-6", name_ar: "راكان السبيعي", name_en: "Rakan Al-Subai'i", program_ar: "الدعم الفني", program_en: "Tech Support", level: 4, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
   { id: "t-7", name_ar: "حمد الدوسري", name_en: "Hamad Al-Dosari", program_ar: "الدعم الفني", program_en: "Tech Support", level: 2, gpa: 3.20, status_ar: "منتظم", status_en: "Active" },
-  // Networks Department
+  // Networks Department — أمن المعلومات
   { id: "t-8", name_ar: "سلمان القرني", name_en: "Salman Al-Qarni", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 4, gpa: 4.25, status_ar: "منتظم", status_en: "Active" },
   { id: "t-9", name_ar: "فهد العنزي", name_en: "Fahd Al-Anazi", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 3, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  // Networks Department — إدارة الشبكات
   { id: "t-10", name_ar: "خالد الشهراني", name_en: "Khalid Al-Shahrani", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 5, gpa: 3.88, status_ar: "متدرب تعاوني", status_en: "Coop" },
   { id: "t-11", name_ar: "عبدالرحمن الحربي", name_en: "Abdulrahman Al-Harbi", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 2, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
-  // Admin Sciences
+  // Admin Sciences — الإدارة المكتبية
   { id: "t-12", name_ar: "ماجد السبيعي", name_en: "Majed Al-Subai'i", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 4, gpa: 3.71, status_ar: "منتظم", status_en: "Active" },
+  // Admin Sciences — المحاسبة
   { id: "t-13", name_ar: "بدر الغامدي", name_en: "Badr Al-Ghamdi", program_ar: "المحاسبة", program_en: "Accounting", level: 5, gpa: 4.30, status_ar: "متدرب تعاوني", status_en: "Coop" },
   { id: "t-14", name_ar: "نواف المطيري", name_en: "Nawaf Al-Mutairi", program_ar: "المحاسبة", program_en: "Accounting", level: 3, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  // Admin Sciences — التسويق
   { id: "t-15", name_ar: "تركي الشمري", name_en: "Turki Al-Shamri", program_ar: "التسويق", program_en: "Marketing", level: 4, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
-  // Electrical
+  // Electrical — القوى الكهربائية
   { id: "t-16", name_ar: "مشاري العتيبي", name_en: "Mishari Al-Otaibi", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 4, gpa: 3.85, status_ar: "منتظم", status_en: "Active" },
+  // Electrical — الإلكترونيات
   { id: "t-17", name_ar: "صالح الغامدي", name_en: "Saleh Al-Ghamdi", program_ar: "الإلكترونيات", program_en: "Electronics", level: 3, gpa: 3.40, status_ar: "منتظم", status_en: "Active" },
-  // Mechanical
+  // Mechanical — التبريد والتكييف
   { id: "t-18", name_ar: "عبدالعزيز الحربي", name_en: "Abdulaziz Al-Harbi", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 4, gpa: 3.75, status_ar: "منتظم", status_en: "Active" },
+  // Mechanical — اللحام والتشكيل
   { id: "t-19", name_ar: "فارس القحطاني", name_en: "Fares Al-Qahtani", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 3, gpa: 3.15, status_ar: "منتظم", status_en: "Active" },
   // Special statuses
   { id: "t-20", name_ar: "سلطان العتيبي", name_en: "Sultan Al-Otaibi", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 3, gpa: 2.80, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
   { id: "t-21", name_ar: "ناصر الشهري", name_en: "Nasser Al-Shahri", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 4, gpa: 3.95, status_ar: "متدرب تعاوني", status_en: "Coop" },
   { id: "t-22", name_ar: "عمر العسيري", name_en: "Omar Al-Asiri", program_ar: "المحاسبة", program_en: "Accounting", level: 2, gpa: 2.50, status_ar: "منسحب", status_en: "Withdrawn" },
+  // ─── Additional trainees (t-23 to t-50) ───────────────
+  // تطوير البرمجيات (more)
+  { id: "t-23", name_ar: "زياد الجهني", name_en: "Ziyad Al-Juhani", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 4, gpa: 4.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-24", name_ar: "عبدالملك الخالدي", name_en: "Abdulmalik Al-Khalidi", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 2, gpa: 3.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-25", name_ar: "إبراهيم الشلوي", name_en: "Ibrahim Al-Shalawi", program_ar: "تطوير البرمجيات", program_en: "Software Dev", level: 1, gpa: 4.00, status_ar: "منتظم", status_en: "Active" },
+  // قواعد البيانات (more)
+  { id: "t-26", name_ar: "أنس البقمي", name_en: "Anas Al-Bugami", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 5, gpa: 4.20, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-27", name_ar: "حسين المري", name_en: "Hussain Al-Marri", program_ar: "قواعد البيانات", program_en: "Database Admin", level: 2, gpa: 2.90, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // الدعم الفني (more)
+  { id: "t-28", name_ar: "طلال الرويلي", name_en: "Talal Al-Ruwaili", program_ar: "الدعم الفني", program_en: "Tech Support", level: 3, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-29", name_ar: "مهند العمري", name_en: "Muhannad Al-Amri", program_ar: "الدعم الفني", program_en: "Tech Support", level: 1, gpa: 3.75, status_ar: "منتظم", status_en: "Active" },
+  // أمن المعلومات (more)
+  { id: "t-30", name_ar: "وائل الخالدي", name_en: "Wael Al-Khalidi", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 5, gpa: 4.80, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-31", name_ar: "رائد الشلوي", name_en: "Raed Al-Shalawi", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 2, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-32", name_ar: "عبدالكريم الجهني", name_en: "Abdulkarim Al-Juhani", program_ar: "أمن المعلومات", program_en: "Cybersecurity", level: 1, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  // إدارة الشبكات (more)
+  { id: "t-33", name_ar: "حمزة البقمي", name_en: "Hamza Al-Bugami", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 3, gpa: 3.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-34", name_ar: "سامي الرويلي", name_en: "Sami Al-Ruwaili", program_ar: "إدارة الشبكات", program_en: "Network Admin", level: 1, gpa: 2.60, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // الإدارة المكتبية (more)
+  { id: "t-35", name_ar: "هاني المري", name_en: "Hani Al-Marri", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 3, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-36", name_ar: "رامي الشلوي", name_en: "Rami Al-Shalawi", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 2, gpa: 3.90, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-37", name_ar: "وسام العمري", name_en: "Wisam Al-Amri", program_ar: "الإدارة المكتبية", program_en: "Office Admin", level: 1, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
+  // المحاسبة (more)
+  { id: "t-38", name_ar: "ثامر الخالدي", name_en: "Thamer Al-Khalidi", program_ar: "المحاسبة", program_en: "Accounting", level: 4, gpa: 4.15, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-39", name_ar: "عبدالإله الجهني", name_en: "Abdulilah Al-Juhani", program_ar: "المحاسبة", program_en: "Accounting", level: 1, gpa: 3.35, status_ar: "منتظم", status_en: "Active" },
+  // التسويق (more)
+  { id: "t-40", name_ar: "أيمن البقمي", name_en: "Ayman Al-Bugami", program_ar: "التسويق", program_en: "Marketing", level: 2, gpa: 2.00, status_ar: "مفصول", status_en: "Dismissed" },
+  { id: "t-41", name_ar: "حاتم المري", name_en: "Hatem Al-Marri", program_ar: "التسويق", program_en: "Marketing", level: 3, gpa: 3.10, status_ar: "منتظم", status_en: "Active" },
+  // القوى الكهربائية (more)
+  { id: "t-42", name_ar: "ماهر الرويلي", name_en: "Maher Al-Ruwaili", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 5, gpa: 4.35, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-43", name_ar: "غازي الشلوي", name_en: "Ghazi Al-Shalawi", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 2, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-44", name_ar: "مروان العمري", name_en: "Marwan Al-Amri", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 1, gpa: 2.40, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  // الإلكترونيات (more)
+  { id: "t-45", name_ar: "خلف الخالدي", name_en: "Khalaf Al-Khalidi", program_ar: "الإلكترونيات", program_en: "Electronics", level: 4, gpa: 3.95, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-46", name_ar: "فواز الجهني", name_en: "Fawaz Al-Juhani", program_ar: "الإلكترونيات", program_en: "Electronics", level: 2, gpa: 3.15, status_ar: "مؤجل", status_en: "Deferred" },
+  // التبريد والتكييف (more)
+  { id: "t-47", name_ar: "سراج البقمي", name_en: "Siraj Al-Bugami", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 3, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-48", name_ar: "طارق المري", name_en: "Tariq Al-Marri", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 2, gpa: 2.75, status_ar: "مؤجل", status_en: "Deferred" },
+  // اللحام والتشكيل (more)
+  { id: "t-49", name_ar: "نبيل الرويلي", name_en: "Nabil Al-Ruwaili", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 4, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-50", name_ar: "جابر الشلوي", name_en: "Jaber Al-Shalawi", program_ar: "اللحام والتشكيل", program_en: "Welding", level: 2, gpa: 2.95, status_ar: "منسحب", status_en: "Withdrawn" },
 ];
 
 // ─── Finance ────────────────────────────────────────────
@@ -167,6 +230,8 @@ export const MOCK_MAINTENANCE = [
   { id: "mt-1", title_ar: "إصلاح تكييف المبنى A", title_en: "Building A AC Repair", location_ar: "المبنى A - الدور 2", location_en: "Building A - Floor 2", priority_ar: "عاجل", priority_en: "Urgent", status_ar: "قيد التنفيذ", status_en: "In Progress", date: "2026-03-05" },
   { id: "mt-2", title_ar: "صيانة دورية للمصاعد", title_en: "Elevator Routine Maintenance", location_ar: "جميع المباني", location_en: "All Buildings", priority_ar: "عادي", priority_en: "Normal", status_ar: "مجدول", status_en: "Scheduled", date: "2026-03-10" },
   { id: "mt-3", title_ar: "إصلاح تسرب مياه", title_en: "Water Leak Repair", location_ar: "المبنى C - دورات المياه", location_en: "Building C - Restrooms", priority_ar: "عاجل", priority_en: "Urgent", status_ar: "مكتمل", status_en: "Completed", date: "2026-03-01" },
+  { id: "mt-4", title_ar: "استبدال إنارة الممرات", title_en: "Corridor Lighting Replacement", location_ar: "المبنى B - جميع الأدوار", location_en: "Building B - All Floors", priority_ar: "عادي", priority_en: "Normal", status_ar: "قيد التنفيذ", status_en: "In Progress", date: "2026-03-04" },
+  { id: "mt-5", title_ar: "صيانة أجهزة مختبر الشبكات", title_en: "Network Lab Equipment Maintenance", location_ar: "المبنى A - LAB-2", location_en: "Building A - LAB-2", priority_ar: "متوسط", priority_en: "Medium", status_ar: "مجدول", status_en: "Scheduled", date: "2026-03-12" },
 ];
 
 // ─── Tasks & Plans ──────────────────────────────────────
@@ -177,6 +242,10 @@ export const MOCK_TASKS = [
   { id: "tk-4", title_ar: "مراجعة عقود الصيانة", title_en: "Review maintenance contracts", assignee_ar: "أ. سلطان الغامدي", assignee_en: "Sultan Al-Ghamdi", due: "2026-03-12", priority_ar: "عالي", priority_en: "High", status_ar: "قيد التنفيذ", status_en: "In Progress" },
   { id: "tk-5", title_ar: "تقييم أداء المدربين", title_en: "Trainer performance evaluation", assignee_ar: "أ. فهد العتيبي", assignee_en: "Fahd Al-Otaibi", due: "2026-03-25", priority_ar: "متوسط", priority_en: "Medium", status_ar: "لم يبدأ", status_en: "Not Started" },
   { id: "tk-6", title_ar: "إعداد الميزانية التقديرية", title_en: "Prepare estimated budget", assignee_ar: "أ. نورة الحربي", assignee_en: "Noura Al-Harbi", due: "2026-03-30", priority_ar: "عالي", priority_en: "High", status_ar: "لم يبدأ", status_en: "Not Started" },
+  { id: "tk-7", title_ar: "تجهيز مختبر الذكاء الاصطناعي", title_en: "Set up AI laboratory", assignee_ar: "م. فيصل الدوسري", assignee_en: "Faisal Al-Dosari", due: "2026-04-10", priority_ar: "عالي", priority_en: "High", status_ar: "قيد التنفيذ", status_en: "In Progress" },
+  { id: "tk-8", title_ar: "تحديث خطط الطوارئ والإخلاء", title_en: "Update emergency evacuation plans", assignee_ar: "م. ناصر العتيبي", assignee_en: "Nasser Al-Otaibi", due: "2026-03-18", priority_ar: "عالي", priority_en: "High", status_ar: "مكتمل", status_en: "Completed" },
+  { id: "tk-9", title_ar: "إعداد جدول الاختبارات النهائية", title_en: "Prepare final exam schedule", assignee_ar: "م. عبدالعزيز الشهري", assignee_en: "Abdulaziz Al-Shahri", due: "2026-04-05", priority_ar: "متوسط", priority_en: "Medium", status_ar: "لم يبدأ", status_en: "Not Started" },
+  { id: "tk-10", title_ar: "متابعة تقارير التدريب التعاوني", title_en: "Follow up on coop training reports", assignee_ar: "أ. سلطان الغامدي", assignee_en: "Sultan Al-Ghamdi", due: "2026-03-28", priority_ar: "متوسط", priority_en: "Medium", status_ar: "قيد التنفيذ", status_en: "In Progress" },
 ];
 
 export const MOCK_PLANS = [
@@ -196,6 +265,122 @@ export const MOCK_STANDARDS = [
   { id: "st-7", code: "NCAAA-7", name_ar: "البنية التحتية والمرافق", name_en: "Infrastructure & Facilities", score: 90, status_ar: "مستوفى", status_en: "Met" },
 ];
 
+// ─── Quality Assessments (تقييمات الجودة) ───────────────
+export const MOCK_QUALITY_ASSESSMENTS = [
+  { id: "as-1", standard_code: "NCAAA-1", standard_ar: "المهمة والحوكمة والإدارة", standard_en: "Mission, Governance & Administration", period: "1447-1", score: 92, assessor_ar: "د. سارة المطيري", assessor_en: "Dr. Sarah Al-Mutairi", status_ar: "مكتمل", status_en: "Completed", date: "2026-01-15" },
+  { id: "as-2", standard_code: "NCAAA-2", standard_ar: "التعليم والتعلم", standard_en: "Teaching & Learning", period: "1447-1", score: 85, assessor_ar: "م. خالد القحطاني", assessor_en: "Eng. Khalid Al-Qahtani", status_ar: "مكتمل", status_en: "Completed", date: "2026-01-20" },
+  { id: "as-3", standard_code: "NCAAA-3", standard_ar: "البحث العلمي والابتكار", standard_en: "Research & Innovation", period: "1447-1", score: 78, assessor_ar: "د. أحمد المنصور", assessor_en: "Dr. Ahmed Al-Mansour", status_ar: "مكتمل", status_en: "Completed", date: "2026-01-25" },
+  { id: "as-4", standard_code: "NCAAA-5", standard_ar: "إدارة الجودة", standard_en: "Quality Management", period: "1447-1", score: 91, assessor_ar: "د. سارة المطيري", assessor_en: "Dr. Sarah Al-Mutairi", status_ar: "مكتمل", status_en: "Completed", date: "2026-02-01" },
+  { id: "as-5", standard_code: "NCAAA-6", standard_ar: "الموارد البشرية", standard_en: "Human Resources", period: "1447-2", score: null, assessor_ar: null, assessor_en: null, status_ar: "مجدول", status_en: "Scheduled", date: "2026-04-01" },
+  { id: "as-6", standard_code: "NCAAA-7", standard_ar: "البنية التحتية والمرافق", standard_en: "Infrastructure & Facilities", period: "1447-2", score: null, assessor_ar: null, assessor_en: null, status_ar: "مجدول", status_en: "Scheduled", date: "2026-04-15" },
+];
+
+// ─── Research Projects (المشاريع البحثية) ───────────────
+export const MOCK_RESEARCH_PROJECTS = [
+  { id: "rp-1", title_ar: "أثر التعلم المدمج على التحصيل الأكاديمي", title_en: "Impact of Blended Learning on Academic Achievement", pi_ar: "د. سارة المطيري", pi_en: "Dr. Sarah Al-Mutairi", budget: 50000, spent: 32000, status_ar: "قيد التنفيذ", status_en: "In Progress", start_date: "2026-01-01", end_date: "2026-12-31" },
+  { id: "rp-2", title_ar: "تقييم برامج التدريب التقني في المملكة", title_en: "Evaluation of Technical Training Programs in KSA", pi_ar: "م. خالد القحطاني", pi_en: "Eng. Khalid Al-Qahtani", budget: 30000, spent: 30000, status_ar: "مكتمل", status_en: "Completed", start_date: "2025-09-01", end_date: "2026-02-28" },
+  { id: "rp-3", title_ar: "تطوير مناهج أمن المعلومات وفق المعايير الدولية", title_en: "Developing Cybersecurity Curricula per International Standards", pi_ar: "م. عبدالعزيز الشهري", pi_en: "Eng. Abdulaziz Al-Shahri", budget: 40000, spent: 15000, status_ar: "قيد التنفيذ", status_en: "In Progress", start_date: "2026-02-01", end_date: "2026-11-30" },
+  { id: "rp-4", title_ar: "أثر التدريب التعاوني على فرص التوظيف", title_en: "Impact of Cooperative Training on Employment Opportunities", pi_ar: "أ. سلطان الغامدي", pi_en: "Sultan Al-Ghamdi", budget: 25000, spent: 0, status_ar: "معلق", status_en: "Pending", start_date: "2026-03-15", end_date: "2026-09-30" },
+  { id: "rp-5", title_ar: "استخدام الذكاء الاصطناعي في التعليم التقني", title_en: "Using Artificial Intelligence in Technical Education", pi_ar: "م. فيصل الدوسري", pi_en: "Eng. Faisal Al-Dosari", budget: 60000, spent: 0, status_ar: "معتمد", status_en: "Approved", start_date: "2026-04-01", end_date: "2027-03-31" },
+];
+
+// ─── Innovation Proposals (مقترحات الابتكار) ────────────
+export const MOCK_INNOVATION_PROPOSALS = [
+  { id: "in-1", title_ar: "نظام حضور ذكي بالتعرف على الوجه", title_en: "Smart Attendance System with Facial Recognition", proposer_ar: "م. خالد القحطاني", proposer_en: "Eng. Khalid Al-Qahtani", status_ar: "معتمد", status_en: "Approved", date: "2026-02-15", category_ar: "تقنية", category_en: "Technology" },
+  { id: "in-2", title_ar: "تطبيق جوال لتتبع طلبات الصيانة", title_en: "Mobile App for Maintenance Request Tracking", proposer_ar: "أ. محمد الدوسري", proposer_en: "Mohammed Al-Dosari", status_ar: "معلق", status_en: "Pending", date: "2026-03-01", category_ar: "خدمات", category_en: "Services" },
+  { id: "in-3", title_ar: "منصة تقييم إلكتروني للمقررات التدريبية", title_en: "Electronic Assessment Platform for Training Courses", proposer_ar: "د. أحمد المنصور", proposer_en: "Dr. Ahmed Al-Mansour", status_ar: "معتمد", status_en: "Approved", date: "2026-01-20", category_ar: "تعليم", category_en: "Education" },
+  { id: "in-4", title_ar: "روبوت محادثة للإرشاد الأكاديمي", title_en: "Academic Advising Chatbot", proposer_ar: "م. فيصل الدوسري", proposer_en: "Eng. Faisal Al-Dosari", status_ar: "قيد المراجعة", status_en: "Under Review", date: "2026-03-05", category_ar: "تقنية", category_en: "Technology" },
+  { id: "in-5", title_ar: "نظام إنذار مبكر للمتعثرين أكاديمياً", title_en: "Early Warning System for At-Risk Students", proposer_ar: "د. سارة المطيري", proposer_en: "Dr. Sarah Al-Mutairi", status_ar: "معتمد", status_en: "Approved", date: "2026-02-28", category_ar: "أكاديمي", category_en: "Academic" },
+];
+
+// ─── Quality KPIs (مؤشرات أداء الجودة) ─────────────────
+export const MOCK_QUALITY_KPIS = {
+  overall_quality_score: 86.7,
+  standards_met: 5,
+  standards_total: 7,
+  active_research: 2,
+  innovation_approved: 3,
+  assessments_completed: 4,
+  assessments_total: 6,
+  next_accreditation: "1448-01-15",
+  improvement_plans: 12,
+  staff_trained_quality: 18,
+};
+
+// ─── Training Sections (شعب تدريبية) ────────────────────
+export const MOCK_TRAINING_SECTIONS = [
+  // تطوير البرمجيات
+  { id: "sec-1", section_code: "SD-5-A", course_ar: "مشروع التخرج", course_en: "Graduation Project", trainer_ar: "م. خالد القحطاني", trainer_id: "tr-1", specialization_ar: "تطوير البرمجيات", level: 5, day_ar: "الأحد", time_start: "08:00", time_end: "09:40", room: "LAB-1", capacity: 25, enrolled: 22, semester: "1447-2" },
+  { id: "sec-2", section_code: "SD-3-A", course_ar: "برمجة Java", course_en: "Java Programming", trainer_ar: "م. فيصل الدوسري", trainer_id: "tr-15", specialization_ar: "تطوير البرمجيات", level: 3, day_ar: "الاثنين", time_start: "08:00", time_end: "09:40", room: "LAB-1", capacity: 30, enrolled: 28, semester: "1447-2" },
+  { id: "sec-3", section_code: "SD-4-A", course_ar: "هياكل البيانات", course_en: "Data Structures", trainer_ar: "م. خالد القحطاني", trainer_id: "tr-1", specialization_ar: "تطوير البرمجيات", level: 4, day_ar: "الثلاثاء", time_start: "10:00", time_end: "11:40", room: "LAB-1", capacity: 30, enrolled: 26, semester: "1447-2" },
+  { id: "sec-4", section_code: "SD-2-A", course_ar: "تطوير الويب", course_en: "Web Development", trainer_ar: "م. فيصل الدوسري", trainer_id: "tr-15", specialization_ar: "تطوير البرمجيات", level: 2, day_ar: "الأربعاء", time_start: "08:00", time_end: "09:40", room: "LAB-3", capacity: 30, enrolled: 30, semester: "1447-2" },
+  // قواعد البيانات
+  { id: "sec-5", section_code: "DB-3-A", course_ar: "قواعد البيانات", course_en: "Database Systems", trainer_ar: "أ. محمد الدوسري", trainer_id: "tr-2", specialization_ar: "قواعد البيانات", level: 3, day_ar: "الأحد", time_start: "10:00", time_end: "11:40", room: "LAB-2", capacity: 25, enrolled: 23, semester: "1447-2" },
+  { id: "sec-6", section_code: "DB-4-A", course_ar: "إدارة قواعد البيانات", course_en: "Database Administration", trainer_ar: "أ. محمد الدوسري", trainer_id: "tr-2", specialization_ar: "قواعد البيانات", level: 4, day_ar: "الثلاثاء", time_start: "08:00", time_end: "09:40", room: "LAB-2", capacity: 25, enrolled: 20, semester: "1447-2" },
+  // الدعم الفني
+  { id: "sec-7", section_code: "TS-2-A", course_ar: "صيانة الحاسب", course_en: "Computer Maintenance", trainer_ar: "م. سعد المطيري", trainer_id: "tr-10", specialization_ar: "الدعم الفني", level: 2, day_ar: "الاثنين", time_start: "10:00", time_end: "11:40", room: "WORK-1", capacity: 20, enrolled: 18, semester: "1447-2" },
+  { id: "sec-8", section_code: "TS-3-A", course_ar: "أنظمة التشغيل", course_en: "Operating Systems", trainer_ar: "م. حسن الشريف", trainer_id: "tr-16", specialization_ar: "الدعم الفني", level: 3, day_ar: "الأربعاء", time_start: "10:00", time_end: "11:40", room: "LAB-3", capacity: 25, enrolled: 22, semester: "1447-2" },
+  { id: "sec-9", section_code: "TS-4-A", course_ar: "شبكات الحاسب", course_en: "Computer Networks", trainer_ar: "م. سعد المطيري", trainer_id: "tr-10", specialization_ar: "الدعم الفني", level: 4, day_ar: "الخميس", time_start: "08:00", time_end: "09:40", room: "LAB-2", capacity: 25, enrolled: 21, semester: "1447-2" },
+  // أمن المعلومات
+  { id: "sec-10", section_code: "CS-4-A", course_ar: "الاختراق الأخلاقي", course_en: "Ethical Hacking", trainer_ar: "م. عبدالعزيز الشهري", trainer_id: "tr-3", specialization_ar: "أمن المعلومات", level: 4, day_ar: "الأحد", time_start: "12:00", time_end: "13:40", room: "LAB-3", capacity: 20, enrolled: 20, semester: "1447-2" },
+  { id: "sec-11", section_code: "CS-3-A", course_ar: "التشفير وأمن البيانات", course_en: "Cryptography & Data Security", trainer_ar: "م. عبدالعزيز الشهري", trainer_id: "tr-3", specialization_ar: "أمن المعلومات", level: 3, day_ar: "الثلاثاء", time_start: "12:00", time_end: "13:40", room: "LAB-3", capacity: 25, enrolled: 24, semester: "1447-2" },
+  { id: "sec-12", section_code: "CS-5-A", course_ar: "أمن الشبكات", course_en: "Network Security", trainer_ar: "م. عبدالعزيز الشهري", trainer_id: "tr-3", specialization_ar: "أمن المعلومات", level: 5, day_ar: "الأربعاء", time_start: "12:00", time_end: "13:40", room: "LAB-3", capacity: 20, enrolled: 18, semester: "1447-2" },
+  // إدارة الشبكات
+  { id: "sec-13", section_code: "NA-3-A", course_ar: "بروتوكولات الشبكات", course_en: "Network Protocols", trainer_ar: "م. أحمد الزهراني", trainer_id: "tr-4", specialization_ar: "إدارة الشبكات", level: 3, day_ar: "الاثنين", time_start: "12:00", time_end: "13:40", room: "LAB-2", capacity: 25, enrolled: 22, semester: "1447-2" },
+  { id: "sec-14", section_code: "NA-4-A", course_ar: "إدارة الخوادم", course_en: "Server Administration", trainer_ar: "م. عادل الرشيدي", trainer_id: "tr-18", specialization_ar: "إدارة الشبكات", level: 4, day_ar: "الخميس", time_start: "10:00", time_end: "11:40", room: "LAB-2", capacity: 25, enrolled: 20, semester: "1447-2" },
+  // الإدارة المكتبية
+  { id: "sec-15", section_code: "OA-2-A", course_ar: "السكرتارية التنفيذية", course_en: "Executive Secretarial", trainer_ar: "أ. سلطان الغامدي", trainer_id: "tr-5", specialization_ar: "الإدارة المكتبية", level: 2, day_ar: "الأحد", time_start: "08:00", time_end: "09:40", room: "A-101", capacity: 35, enrolled: 32, semester: "1447-2" },
+  { id: "sec-16", section_code: "OA-3-A", course_ar: "إدارة المكاتب الحديثة", course_en: "Modern Office Management", trainer_ar: "أ. ياسر البلوي", trainer_id: "tr-17", specialization_ar: "الإدارة المكتبية", level: 3, day_ar: "الاثنين", time_start: "08:00", time_end: "09:40", room: "A-102", capacity: 35, enrolled: 30, semester: "1447-2" },
+  // المحاسبة
+  { id: "sec-17", section_code: "AC-3-A", course_ar: "محاسبة مالية", course_en: "Financial Accounting", trainer_ar: "أ. نورة الحربي", trainer_id: "tr-6", specialization_ar: "المحاسبة", level: 3, day_ar: "الثلاثاء", time_start: "08:00", time_end: "09:40", room: "B-201", capacity: 35, enrolled: 33, semester: "1447-2" },
+  { id: "sec-18", section_code: "AC-4-A", course_ar: "محاسبة إدارية", course_en: "Managerial Accounting", trainer_ar: "أ. نورة الحربي", trainer_id: "tr-6", specialization_ar: "المحاسبة", level: 4, day_ar: "الأربعاء", time_start: "08:00", time_end: "09:40", room: "B-201", capacity: 30, enrolled: 28, semester: "1447-2" },
+  { id: "sec-19", section_code: "AC-5-A", course_ar: "مراجعة وتدقيق", course_en: "Auditing", trainer_ar: "أ. نورة الحربي", trainer_id: "tr-6", specialization_ar: "المحاسبة", level: 5, day_ar: "الخميس", time_start: "08:00", time_end: "09:40", room: "B-202", capacity: 25, enrolled: 22, semester: "1447-2" },
+  // التسويق
+  { id: "sec-20", section_code: "MK-3-A", course_ar: "التسويق الرقمي", course_en: "Digital Marketing", trainer_ar: "أ. عبدالله الحربي", trainer_id: "tr-7", specialization_ar: "التسويق", level: 3, day_ar: "الأحد", time_start: "10:00", time_end: "11:40", room: "A-102", capacity: 30, enrolled: 25, semester: "1447-2" },
+  // القوى الكهربائية
+  { id: "sec-21", section_code: "PM-3-A", course_ar: "الدوائر الكهربائية", course_en: "Electrical Circuits", trainer_ar: "م. فهد الحربي", trainer_id: "tr-8", specialization_ar: "القوى الكهربائية", level: 3, day_ar: "الاثنين", time_start: "10:00", time_end: "11:40", room: "C-301", capacity: 25, enrolled: 24, semester: "1447-2" },
+  { id: "sec-22", section_code: "PM-4-A", course_ar: "أنظمة التحكم الكهربائي", course_en: "Electrical Control Systems", trainer_ar: "م. طارق السلمي", trainer_id: "tr-20", specialization_ar: "القوى الكهربائية", level: 4, day_ar: "الأربعاء", time_start: "10:00", time_end: "11:40", room: "C-301", capacity: 25, enrolled: 22, semester: "1447-2" },
+  // الإلكترونيات
+  { id: "sec-23", section_code: "EC-3-A", course_ar: "الإلكترونيات التناظرية", course_en: "Analog Electronics", trainer_ar: "م. يوسف العسيري", trainer_id: "tr-13", specialization_ar: "الإلكترونيات", level: 3, day_ar: "الثلاثاء", time_start: "10:00", time_end: "11:40", room: "WORK-2", capacity: 20, enrolled: 18, semester: "1447-2" },
+  // التبريد والتكييف
+  { id: "sec-24", section_code: "AC-3-B", course_ar: "أنظمة التبريد", course_en: "Refrigeration Systems", trainer_ar: "م. ناصر العتيبي", trainer_id: "tr-9", specialization_ar: "التبريد والتكييف", level: 3, day_ar: "الأحد", time_start: "12:00", time_end: "13:40", room: "WORK-1", capacity: 20, enrolled: 18, semester: "1447-2" },
+  // اللحام والتشكيل
+  { id: "sec-25", section_code: "WD-3-A", course_ar: "اللحام بالقوس الكهربائي", course_en: "Arc Welding", trainer_ar: "م. بندر القرني", trainer_id: "tr-14", specialization_ar: "اللحام والتشكيل", level: 3, day_ar: "الثلاثاء", time_start: "12:00", time_end: "13:40", room: "WORK-2", capacity: 15, enrolled: 12, semester: "1447-2" },
+];
+
+// ─── Weekly Attendance Summary (ملخص الحضور الأسبوعي) ───
+export const MOCK_WEEKLY_ATTENDANCE = [
+  { day_ar: "الأحد", day_en: "Sun", date: "2026-03-01", present: 425, absent: 28, late: 22, leave: 25 },
+  { day_ar: "الاثنين", day_en: "Mon", date: "2026-03-02", present: 430, absent: 22, late: 25, leave: 23 },
+  { day_ar: "الثلاثاء", day_en: "Tue", date: "2026-03-03", present: 418, absent: 35, late: 20, leave: 27 },
+  { day_ar: "الأربعاء", day_en: "Wed", date: "2026-03-04", present: 422, absent: 30, late: 28, leave: 20 },
+  { day_ar: "الخميس", day_en: "Thu", date: "2026-03-05", present: 410, absent: 25, late: 18, leave: 47 },
+  { day_ar: "الأحد", day_en: "Sun", date: "2026-03-08", present: 435, absent: 20, late: 24, leave: 21 },
+  { day_ar: "الاثنين", day_en: "Mon", date: "2026-03-09", present: 428, absent: 26, late: 21, leave: 25 },
+];
+
+// ─── Monthly Budget Spending (إنفاق الميزانية الشهري) ───
+export const MOCK_MONTHLY_BUDGET = [
+  { month_ar: "شوال", month_en: "Oct", month_num: 10, allocated: 5200000, spent: 480000 },
+  { month_ar: "ذو القعدة", month_en: "Nov", month_num: 11, allocated: 5200000, spent: 1050000 },
+  { month_ar: "ذو الحجة", month_en: "Dec", month_num: 12, allocated: 5200000, spent: 1680000 },
+  { month_ar: "محرم", month_en: "Jan", month_num: 1, allocated: 5200000, spent: 2340000 },
+  { month_ar: "صفر", month_en: "Feb", month_num: 2, allocated: 5200000, spent: 2980000 },
+  { month_ar: "ربيع الأول", month_en: "Mar", month_num: 3, allocated: 5200000, spent: 3484000 },
+];
+
+// ─── Reports (التقارير) ─────────────────────────────────
+export const MOCK_REPORTS = [
+  { id: "rpt-1", title_ar: "التقرير الشهري — فبراير 2026", title_en: "Monthly Report — February 2026", type_ar: "شهري", type_en: "Monthly", period: "2026-02", author_ar: "د. سارة المطيري", author_en: "Dr. Sarah Al-Mutairi", status_ar: "معتمد", status_en: "Approved", date: "2026-03-03" },
+  { id: "rpt-2", title_ar: "التقرير الشهري — يناير 2026", title_en: "Monthly Report — January 2026", type_ar: "شهري", type_en: "Monthly", period: "2026-01", author_ar: "د. سارة المطيري", author_en: "Dr. Sarah Al-Mutairi", status_ar: "معتمد", status_en: "Approved", date: "2026-02-05" },
+  { id: "rpt-3", title_ar: "التقرير الشهري — ديسمبر 2025", title_en: "Monthly Report — December 2025", type_ar: "شهري", type_en: "Monthly", period: "2025-12", author_ar: "أ. نورة الحربي", author_en: "Noura Al-Harbi", status_ar: "معتمد", status_en: "Approved", date: "2026-01-04" },
+  { id: "rpt-4", title_ar: "التقرير الربعي — الربع الأول 2026", title_en: "Quarterly Report — Q1 2026", type_ar: "ربعي", type_en: "Quarterly", period: "2026-Q1", author_ar: "د. سارة المطيري", author_en: "Dr. Sarah Al-Mutairi", status_ar: "مسودة", status_en: "Draft", date: "2026-03-05" },
+  { id: "rpt-5", title_ar: "التقرير الربعي — الربع الرابع 2025", title_en: "Quarterly Report — Q4 2025", type_ar: "ربعي", type_en: "Quarterly", period: "2025-Q4", author_ar: "د. سارة المطيري", author_en: "Dr. Sarah Al-Mutairi", status_ar: "معتمد", status_en: "Approved", date: "2026-01-10" },
+  { id: "rpt-6", title_ar: "التقرير النصف سنوي — 2025", title_en: "Semi-Annual Report — 2025", type_ar: "نصف سنوي", type_en: "Semi-Annual", period: "2025-H2", author_ar: "أ. فهد العتيبي", author_en: "Fahd Al-Otaibi", status_ar: "معتمد", status_en: "Approved", date: "2026-01-15" },
+  { id: "rpt-7", title_ar: "التقرير السنوي — 1447هـ", title_en: "Annual Report — 1447H", type_ar: "سنوي", type_en: "Annual", period: "1447", author_ar: "د. عبدالله الشمري", author_en: "Dr. Abdullah Al-Shamri", status_ar: "مسودة", status_en: "Draft", date: "2026-03-01" },
+  { id: "rpt-8", title_ar: "تقرير خاص — جاهزية الاعتماد المؤسسي", title_en: "Special Report — Institutional Accreditation Readiness", type_ar: "خاص", type_en: "Special", period: "2026", author_ar: "د. سارة المطيري", author_en: "Dr. Sarah Al-Mutairi", status_ar: "معتمد", status_en: "Approved", date: "2026-02-20" },
+];
+
 // ─── Coop Training ──────────────────────────────────────
 export const MOCK_COMPANIES = [
   { id: "co-1", name_ar: "شركة الاتصالات السعودية STC", name_en: "STC", city_ar: "الرياض", city_en: "Riyadh", trainees: 5, status_ar: "نشط", status_en: "Active" },
@@ -213,4 +398,9 @@ export const MOCK_ACTIVITIES = [
   { id: "act-3", type: "plan", title_ar: "إضافة مهمة جديدة للخطة التشغيلية", title_en: "New task added to operational plan", timestamp: "2026-03-05T14:20:00", user_ar: "د. عبدالله الشمري", user_en: "Dr. Abdullah Al-Shamri" },
   { id: "act-4", type: "trainee", title_ar: "قبول طلب التحاق: أحمد الحربي", title_en: "Application accepted: Ahmed Al-Harbi", timestamp: "2026-03-05T11:00:00", user_ar: "أ. فهد العتيبي", user_en: "Fahd Al-Otaibi" },
   { id: "act-5", type: "chat", title_ar: "محادثة جديدة مع المساعد الذكي", title_en: "New AI Assistant conversation", timestamp: "2026-03-05T10:15:00", user_ar: "أ. نورة الحربي", user_en: "Noura Al-Harbi" },
+  { id: "act-6", type: "maintenance", title_ar: "اكتمال إصلاح تسرب المياه — المبنى C", title_en: "Water leak repair completed — Building C", timestamp: "2026-03-04T16:00:00", user_ar: "م. ناصر العتيبي", user_en: "Nasser Al-Otaibi" },
+  { id: "act-7", type: "quality", title_ar: "رفع تقرير تقييم معيار NCAAA-5", title_en: "NCAAA-5 assessment report submitted", timestamp: "2026-03-04T13:30:00", user_ar: "د. سارة المطيري", user_en: "Dr. Sarah Al-Mutairi" },
+  { id: "act-8", type: "finance", title_ar: "اعتماد أمر شراء أجهزة حاسب محمول", title_en: "Laptop purchase order approved", timestamp: "2026-03-03T10:45:00", user_ar: "د. عبدالله الشمري", user_en: "Dr. Abdullah Al-Shamri" },
+  { id: "act-9", type: "research", title_ar: "بدء مشروع بحثي: أثر التعلم المدمج", title_en: "Research project started: Blended Learning Impact", timestamp: "2026-03-02T09:00:00", user_ar: "د. سارة المطيري", user_en: "Dr. Sarah Al-Mutairi" },
+  { id: "act-10", type: "innovation", title_ar: "اعتماد مقترح نظام الحضور الذكي", title_en: "Smart attendance system proposal approved", timestamp: "2026-03-01T14:15:00", user_ar: "م. خالد القحطاني", user_en: "Khalid Al-Qahtani" },
 ];

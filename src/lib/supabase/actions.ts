@@ -56,11 +56,11 @@ function getMockData(table: string): any[] {
       ...a, user: { full_name_ar: a.employee_ar }, check_in: a.check_in,
       check_out: a.check_out, status: a.status_ar, date: a.date,
     })),
-    training_schedules: [
-      { id: "ts-1", trainer: { full_name_ar: "م. خالد القحطاني" }, course_name: "أمن المعلومات", semester: "1447-1", day_of_week: "الأحد", start_time: "08:00", end_time: "10:00", room: "A-101" },
-      { id: "ts-2", trainer: { full_name_ar: "أ. محمد الدوسري" }, course_name: "البرمجة بالذكاء الاصطناعي", semester: "1447-1", day_of_week: "الاثنين", start_time: "10:00", end_time: "12:00", room: "B-205" },
-      { id: "ts-3", trainer: { full_name_ar: "أ. فهد العتيبي" }, course_name: "إدارة المشاريع", semester: "1447-1", day_of_week: "الثلاثاء", start_time: "12:00", end_time: "14:00", room: "C-110" },
-    ],
+    training_schedules: mock.MOCK_TRAINING_SECTIONS.slice(0, 10).map((s: Record<string, unknown>) => ({
+      id: s.id, trainer: { full_name_ar: s.trainer_ar }, course_name: s.course_ar,
+      semester: s.semester, day_of_week: s.day_ar, start_time: s.time_start,
+      end_time: s.time_end, room: s.room,
+    })),
     performance_evaluations: [
       { id: "pr-1", evaluatee: { full_name_ar: "أ. محمد الدوسري" }, evaluator: { full_name_ar: "م. خالد القحطاني" }, period: "1447-الفصل1", overall_score: 88, status: "completed" },
       { id: "pr-2", evaluatee: { full_name_ar: "م. خالد القحطاني" }, evaluator: { full_name_ar: "أ. فهد العتيبي" }, period: "1447-الفصل1", overall_score: 92, status: "completed" },
@@ -144,18 +144,19 @@ function getMockData(table: string): any[] {
     quality_standards: mock.MOCK_STANDARDS.map((s: Record<string, unknown>) => ({
       ...s, name_ar: s.name_ar, category: "معايير NCAAA", weight: 1, is_active: true,
     })),
-    quality_assessments: [
-      { id: "as-1", standard: { name_ar: "المهمة والحوكمة" }, period: "1447-1", score: 92, assessor: { full_name_ar: "د. سارة المطيري" }, status: "completed" },
-      { id: "as-2", standard: { name_ar: "التعليم والتعلم" }, period: "1447-1", score: null, assessor: null, status: "scheduled" },
-    ],
-    research_projects: [
-      { id: "rp-1", title_ar: "أثر التعلم المدمج على التحصيل", pi: { full_name_ar: "د. سارة المطيري" }, start_date: "2026-01-01", budget: 50000, status: "in_progress" },
-      { id: "rp-2", title_ar: "تقييم برامج التدريب التقني", pi: { full_name_ar: "م. خالد القحطاني" }, start_date: "2025-09-01", budget: 30000, status: "completed" },
-    ],
-    innovation_proposals: [
-      { id: "in-1", title_ar: "نظام حضور ذكي بالتعرف على الوجه", proposer: { full_name_ar: "م. خالد القحطاني" }, status: "approved", created_at: "2026-02-15" },
-      { id: "in-2", title_ar: "تطبيق جوال لتتبع الصيانة", proposer: { full_name_ar: "أ. محمد الدوسري" }, status: "pending", created_at: "2026-03-01" },
-    ],
+    quality_assessments: mock.MOCK_QUALITY_ASSESSMENTS.map((a: Record<string, unknown>) => ({
+      ...a, standard: { name_ar: a.standard_ar }, period: a.period,
+      score: a.score, assessor: a.assessor_ar ? { full_name_ar: a.assessor_ar } : null,
+      status: a.status_ar,
+    })),
+    research_projects: mock.MOCK_RESEARCH_PROJECTS.map((r: Record<string, unknown>) => ({
+      ...r, title_ar: r.title_ar, pi: { full_name_ar: r.pi_ar },
+      start_date: r.start_date, budget: r.budget, status: r.status_ar,
+    })),
+    innovation_proposals: mock.MOCK_INNOVATION_PROPOSALS.map((i: Record<string, unknown>) => ({
+      ...i, title_ar: i.title_ar, proposer: { full_name_ar: i.proposer_ar },
+      status: i.status_ar, created_at: i.date,
+    })),
 
     // ── Tasks & Plans ─────────────────────────────────────────
     tasks: mock.MOCK_TASKS.map((t: Record<string, unknown>) => ({
@@ -168,11 +169,18 @@ function getMockData(table: string): any[] {
       ...p, title_ar: p.title_ar, fiscal_year: "1447",
       completion_percentage: p.progress, status: p.status_ar,
     })),
-    reports: [
-      { id: "rpt-1", title: "تقرير الأداء الشهري — فبراير", report_type: "monthly", period: "فبراير 2026", status: "approved", created_at: "2026-03-01" },
-      { id: "rpt-2", title: "تقرير الأداء الشهري — يناير", report_type: "monthly", period: "يناير 2026", status: "approved", created_at: "2026-02-01" },
-      { id: "rpt-3", title: "تقرير ربع سنوي — Q1", report_type: "quarterly", period: "Q1 2026", status: "draft", created_at: "2026-03-05" },
-    ],
+    reports: mock.MOCK_REPORTS.map((r: Record<string, unknown>) => ({
+      ...r, title: r.title_ar, report_type: r.type_ar, period: r.period,
+      status: r.status_ar, created_at: r.date,
+    })),
+
+    // ── Training Sections ────────────────────────────────────
+    training_sections: mock.MOCK_TRAINING_SECTIONS.map((s: Record<string, unknown>) => ({
+      ...s, section_code: s.section_code, course_name: s.course_ar,
+      trainer: { full_name_ar: s.trainer_ar }, specialization: s.specialization_ar,
+      level: s.level, day_of_week: s.day_ar, start_time: s.time_start,
+      end_time: s.time_end, room: s.room, semester: s.semester,
+    })),
   };
 
   return TABLE_MAP[table] ?? [];
