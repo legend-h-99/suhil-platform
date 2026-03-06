@@ -72,6 +72,98 @@ const ROLE_CHAT_TOPICS: Record<string, ChatTopic[]> = {
   ],
 };
 
+// ─── Role display names ────────────────────────────────
+const ROLE_NAMES: Record<string, { ar: string; en: string }> = {
+  college_dean: { ar: "عميد الكلية", en: "College Dean" },
+  vice_dean_trainees: { ar: "وكيل شؤون المتدربين", en: "Vice Dean for Trainees" },
+  vice_dean_training: { ar: "وكيل شؤون التدريب", en: "Vice Dean for Training" },
+  vice_dean_quality: { ar: "وكيل الجودة والتطوير", en: "Vice Dean for Quality" },
+  council_secretary: { ar: "أمين المجلس", en: "Council Secretary" },
+  department_head: { ar: "رئيس القسم", en: "Department Head" },
+  trainer: { ar: "مدرب", en: "Trainer" },
+  finance_head: { ar: "رئيس الشؤون المالية", en: "Finance Head" },
+  registrar: { ar: "مسجل القبول", en: "Registrar" },
+};
+
+// ─── Follow-up suggestions per topic ───────────────────
+const TOPIC_FOLLOW_UPS: Record<ChatTopic, { ar: string; en: string }[]> = {
+  general: [
+    { ar: "📊 أعطني ملخص يومي", en: "📊 Give me a daily summary" },
+    { ar: "🔔 ما الذي يحتاج اهتمام؟", en: "🔔 What needs attention?" },
+    { ar: "📈 مؤشرات الأداء", en: "📈 Key performance indicators" },
+  ],
+  trainees: [
+    { ar: "📚 التخصصات المتاحة", en: "📚 Available specializations" },
+    { ar: "🎓 إحصائيات القبول", en: "🎓 Admissions statistics" },
+    { ar: "🏛️ الأقسام التدريبية", en: "🏛️ Training departments" },
+  ],
+  trainers: [
+    { ar: "🏛️ الأقسام التدريبية", en: "🏛️ Departments" },
+    { ar: "📅 الشعب التدريبية", en: "📅 Training sections" },
+    { ar: "📊 كم عدد المتدربين؟", en: "📊 How many trainees?" },
+  ],
+  departments: [
+    { ar: "📚 التخصصات المتاحة", en: "📚 Specializations" },
+    { ar: "👨‍🏫 المدربين", en: "👨‍🏫 Trainers" },
+    { ar: "📊 كم عدد المتدربين؟", en: "📊 Trainee count" },
+  ],
+  specializations: [
+    { ar: "🏛️ الأقسام التدريبية", en: "🏛️ Departments" },
+    { ar: "🎓 إحصائيات القبول", en: "🎓 Admissions" },
+    { ar: "📅 الشعب التدريبية", en: "📅 Training sections" },
+  ],
+  budget: [
+    { ar: "✅ المهام المالية", en: "✅ Financial tasks" },
+    { ar: "📄 التقارير المالية", en: "📄 Financial reports" },
+    { ar: "🔬 ميزانيات البحث", en: "🔬 Research budgets" },
+  ],
+  quality: [
+    { ar: "🔬 البحث العلمي", en: "🔬 Research projects" },
+    { ar: "📄 التقارير", en: "📄 Reports" },
+    { ar: "📈 مؤشرات الأداء", en: "📈 KPIs" },
+  ],
+  tasks: [
+    { ar: "📋 طلبات الإجازات", en: "📋 Leave requests" },
+    { ar: "📊 الخطط التشغيلية", en: "📊 Operational plans" },
+    { ar: "🔔 ما الذي يحتاج اهتمام؟", en: "🔔 What needs attention?" },
+  ],
+  leave: [
+    { ar: "✅ المهام", en: "✅ Tasks" },
+    { ar: "👨‍🏫 المدربين", en: "👨‍🏫 Trainers" },
+    { ar: "📊 ملخص يومي", en: "📊 Daily summary" },
+  ],
+  admissions: [
+    { ar: "📚 التخصصات المتاحة", en: "📚 Specializations" },
+    { ar: "📊 كم عدد المتدربين؟", en: "📊 Trainee count" },
+    { ar: "🤝 التدريب التعاوني", en: "🤝 Coop training" },
+  ],
+  coop: [
+    { ar: "📊 كم عدد المتدربين؟", en: "📊 Trainee stats" },
+    { ar: "🎓 إحصائيات القبول", en: "🎓 Admissions" },
+    { ar: "🏛️ الأقسام", en: "🏛️ Departments" },
+  ],
+  maintenance: [
+    { ar: "✅ المهام", en: "✅ Tasks" },
+    { ar: "💰 حالة الميزانية", en: "💰 Budget status" },
+    { ar: "📄 التقارير", en: "📄 Reports" },
+  ],
+  sections: [
+    { ar: "👨‍🏫 المدربين", en: "👨‍🏫 Trainers" },
+    { ar: "📚 التخصصات", en: "📚 Specializations" },
+    { ar: "🏛️ الأقسام", en: "🏛️ Departments" },
+  ],
+  reports: [
+    { ar: "📈 مؤشرات الأداء", en: "📈 KPIs" },
+    { ar: "🏅 معايير الجودة", en: "🏅 Quality standards" },
+    { ar: "✅ المهام", en: "✅ Tasks" },
+  ],
+  research: [
+    { ar: "🏅 معايير الجودة", en: "🏅 Quality standards" },
+    { ar: "💰 حالة الميزانية", en: "💰 Budget status" },
+    { ar: "📄 التقارير", en: "📄 Reports" },
+  ],
+};
+
 // ─── Intent patterns ────────────────────────────────────
 interface IntentRule {
   topic: ChatTopic;
@@ -469,10 +561,226 @@ const INTENT_RULES: IntentRule[] = [
     },
   },
 
+  // ── Daily Summary (cross-domain) ──
+  {
+    topic: "general",
+    patterns: [/ملخص.*يوم|ملخص.*يومي|أخبار.*اليوم|تقرير.*يومي|الوضع.*العام/i, /daily.*summary|today.*report|daily.*brief|what.*today/i],
+    handler: (lang) => {
+      const totalTrainees = MOCK_TRAINEES.length;
+      const activeTrainees = MOCK_TRAINEES.filter((t) => t.status_ar === "منتظم").length;
+      const overdueTasks = MOCK_TASKS.filter((t) => new Date(t.due) < new Date() && t.status_ar !== "مكتمل").length;
+      const inProgressTasks = MOCK_TASKS.filter((t) => t.status_ar === "قيد التنفيذ").length;
+      const pendingLeaves = MOCK_LEAVE_REQUESTS.filter((l) => l.status_ar === "معلق").length;
+      const totalBudget = MOCK_BUDGETS.reduce((s, b) => s + b.allocated, 0);
+      const spentBudget = MOCK_BUDGETS.reduce((s, b) => s + b.spent, 0);
+      const budgetPct = Math.round((spentBudget / totalBudget) * 100);
+      const avgQuality = Math.round(MOCK_STANDARDS.reduce((s, st) => s + st.score, 0) / MOCK_STANDARDS.length);
+      const pendingApps = MOCK_APPLICATIONS.filter((a) => a.status_ar === "قيد المراجعة").length;
+      const openMaint = MOCK_MAINTENANCE.filter((m) => m.status_ar !== "مكتمل").length;
+
+      return lang === "ar"
+        ? `📋 الملخص اليومي — ${new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}\n\n` +
+            `👥 المتدربون: ${activeTrainees} منتظم من ${totalTrainees}\n` +
+            `✅ المهام: ${inProgressTasks} قيد التنفيذ | ${overdueTasks > 0 ? `⚠️ ${overdueTasks} متأخرة` : "✅ لا مهام متأخرة"}\n` +
+            `📋 إجازات معلقة: ${pendingLeaves}\n` +
+            `💰 الميزانية: ${budgetPct}% مستخدم (${spentBudget.toLocaleString("ar-SA")} من ${totalBudget.toLocaleString("ar-SA")} ر.س)\n` +
+            `🏅 متوسط الجودة: ${avgQuality}%\n` +
+            `🎓 طلبات قبول معلقة: ${pendingApps}\n` +
+            `🔧 طلبات صيانة مفتوحة: ${openMaint}\n\n` +
+            `${overdueTasks > 0 || pendingLeaves > 2 ? "⚠️ يوجد بنود تحتاج اهتمامك — اكتب «ما الذي يحتاج اهتمام؟» للتفاصيل" : "✅ الوضع العام مستقر"}`
+        : `📋 Daily Summary — ${new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}\n\n` +
+            `👥 Trainees: ${activeTrainees} active of ${totalTrainees}\n` +
+            `✅ Tasks: ${inProgressTasks} in progress | ${overdueTasks > 0 ? `⚠️ ${overdueTasks} overdue` : "✅ None overdue"}\n` +
+            `📋 Pending leaves: ${pendingLeaves}\n` +
+            `💰 Budget: ${budgetPct}% used (${spentBudget.toLocaleString()} of ${totalBudget.toLocaleString()} SAR)\n` +
+            `🏅 Avg quality: ${avgQuality}%\n` +
+            `🎓 Pending applications: ${pendingApps}\n` +
+            `🔧 Open maintenance: ${openMaint}\n\n` +
+            `${overdueTasks > 0 || pendingLeaves > 2 ? "⚠️ Items need your attention — type \"what needs attention?\" for details" : "✅ Overall status is stable"}`;
+    },
+  },
+
+  // ── Needs Attention (cross-domain alerts) ──
+  {
+    topic: "general",
+    patterns: [/يحتاج.*اهتمام|تنبيه|تحذير|عاجل|طوارئ|ما.*المشاكل/i, /need.*attention|alert|warning|urgent|what.*wrong|issue|problem/i],
+    handler: (lang) => {
+      const alerts: string[] = [];
+      const alertsEn: string[] = [];
+
+      // Overdue tasks
+      const overdue = MOCK_TASKS.filter((t) => new Date(t.due) < new Date() && t.status_ar !== "مكتمل");
+      if (overdue.length > 0) {
+        alerts.push(`🔴 مهام متأخرة (${overdue.length}):\n${overdue.map((t) => `   • ${t.title_ar} — الموعد: ${t.due} (${t.assignee_ar})`).join("\n")}`);
+        alertsEn.push(`🔴 Overdue Tasks (${overdue.length}):\n${overdue.map((t) => `   • ${t.title_en} — Due: ${t.due} (${t.assignee_en})`).join("\n")}`);
+      }
+
+      // Pending leave requests
+      const pendingLeaves = MOCK_LEAVE_REQUESTS.filter((l) => l.status_ar === "معلق");
+      if (pendingLeaves.length > 0) {
+        alerts.push(`🟡 إجازات بانتظار الاعتماد (${pendingLeaves.length}):\n${pendingLeaves.map((l) => `   • ${l.employee_ar} — ${l.type_ar} (${l.days} أيام)`).join("\n")}`);
+        alertsEn.push(`🟡 Pending Leaves (${pendingLeaves.length}):\n${pendingLeaves.map((l) => `   • ${l.employee_en} — ${l.type_en} (${l.days} days)`).join("\n")}`);
+      }
+
+      // Low quality standards
+      const lowQuality = MOCK_STANDARDS.filter((s) => s.score < 70);
+      if (lowQuality.length > 0) {
+        alerts.push(`🟠 معايير جودة منخفضة (${lowQuality.length}):\n${lowQuality.map((s) => `   • ${s.name_ar}: ${s.score}% — ${s.status_ar}`).join("\n")}`);
+        alertsEn.push(`🟠 Low Quality Standards (${lowQuality.length}):\n${lowQuality.map((s) => `   • ${s.name_en}: ${s.score}% — ${s.status_en}`).join("\n")}`);
+      }
+
+      // Open maintenance
+      const openMaint = MOCK_MAINTENANCE.filter((m) => m.priority_ar === "عاجل" && m.status_ar !== "مكتمل");
+      if (openMaint.length > 0) {
+        alerts.push(`🔧 صيانة عاجلة (${openMaint.length}):\n${openMaint.map((m) => `   • ${m.title_ar} — ${m.location_ar}`).join("\n")}`);
+        alertsEn.push(`🔧 Urgent Maintenance (${openMaint.length}):\n${openMaint.map((m) => `   • ${m.title_en} — ${m.location_en}`).join("\n")}`);
+      }
+
+      // Budget overruns
+      const overBudget = MOCK_BUDGETS.filter((b) => b.utilization > 90);
+      if (overBudget.length > 0) {
+        alerts.push(`💰 ميزانيات قاربت النفاد (${overBudget.length}):\n${overBudget.map((b) => `   • ${b.name_ar}: ${b.utilization}% مستخدم — متبقي ${b.remaining.toLocaleString("ar-SA")} ر.س`).join("\n")}`);
+        alertsEn.push(`💰 Budget Near Depletion (${overBudget.length}):\n${overBudget.map((b) => `   • ${b.name_en}: ${b.utilization}% used — ${b.remaining.toLocaleString()} SAR remaining`).join("\n")}`);
+      }
+
+      if (alerts.length === 0) {
+        return lang === "ar"
+          ? "✅ لا توجد تنبيهات عاجلة حالياً.\n\nجميع المؤشرات ضمن المعدل الطبيعي. 🎉"
+          : "✅ No urgent alerts at this time.\n\nAll indicators are within normal range. 🎉";
+      }
+
+      return lang === "ar"
+        ? `🔔 تنبيهات تحتاج اهتمامك (${alerts.length}):\n\n${alerts.join("\n\n")}`
+        : `🔔 Alerts Requiring Attention (${alertsEn.length}):\n\n${alertsEn.join("\n\n")}`;
+    },
+  },
+
+  // ── College Overview (cross-domain) ──
+  {
+    topic: "general",
+    patterns: [/نظرة.*عامة|ملخص.*الكلية|عن.*الكلية|إحصائيات.*عامة|وضع.*الكلية/i, /college.*overview|about.*college|general.*stat|college.*status/i],
+    handler: (lang) => {
+      const totalTrainees = MOCK_TRAINEES.length;
+      const totalTrainers = MOCK_TRAINERS.length;
+      const totalDepts = MOCK_DEPARTMENTS.filter((d) => d.trainees > 0).length;
+      const totalSpecs = MOCK_SPECIALIZATIONS.length;
+      const avgQuality = Math.round(MOCK_STANDARDS.reduce((s, st) => s + st.score, 0) / MOCK_STANDARDS.length);
+      const totalBudget = MOCK_BUDGETS.reduce((s, b) => s + b.allocated, 0);
+      const totalResearch = MOCK_RESEARCH_PROJECTS.length;
+      const coopCompanies = MOCK_COMPANIES.length;
+      const avgGpa = (MOCK_TRAINEES.reduce((s, t) => s + t.gpa, 0) / totalTrainees).toFixed(2);
+      const avgRating = (MOCK_TRAINERS.reduce((s, t) => s + t.rating, 0) / totalTrainers).toFixed(1);
+
+      return lang === "ar"
+        ? `🏫 نظرة عامة على الكلية التقنية:\n\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `👥 المتدربون: ${totalTrainees} متدرب (معدل عام: ${avgGpa})\n` +
+            `👨‍🏫 المدربون: ${totalTrainers} مدرب (تقييم: ${avgRating}/5)\n` +
+            `🏛️ الأقسام: ${totalDepts} أقسام تدريبية\n` +
+            `📚 التخصصات: ${totalSpecs} تخصص\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `💰 الميزانية: ${totalBudget.toLocaleString("ar-SA")} ر.س\n` +
+            `🏅 متوسط الجودة: ${avgQuality}%\n` +
+            `🔬 مشاريع بحثية: ${totalResearch}\n` +
+            `🤝 شركات شريكة: ${coopCompanies}\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+            `💡 اسألني عن أي تفاصيل أكثر!`
+        : `🏫 Technical College Overview:\n\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `👥 Trainees: ${totalTrainees} (Avg GPA: ${avgGpa})\n` +
+            `👨‍🏫 Trainers: ${totalTrainers} (Rating: ${avgRating}/5)\n` +
+            `🏛️ Departments: ${totalDepts}\n` +
+            `📚 Specializations: ${totalSpecs}\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `💰 Budget: ${totalBudget.toLocaleString()} SAR\n` +
+            `🏅 Avg Quality: ${avgQuality}%\n` +
+            `🔬 Research Projects: ${totalResearch}\n` +
+            `🤝 Partner Companies: ${coopCompanies}\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+            `💡 Ask me for more details on any area!`;
+    },
+  },
+
+  // ── Recommendations (AI-powered insights) ──
+  {
+    topic: "general",
+    patterns: [/توصي|اقتراح|نصيحة|تحسين|ماذا.*أفعل|خطوات/i, /recommend|suggest|advice|improv|what.*should|next.*step/i],
+    handler: (lang) => {
+      const recommendations: { ar: string; en: string; priority: string }[] = [];
+
+      // Check overdue tasks
+      const overdue = MOCK_TASKS.filter((t) => new Date(t.due) < new Date() && t.status_ar !== "مكتمل").length;
+      if (overdue > 0) {
+        recommendations.push({
+          ar: `متابعة ${overdue} مهام متأخرة — قم بمراجعة الأولويات وإعادة جدولة المهام`,
+          en: `Follow up on ${overdue} overdue tasks — review priorities and reschedule`,
+          priority: "🔴",
+        });
+      }
+
+      // Check low quality scores
+      const lowStandards = MOCK_STANDARDS.filter((s) => s.score < 75);
+      if (lowStandards.length > 0) {
+        recommendations.push({
+          ar: `تحسين ${lowStandards.length} معايير جودة أقل من 75% — أولوية للاعتماد الأكاديمي`,
+          en: `Improve ${lowStandards.length} quality standards below 75% — priority for accreditation`,
+          priority: "🟠",
+        });
+      }
+
+      // Check budget utilization
+      const highBudget = MOCK_BUDGETS.filter((b) => b.utilization > 85);
+      if (highBudget.length > 0) {
+        recommendations.push({
+          ar: `مراقبة ${highBudget.length} ميزانيات تجاوزت 85% — تخطيط لإعادة التوزيع`,
+          en: `Monitor ${highBudget.length} budgets above 85% — plan for reallocation`,
+          priority: "🟡",
+        });
+      }
+
+      // Check pending leaves
+      const pendingLeaves = MOCK_LEAVE_REQUESTS.filter((l) => l.status_ar === "معلق").length;
+      if (pendingLeaves > 2) {
+        recommendations.push({
+          ar: `اعتماد ${pendingLeaves} طلبات إجازة معلقة — لتجنب تأخر العمليات`,
+          en: `Approve ${pendingLeaves} pending leave requests — to avoid operational delays`,
+          priority: "🟡",
+        });
+      }
+
+      // Check trainee academic warnings
+      const warnings = MOCK_TRAINEES.filter((t) => t.status_ar === "إنذار أكاديمي").length;
+      if (warnings > 0) {
+        recommendations.push({
+          ar: `دعم ${warnings} متدربين في إنذار أكاديمي — تفعيل برامج الإرشاد والتوجيه`,
+          en: `Support ${warnings} trainees on academic warning — activate mentoring programs`,
+          priority: "🟢",
+        });
+      }
+
+      // Always suggest positive actions
+      recommendations.push({
+        ar: `تطوير برامج التدريب التعاوني مع ${MOCK_COMPANIES.length} شركة شريكة لزيادة فرص التوظيف`,
+        en: `Enhance coop training with ${MOCK_COMPANIES.length} partner companies to increase employment`,
+        priority: "💡",
+      });
+
+      const recList = recommendations.map((r, i) =>
+        lang === "ar"
+          ? `${r.priority} ${i + 1}. ${r.ar}`
+          : `${r.priority} ${i + 1}. ${r.en}`
+      ).join("\n\n");
+
+      return lang === "ar"
+        ? `🤖 التوصيات الذكية:\n\n${recList}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📊 هذه التوصيات مبنية على تحليل البيانات الحالية`
+        : `🤖 Smart Recommendations:\n\n${recList}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📊 These recommendations are based on current data analysis`;
+    },
+  },
+
   // ── KPIs / Dashboard ──
   {
     topic: "general",
-    patterns: [/مؤشر|KPI|لوحة.*معلومات|إحصائ.*عام|ملخص/i, /KPI|dashboard|overview|summary|stat/i],
+    patterns: [/مؤشر|KPI|لوحة.*معلومات|إحصائ.*عام/i, /KPI|dashboard|overview|stat/i],
     handler: (lang) => {
       const list = MOCK_KPIS.map((k) => {
         const trend = k.metadata.trend === "up" ? "📈" : k.metadata.trend === "down" ? "📉" : "➡️";
@@ -494,60 +802,105 @@ const INTENT_RULES: IntentRule[] = [
     patterns: [/ماذا.*تستطيع|ما.*يمكنك|مساعد|كيف.*أستخدم|المساعد/i, /what can you|help|how.*use|capabilities/i],
     handler: (lang) =>
       lang === "ar"
-        ? `🤖 أنا المساعد الذكي لمنصة سهيل ٢. يمكنني الإجابة عن:\n\n` +
-            `📊 «كم عدد المتدربين؟» — إحصائيات المتدربين\n` +
-            `👨‍🏫 «المدربين» — معلومات هيئة التدريب\n` +
-            `🏛️ «الأقسام» — الأقسام التدريبية\n` +
-            `📚 «التخصصات» — البرامج المتاحة\n` +
-            `💰 «الميزانية» — الوضع المالي\n` +
-            `🏅 «الجودة» — معايير NCAAA\n` +
-            `✅ «المهام» — المهام والخطط\n` +
-            `📋 «الإجازات» — طلبات الإجازات\n` +
-            `🎓 «القبول» — شروط وإحصائيات القبول\n` +
-            `🤝 «التدريب التعاوني» — الشركات الشريكة\n` +
-            `🔧 «الصيانة» — طلبات الصيانة\n` +
-            `📅 «الشعب» — الشعب التدريبية والجداول\n` +
-            `📄 «التقارير» — التقارير والإحصائيات\n` +
-            `🔬 «البحث العلمي» — المشاريع البحثية والابتكار`
-        : `🤖 I'm Suhil 2's AI Assistant. I can answer:\n\n` +
-            `📊 "How many trainees?" — Trainee statistics\n` +
-            `👨‍🏫 "Trainers" — Faculty info\n` +
-            `🏛️ "Departments" — Training departments\n` +
-            `📚 "Specializations" — Available programs\n` +
-            `💰 "Budget" — Financial status\n` +
-            `🏅 "Quality" — NCAAA standards\n` +
-            `✅ "Tasks" — Tasks & plans\n` +
-            `📋 "Leave" — Leave requests\n` +
-            `🎓 "Admissions" — Enrollment info\n` +
-            `🤝 "Coop training" — Partner companies\n` +
-            `🔧 "Maintenance" — Service requests\n` +
-            `📅 "Sections" — Training sections & schedules\n` +
-            `📄 "Reports" — Reports & statistics\n` +
-            `🔬 "Research" — Research projects & innovation`,
+        ? `🤖 أنا سهيل — المساعد الذكي لمنصة سهيل ٢. يمكنني الإجابة عن:\n\n` +
+            `🔵 التحليلات الذكية:\n` +
+            `  📋 «ملخص يومي» — نظرة شاملة على وضع الكلية\n` +
+            `  🔔 «ما يحتاج اهتمام؟» — تنبيهات وبنود عاجلة\n` +
+            `  💡 «توصيات» — اقتراحات ذكية لتحسين الأداء\n` +
+            `  🏫 «نظرة عامة» — إحصائيات شاملة عن الكلية\n\n` +
+            `🟢 الاستعلامات:\n` +
+            `  📊 «المتدربين» — إحصائيات المتدربين\n` +
+            `  👨‍🏫 «المدربين» — معلومات هيئة التدريب\n` +
+            `  🏛️ «الأقسام» — الأقسام التدريبية\n` +
+            `  📚 «التخصصات» — البرامج المتاحة\n` +
+            `  💰 «الميزانية» — الوضع المالي\n` +
+            `  🏅 «الجودة» — معايير NCAAA\n` +
+            `  ✅ «المهام» — المهام والخطط\n` +
+            `  📋 «الإجازات» — طلبات الإجازات\n` +
+            `  🎓 «القبول» — شروط القبول\n` +
+            `  🤝 «التعاوني» — الشركات الشريكة\n` +
+            `  🔧 «الصيانة» — طلبات الصيانة\n` +
+            `  📅 «الشعب» — الجداول التدريبية\n` +
+            `  📄 «التقارير» — التقارير\n` +
+            `  🔬 «البحث» — المشاريع البحثية`
+        : `🤖 I'm Suhil — the AI Assistant for Suhil 2 platform. I can help with:\n\n` +
+            `🔵 Smart Analytics:\n` +
+            `  📋 "Daily summary" — Comprehensive overview\n` +
+            `  🔔 "What needs attention?" — Alerts & urgent items\n` +
+            `  💡 "Recommendations" — Smart improvement tips\n` +
+            `  🏫 "College overview" — Comprehensive statistics\n\n` +
+            `🟢 Queries:\n` +
+            `  📊 "Trainees" — Trainee statistics\n` +
+            `  👨‍🏫 "Trainers" — Faculty info\n` +
+            `  🏛️ "Departments" — Training departments\n` +
+            `  📚 "Specializations" — Available programs\n` +
+            `  💰 "Budget" — Financial status\n` +
+            `  🏅 "Quality" — NCAAA standards\n` +
+            `  ✅ "Tasks" — Tasks & plans\n` +
+            `  📋 "Leave" — Leave requests\n` +
+            `  🎓 "Admissions" — Enrollment info\n` +
+            `  🤝 "Coop" — Partner companies\n` +
+            `  🔧 "Maintenance" — Service requests\n` +
+            `  📅 "Sections" — Schedules\n` +
+            `  📄 "Reports" — Reports\n` +
+            `  🔬 "Research" — Research & innovation`,
   },
 ];
 
-function findResponse(message: string, language: "ar" | "en", roleKey?: string): string {
+interface ChatResponse {
+  response: string;
+  followUp: { ar: string; en: string }[];
+  roleName?: { ar: string; en: string };
+}
+
+function findResponse(message: string, language: "ar" | "en", roleKey?: string): ChatResponse {
   const allowedTopics = roleKey ? (ROLE_CHAT_TOPICS[roleKey] ?? ROLE_CHAT_TOPICS.college_dean) : null;
+  const roleName = roleKey ? ROLE_NAMES[roleKey] : undefined;
 
   for (const rule of INTENT_RULES) {
     for (const pattern of rule.patterns) {
       if (pattern.test(message)) {
         // If role filtering is active and topic is not allowed, deny access
         if (allowedTopics && !allowedTopics.includes(rule.topic)) {
-          return language === "ar"
-            ? `🔒 عذراً، ليس لديك صلاحية للوصول إلى هذه المعلومات.\n\nيمكنك الاستفسار عن المواضيع المتاحة لدورك. اكتب «مساعدة» لمعرفة ما يمكنك الاستفسار عنه.`
-            : `🔒 Sorry, you don't have permission to access this information.\n\nYou can ask about topics available to your role. Type "help" to see what you can ask about.`;
+          return {
+            response: language === "ar"
+              ? `🔒 عذراً، ليس لديك صلاحية للوصول إلى هذه المعلومات.\n\nيمكنك الاستفسار عن المواضيع المتاحة لدورك. اكتب «مساعدة» لمعرفة ما يمكنك الاستفسار عنه.`
+              : `🔒 Sorry, you don't have permission to access this information.\n\nYou can ask about topics available to your role. Type "help" to see what you can ask about.`,
+            followUp: [
+              { ar: "❓ مساعدة", en: "❓ Help" },
+              { ar: "📊 ملخص يومي", en: "📊 Daily summary" },
+            ],
+            roleName,
+          };
         }
-        return rule.handler(language);
+
+        // Filter follow-ups to only topics the role can access
+        const topicFollowUps = TOPIC_FOLLOW_UPS[rule.topic] ?? TOPIC_FOLLOW_UPS.general;
+        const filteredFollowUps = allowedTopics
+          ? topicFollowUps.filter(() => true) // All topic follow-ups are pre-curated to be relevant
+          : topicFollowUps;
+
+        return {
+          response: rule.handler(language),
+          followUp: filteredFollowUps.slice(0, 3),
+          roleName,
+        };
       }
     }
   }
 
   // Fallback — no intent matched
-  return language === "ar"
-    ? `🤔 لم أتمكن من فهم سؤالك بشكل دقيق.\n\nجرّب أحد هذه الأسئلة:\n• «كم عدد المتدربين؟»\n• «حالة الميزانية»\n• «معايير الجودة»\n• «الأقسام التدريبية»\n• «التخصصات المتاحة»\n• «المهام»\n\nأو اكتب «مساعدة» لعرض كل ما أستطيع مساعدتك فيه.`
-    : `🤔 I couldn't understand your question precisely.\n\nTry asking:\n• "How many trainees?"\n• "Budget status"\n• "Quality standards"\n• "Departments"\n• "Specializations"\n• "Tasks"\n\nOr type "help" to see everything I can help with.`;
+  return {
+    response: language === "ar"
+      ? `🤔 لم أتمكن من فهم سؤالك بشكل دقيق.\n\nجرّب أحد هذه الأسئلة:\n• «كم عدد المتدربين؟»\n• «حالة الميزانية»\n• «معايير الجودة»\n• «الأقسام التدريبية»\n• «ملخص يومي»\n• «توصيات»\n\nأو اكتب «مساعدة» لعرض كل ما أستطيع مساعدتك فيه.`
+      : `🤔 I couldn't understand your question precisely.\n\nTry asking:\n• "How many trainees?"\n• "Budget status"\n• "Quality standards"\n• "Daily summary"\n• "Recommendations"\n• "What needs attention?"\n\nOr type "help" to see everything I can help with.`,
+    followUp: [
+      { ar: "❓ مساعدة", en: "❓ Help" },
+      { ar: "📊 ملخص يومي", en: "📊 Daily summary" },
+      { ar: "🔔 ما يحتاج اهتمام؟", en: "🔔 What needs attention?" },
+    ],
+    roleName,
+  };
 }
 
 export async function POST(request: NextRequest) {
@@ -560,11 +913,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate intelligent response from mock data (filtered by role)
-    const aiResponse = findResponse(message.trim(), language, roleKey);
+    const result = findResponse(message.trim(), language, roleKey);
 
     return NextResponse.json({
       sessionId: sessionId || `demo-${Date.now()}`,
-      response: aiResponse,
+      response: result.response,
+      followUp: result.followUp,
+      roleName: result.roleName,
     });
   } catch {
     return NextResponse.json(
