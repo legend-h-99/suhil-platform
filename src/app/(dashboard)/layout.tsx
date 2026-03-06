@@ -1,5 +1,6 @@
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { Header } from "@/components/layout/header";
+import { RouteGuard } from "@/components/layout/route-guard";
 import { I18nProvider } from "@/lib/i18n";
 
 export default function DashboardLayout({
@@ -22,7 +23,7 @@ export default function DashboardLayout({
         <div className="flex-1 flex flex-col min-h-screen">
           <Header />
           <main className="flex-1 p-4 lg:p-6">
-            {children}
+            <RouteGuard>{children}</RouteGuard>
           </main>
         </div>
       </div>

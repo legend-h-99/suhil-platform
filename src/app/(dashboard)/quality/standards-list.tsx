@@ -4,6 +4,7 @@ import { DataTable, Column, StatusBadge } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Standard {
   id: string;
@@ -30,10 +31,11 @@ const formFields: FormField[] = [
 
 export function StandardsList({ data }: { data: Standard[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
-      <DataTable data={data} columns={columns} addLabel="إضافة معيار" onAdd={() => setOpen(true)} />
+      <DataTable data={data} columns={columns} addLabel="إضافة معيار" onAdd={can("add_research") ? () => setOpen(true) : undefined} />
       <FormDialog
         open={open}
         onOpenChange={setOpen}

@@ -4,6 +4,7 @@ import { DataTable, Column, StatusBadge } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface LeaveRequest {
   id: string;
@@ -51,6 +52,7 @@ const formFields: FormField[] = [
 
 export function LeaveRequestsList({ data }: { data: LeaveRequest[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
@@ -58,7 +60,7 @@ export function LeaveRequestsList({ data }: { data: LeaveRequest[] }) {
         data={data}
         columns={columns}
         addLabel="طلب إجازة"
-        onAdd={() => setOpen(true)}
+        onAdd={can("approve_leave") ? () => setOpen(true) : undefined}
       />
       <FormDialog
         open={open}

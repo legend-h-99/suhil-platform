@@ -5,6 +5,7 @@ import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Council {
   id: string;
@@ -49,6 +50,7 @@ const formFields: FormField[] = [
 
 export function CouncilsList({ data }: { data: Council[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
   const router = useRouter();
 
   return (
@@ -57,7 +59,7 @@ export function CouncilsList({ data }: { data: Council[] }) {
         data={data}
         columns={columns}
         addLabel="إضافة مجلس"
-        onAdd={() => setOpen(true)}
+        onAdd={can("manage_governance") ? () => setOpen(true) : undefined}
         onRowClick={(row) => router.push(`/governance/councils/${row.id}`)}
       />
       <FormDialog

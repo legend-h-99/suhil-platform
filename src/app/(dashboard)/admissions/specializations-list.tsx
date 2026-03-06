@@ -4,6 +4,7 @@ import { DataTable, Column, StatusBadge } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Specialization {
   id: string;
@@ -41,6 +42,7 @@ const formFields: FormField[] = [
 
 export function SpecializationsList({ data }: { data: Specialization[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
@@ -48,7 +50,7 @@ export function SpecializationsList({ data }: { data: Specialization[] }) {
         data={data}
         columns={columns}
         addLabel="إضافة تخصص"
-        onAdd={() => setOpen(true)}
+        onAdd={can("add_trainee") ? () => setOpen(true) : undefined}
       />
       <FormDialog
         open={open}

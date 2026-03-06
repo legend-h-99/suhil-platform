@@ -4,6 +4,7 @@ import { DataTable, Column } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Schedule {
   id: string;
@@ -57,6 +58,7 @@ const formFields: FormField[] = [
 
 export function TrainingSchedulesList({ data }: { data: Schedule[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
@@ -64,7 +66,7 @@ export function TrainingSchedulesList({ data }: { data: Schedule[] }) {
         data={data}
         columns={columns}
         addLabel="إضافة جدول"
-        onAdd={() => setOpen(true)}
+        onAdd={can("add_section") ? () => setOpen(true) : undefined}
       />
       <FormDialog
         open={open}

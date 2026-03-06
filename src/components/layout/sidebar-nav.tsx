@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface NavItem {
   titleKey: keyof Dictionary;
@@ -86,10 +87,20 @@ const NAV_GROUPS: NavGroup[] = [
 export function SidebarNav() {
   const pathname = usePathname();
   const { t } = useI18n();
+  const { visibleGroups, canVisit } = useRBAC();
+
+  // Filter groups by role, then filter items within each group
+  const filteredGroups = NAV_GROUPS
+    .filter((group) => visibleGroups.includes(group.labelKey))
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => canVisit(item.href)),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <nav className="flex flex-col gap-1 py-2">
-      {NAV_GROUPS.map((group) => (
+      {filteredGroups.map((group) => (
         <div key={group.labelKey} className="px-3 py-2">
           <h4 className="mb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             {t[group.labelKey]}

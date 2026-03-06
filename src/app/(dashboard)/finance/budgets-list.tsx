@@ -4,6 +4,7 @@ import { DataTable, Column, StatusBadge } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface Budget {
   id: string;
@@ -44,6 +45,7 @@ const formFields: FormField[] = [
 
 export function BudgetsList({ data }: { data: Budget[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
@@ -51,7 +53,7 @@ export function BudgetsList({ data }: { data: Budget[] }) {
         data={data}
         columns={columns}
         addLabel="إضافة بند ميزانية"
-        onAdd={() => setOpen(true)}
+        onAdd={can("approve_budget") ? () => setOpen(true) : undefined}
       />
       <FormDialog
         open={open}

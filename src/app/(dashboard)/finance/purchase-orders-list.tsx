@@ -4,6 +4,7 @@ import { DataTable, Column, StatusBadge } from "@/components/shared/data-table";
 import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface PurchaseOrder {
   id: string;
@@ -38,6 +39,7 @@ const formFields: FormField[] = [
 
 export function PurchaseOrdersList({ data }: { data: PurchaseOrder[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
@@ -45,7 +47,7 @@ export function PurchaseOrdersList({ data }: { data: PurchaseOrder[] }) {
         data={data}
         columns={columns}
         addLabel="أمر شراء جديد"
-        onAdd={() => setOpen(true)}
+        onAdd={can("add_purchase_order") ? () => setOpen(true) : undefined}
       />
       <FormDialog
         open={open}

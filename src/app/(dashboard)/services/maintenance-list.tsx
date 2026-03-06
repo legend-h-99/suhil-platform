@@ -5,6 +5,7 @@ import { FormDialog, FormField } from "@/components/shared/form-dialog";
 import { insertRow } from "@/lib/supabase/actions";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 
 interface MaintenanceRequest {
   id: string;
@@ -50,10 +51,11 @@ const formFields: FormField[] = [
 
 export function MaintenanceList({ data }: { data: MaintenanceRequest[] }) {
   const [open, setOpen] = useState(false);
+  const { can } = useRBAC();
 
   return (
     <>
-      <DataTable data={data} columns={columns} addLabel="طلب صيانة" onAdd={() => setOpen(true)} />
+      <DataTable data={data} columns={columns} addLabel="طلب صيانة" onAdd={can("manage_maintenance") ? () => setOpen(true) : undefined} />
       <FormDialog
         open={open}
         onOpenChange={setOpen}
