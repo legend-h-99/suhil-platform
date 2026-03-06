@@ -1,6 +1,7 @@
 "use client";
 
 import { useMockAuth } from "@/lib/mock/auth-context";
+import { useRBAC } from "@/lib/rbac/use-rbac";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -221,11 +222,16 @@ function TraineeStatusCard({ traineesByStatus, total }: { traineesByStatus: Reco
 }
 
 function QuickLinksGrid() {
+  const { canVisit } = useRBAC();
+  const filtered = quickLinks.filter((link) => canVisit(link.href));
+
+  if (filtered.length === 0) return null;
+
   return (
     <div>
       <h3 className="text-lg font-semibold mb-3">الوصول السريع</h3>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {quickLinks.map((link) => (
+        {filtered.map((link) => (
           <Link key={link.href} href={link.href}>
             <Card className="hover:bg-muted/50 transition-colors h-full">
               <CardContent className="flex items-center gap-4 pt-6">
