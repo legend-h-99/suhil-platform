@@ -11,16 +11,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bell, LogOut, Settings, User } from "lucide-react";
+import { Bell, Globe, LogOut, Settings, User } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface HeaderProps {
   userName?: string;
   userRole?: string;
 }
 
-export function Header({ userName = "مستخدم", userRole = "موظف" }: HeaderProps) {
+export function Header({ userName, userRole }: HeaderProps) {
   const router = useRouter();
   const supabase = createClient();
+  const { locale, t, toggleLocale } = useI18n();
+
+  const displayName = userName ?? (locale === "ar" ? "مستخدم" : "User");
+  const displayRole = userRole ?? (locale === "ar" ? "موظف" : "Staff");
 
   async function handleLogout() {
     await supabase.auth.signOut();
@@ -28,7 +33,7 @@ export function Header({ userName = "مستخدم", userRole = "موظف" }: Hea
     router.refresh();
   }
 
-  const initials = userName
+  const initials = displayName
     .split(" ")
     .map((n) => n[0])
     .join("")
@@ -38,11 +43,22 @@ export function Header({ userName = "مستخدم", userRole = "موظف" }: Hea
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6">
       <div className="flex items-center gap-2">
         <h1 className="text-lg font-semibold hidden md:block">
-          منصة الكلية التقنية
+          {t.appName}
         </h1>
       </div>
 
       <div className="flex items-center gap-2">
+        {/* Language Toggle */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={toggleLocale}
+          className="gap-1 text-xs"
+        >
+          <Globe className="h-4 w-4" />
+          {locale === "ar" ? "English" : "عربي"}
+        </Button>
+
         <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
           <span className="absolute -top-1 -left-1 h-4 w-4 rounded-full bg-destructive text-[10px] font-bold text-white flex items-center justify-center">
@@ -57,24 +73,24 @@ export function Header({ userName = "مستخدم", userRole = "موظف" }: Hea
                 <AvatarFallback className="text-xs">{initials}</AvatarFallback>
               </Avatar>
               <div className="hidden md:flex flex-col items-start text-sm">
-                <span className="font-medium">{userName}</span>
-                <span className="text-xs text-muted-foreground">{userRole}</span>
+                <span className="font-medium">{displayName}</span>
+                <span className="text-xs text-muted-foreground">{displayRole}</span>
               </div>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuItem>
               <User className="ml-2 h-4 w-4" />
-              الملف الشخصي
+              {locale === "ar" ? "الملف الشخصي" : "Profile"}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Settings className="ml-2 h-4 w-4" />
-              الإعدادات
+              {t.settings}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout} className="text-destructive">
               <LogOut className="ml-2 h-4 w-4" />
-              تسجيل الخروج
+              {t.logout}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

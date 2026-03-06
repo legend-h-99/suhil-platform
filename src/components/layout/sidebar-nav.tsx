@@ -16,71 +16,74 @@ import {
   Settings,
   Bot,
 } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 
 interface NavItem {
-  title: string;
+  titleKey: keyof Dictionary;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 interface NavGroup {
-  label: string;
+  labelKey: keyof Dictionary;
   items: NavItem[];
 }
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    label: "الرئيسية",
+    labelKey: "navMain",
     items: [
-      { title: "لوحة المعلومات", href: "/dashboard", icon: LayoutDashboard },
-      { title: "المهام والخطط", href: "/tasks", icon: CheckSquare },
+      { titleKey: "navDashboard", href: "/dashboard", icon: LayoutDashboard },
+      { titleKey: "navTasks", href: "/tasks", icon: CheckSquare },
     ],
   },
   {
-    label: "الحوكمة والإدارة",
+    labelKey: "navGovernance",
     items: [
-      { title: "الحوكمة والمجالس", href: "/governance", icon: Building2 },
+      { titleKey: "navGovernanceCouncils", href: "/governance", icon: Building2 },
     ],
   },
   {
-    label: "شؤون التدريب",
+    labelKey: "navTraining",
     items: [
-      { title: "شؤون المدربين", href: "/hr", icon: Users },
-      { title: "القبول والمتدربين", href: "/admissions", icon: GraduationCap },
-      { title: "التدريب التعاوني", href: "/coop-training", icon: Handshake },
+      { titleKey: "navHR", href: "/hr", icon: Users },
+      { titleKey: "navAdmissions", href: "/admissions", icon: GraduationCap },
+      { titleKey: "navCoopTraining", href: "/coop-training", icon: Handshake },
     ],
   },
   {
-    label: "الخدمات المساندة",
+    labelKey: "navSupport",
     items: [
-      { title: "الشؤون المالية", href: "/finance", icon: DollarSign },
-      { title: "الخدمات العامة", href: "/services", icon: Wrench },
+      { titleKey: "navFinance", href: "/finance", icon: DollarSign },
+      { titleKey: "navServices", href: "/services", icon: Wrench },
     ],
   },
   {
-    label: "الجودة والتقارير",
+    labelKey: "navQuality",
     items: [
-      { title: "الجودة والبحث", href: "/quality", icon: Shield },
+      { titleKey: "navQualityResearch", href: "/quality", icon: Shield },
     ],
   },
   {
-    label: "النظام",
+    labelKey: "navSystem",
     items: [
-      { title: "المساعد الذكي", href: "/chat", icon: Bot },
-      { title: "الإعدادات", href: "/settings", icon: Settings },
+      { titleKey: "navChat", href: "/chat", icon: Bot },
+      { titleKey: "navSettings", href: "/settings", icon: Settings },
     ],
   },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { t } = useI18n();
 
   return (
     <nav className="flex flex-col gap-1 py-2">
       {NAV_GROUPS.map((group) => (
-        <div key={group.label} className="px-3 py-2">
+        <div key={group.labelKey} className="px-3 py-2">
           <h4 className="mb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            {group.label}
+            {t[group.labelKey]}
           </h4>
           <div className="flex flex-col gap-0.5">
             {group.items.map((item) => {
@@ -97,7 +100,7 @@ export function SidebarNav() {
                   )}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
-                  <span>{item.title}</span>
+                  <span>{t[item.titleKey]}</span>
                 </Link>
               );
             })}
