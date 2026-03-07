@@ -4,13 +4,14 @@
  */
 
 // ─── Departments (أقسام تدريبية) ────────────────────────
+// trainers = count from MOCK_TRAINERS; trainees = sum of MOCK_SPECIALIZATIONS.enrolled per dept
 export const MOCK_DEPARTMENTS = [
-  { id: "dept-1", name_ar: "قسم تقنية الحاسب", name_en: "Computer Technology Dept.", head_ar: "م. خالد القحطاني", head_en: "Eng. Khalid Al-Qahtani", trainers: 11, trainees: 320, specializations: 3, status: "active" },
-  { id: "dept-2", name_ar: "قسم الشبكات وأمن المعلومات", name_en: "Networks & Cybersecurity Dept.", head_ar: "م. عبدالعزيز الشهري", head_en: "Eng. Abdulaziz Al-Shahri", trainers: 8, trainees: 225, specializations: 2, status: "active" },
-  { id: "dept-3", name_ar: "قسم العلوم الإدارية", name_en: "Administrative Sciences Dept.", head_ar: "أ. سلطان الغامدي", head_en: "Sultan Al-Ghamdi", trainers: 7, trainees: 280, specializations: 3, status: "active" },
-  { id: "dept-4", name_ar: "قسم التقنية الكهربائية", name_en: "Electrical Technology Dept.", head_ar: "م. فهد الحربي", head_en: "Eng. Fahd Al-Harbi", trainers: 6, trainees: 155, specializations: 2, status: "active" },
-  { id: "dept-5", name_ar: "قسم التقنية الميكانيكية", name_en: "Mechanical Technology Dept.", head_ar: "م. ناصر العتيبي", head_en: "Eng. Nasser Al-Otaibi", trainers: 6, trainees: 140, specializations: 2, status: "active" },
-  { id: "dept-6", name_ar: "قسم العلوم الأساسية", name_en: "Basic Sciences Dept.", head_ar: "د. أحمد المنصور", head_en: "Dr. Ahmed Al-Mansour", trainers: 10, trainees: 0, specializations: 0, status: "active" },
+  { id: "dept-1", name_ar: "قسم تقنية الحاسب", name_en: "Computer Technology Dept.", head_ar: "م. خالد القحطاني", head_en: "Eng. Khalid Al-Qahtani", trainers: 13, trainees: 193, specializations: 4, status: "active" },
+  { id: "dept-2", name_ar: "قسم الشبكات وأمن المعلومات", name_en: "Networks & Cybersecurity Dept.", head_ar: "م. عبدالعزيز الشهري", head_en: "Eng. Abdulaziz Al-Shahri", trainers: 10, trainees: 127, specializations: 3, status: "active" },
+  { id: "dept-3", name_ar: "قسم العلوم الإدارية", name_en: "Administrative Sciences Dept.", head_ar: "أ. سلطان الغامدي", head_en: "Sultan Al-Ghamdi", trainers: 11, trainees: 160, specializations: 4, status: "active" },
+  { id: "dept-4", name_ar: "قسم التقنية الكهربائية", name_en: "Electrical Technology Dept.", head_ar: "م. فهد الحربي", head_en: "Eng. Fahd Al-Harbi", trainers: 5, trainees: 66, specializations: 2, status: "active" },
+  { id: "dept-5", name_ar: "قسم التقنية الميكانيكية", name_en: "Mechanical Technology Dept.", head_ar: "م. ناصر العتيبي", head_en: "Eng. Nasser Al-Otaibi", trainers: 4, trainees: 52, specializations: 2, status: "active" },
+  { id: "dept-6", name_ar: "قسم العلوم الأساسية", name_en: "Basic Sciences Dept.", head_ar: "د. أحمد المنصور", head_en: "Dr. Ahmed Al-Mansour", trainers: 7, trainees: 0, specializations: 0, status: "active" },
 ];
 
 // ─── Specializations (تخصصات) ───────────────────────────
@@ -27,6 +28,10 @@ export const MOCK_SPECIALIZATIONS = [
   { id: "sp-10", code: "ELC-EC", name_ar: "الإلكترونيات", name_en: "Electronics", dept_id: "dept-4", dept_ar: "قسم التقنية الكهربائية", capacity: 35, enrolled: 28, levels: 5, diploma: "دبلوم", status: "active" },
   { id: "sp-11", code: "MEC-AC", name_ar: "التبريد والتكييف", name_en: "HVAC", dept_id: "dept-5", dept_ar: "قسم التقنية الميكانيكية", capacity: 35, enrolled: 30, levels: 4, diploma: "دبلوم", status: "active" },
   { id: "sp-12", code: "MEC-WD", name_ar: "اللحام والتشكيل", name_en: "Welding & Fabrication", dept_id: "dept-5", dept_ar: "قسم التقنية الميكانيكية", capacity: 30, enrolled: 22, levels: 4, diploma: "دبلوم", status: "active" },
+  // ─── New TVTC Specializations (from curriculum PDFs) ───
+  { id: "sp-13", code: "NET-CN", name_ar: "تقنية شبكات الحاسب", name_en: "Computer Networks Technology", dept_id: "dept-2", dept_ar: "قسم الشبكات وأمن المعلومات", capacity: 50, enrolled: 45, levels: 5, diploma: "دبلوم", status: "active" },
+  { id: "sp-14", code: "IT-PW", name_ar: "تقنية البرمجة وتطوير الويب", name_en: "Programming & Web Development", dept_id: "dept-1", dept_ar: "قسم تقنية الحاسب", capacity: 50, enrolled: 48, levels: 5, diploma: "دبلوم", status: "active" },
+  { id: "sp-15", code: "ADM-OI", name_ar: "التطبيقات المكتبية وصيانة الحاسب (ذوي الإعاقة السمعية)", name_en: "Office Apps & PC Maintenance (Hearing Impaired)", dept_id: "dept-3", dept_ar: "قسم العلوم الإدارية", capacity: 30, enrolled: 25, levels: 5, diploma: "دبلوم", status: "active" },
 ];
 
 // ─── Trainers/Instructors (مدربين) ──────────────────────
@@ -73,6 +78,24 @@ export const MOCK_TRAINERS = [
   { id: "tr-33", name_ar: "أ. خالد الرحيلي", name_en: "Khalid Al-Ruhaili", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "اللغة الإنجليزية", qualification: "ماجستير", courses: 7, rating: 4.3, status: "active" },
   { id: "tr-34", name_ar: "أ. منيرة الدوسري", name_en: "Muneera Al-Dosari", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الرياضيات", qualification: "ماجستير", courses: 5, rating: 4.4, status: "active" },
   { id: "tr-35", name_ar: "أ. ريم السبيعي", name_en: "Reem Al-Subai'i", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الأساسية", specialization_ar: "الفيزياء", qualification: "بكالوريوس", courses: 4, rating: 3.8, status: "active" },
+  // ─── INET trainers (تقنية شبكات الحاسب) ─────────────────
+  { id: "tr-36", name_ar: "م. تركي الحارثي", name_en: "Eng. Turki Al-Harthi", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "تقنية شبكات الحاسب", qualification: "ماجستير", courses: 5, rating: 4.7, status: "active" },
+  { id: "tr-37", name_ar: "م. سلطان العمري", name_en: "Eng. Sultan Al-Amri", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "تقنية شبكات الحاسب", qualification: "بكالوريوس", courses: 4, rating: 4.3, status: "active" },
+  { id: "tr-38", name_ar: "م. نايف الجهني", name_en: "Eng. Naif Al-Juhani", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "تقنية شبكات الحاسب", qualification: "ماجستير", courses: 3, rating: 4.5, status: "active" },
+  { id: "tr-39", name_ar: "م. عبدالرحمن الثبيتي", name_en: "Eng. Abdulrahman Al-Thubaiti", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "تقنية شبكات الحاسب", qualification: "دكتوراه", courses: 4, rating: 4.8, status: "active" },
+  { id: "tr-40", name_ar: "م. مشعل الرويلي", name_en: "Eng. Mishal Al-Ruwaili", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "الشبكات وأمن المعلومات", specialization_ar: "تقنية شبكات الحاسب", qualification: "بكالوريوس", courses: 3, rating: 4.1, status: "active" },
+  // ─── IPRG trainers (تقنية البرمجة وتطوير الويب) ─────────
+  { id: "tr-41", name_ar: "م. عبدالمجيد الشلهوب", name_en: "Eng. Abdulmajeed Al-Shalhub", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تقنية البرمجة وتطوير الويب", qualification: "ماجستير", courses: 5, rating: 4.6, status: "active" },
+  { id: "tr-42", name_ar: "م. بدر الصقر", name_en: "Eng. Badr Al-Saqr", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تقنية البرمجة وتطوير الويب", qualification: "بكالوريوس", courses: 4, rating: 4.4, status: "active" },
+  { id: "tr-43", name_ar: "م. أنس القرشي", name_en: "Eng. Anas Al-Qurashi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تقنية البرمجة وتطوير الويب", qualification: "ماجستير", courses: 3, rating: 4.2, status: "active" },
+  { id: "tr-44", name_ar: "م. إبراهيم المزيني", name_en: "Eng. Ibrahim Al-Muzaini", rank_ar: "مدرب أول", rank_en: "Senior Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تقنية البرمجة وتطوير الويب", qualification: "دكتوراه", courses: 4, rating: 4.9, status: "active" },
+  { id: "tr-45", name_ar: "م. هاني العنزي", name_en: "Eng. Hani Al-Anazi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "تقنية الحاسب", specialization_ar: "تقنية البرمجة وتطوير الويب", qualification: "بكالوريوس", courses: 3, rating: 4.0, status: "active" },
+  // ─── NAMD trainers (التطبيقات المكتبية - ذوي الإعاقة) ───
+  { id: "tr-46", name_ar: "أ. فاطمة الزهراني", name_en: "Fatimah Al-Zahrani", rank_ar: "مدربة أولى", rank_en: "Senior Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", qualification: "ماجستير", courses: 4, rating: 4.7, status: "active" },
+  { id: "tr-47", name_ar: "أ. مها الخثلان", name_en: "Maha Al-Khathlan", rank_ar: "مدربة", rank_en: "Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", qualification: "بكالوريوس", courses: 3, rating: 4.3, status: "active" },
+  { id: "tr-48", name_ar: "م. صالح البقمي", name_en: "Eng. Saleh Al-Buqami", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", qualification: "بكالوريوس", courses: 4, rating: 4.1, status: "active" },
+  { id: "tr-49", name_ar: "أ. لمياء الشمري", name_en: "Lamia Al-Shamri", rank_ar: "مدربة أولى", rank_en: "Senior Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", qualification: "ماجستير", courses: 3, rating: 4.5, status: "active" },
+  { id: "tr-50", name_ar: "م. عمار الفيفي", name_en: "Eng. Ammar Al-Faifi", rank_ar: "مدرب", rank_en: "Trainer", dept_ar: "العلوم الإدارية", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", qualification: "بكالوريوس", courses: 3, rating: 3.9, status: "active" },
 ];
 
 // ─── KPI Snapshots ──────────────────────────────────────
@@ -80,7 +103,7 @@ export const MOCK_KPIS = [
   { kpi_key: "active_tasks", value: 47, label_ar: "المهام النشطة", label_en: "Active Tasks", metadata: { icon: "CheckSquare", color: "blue", trend: "up", change: 12 } },
   { kpi_key: "pending_approvals", value: 13, label_ar: "طلبات الاعتماد", label_en: "Pending Approvals", metadata: { icon: "Clock", color: "orange", trend: "down", change: -3 } },
   { kpi_key: "operational_plans", value: 8, label_ar: "الخطط التشغيلية", label_en: "Operational Plans", metadata: { icon: "FileText", color: "green", trend: "flat", change: 0 } },
-  { kpi_key: "total_trainees", value: 1890, label_ar: "المتدربون", label_en: "Trainees", metadata: { icon: "Users", color: "purple", trend: "up", change: 8 } },
+  { kpi_key: "total_trainees", value: 598, label_ar: "المتدربون", label_en: "Trainees", metadata: { icon: "Users", color: "purple", trend: "up", change: 8 } },
   { kpi_key: "budget_utilization", value: 67, label_ar: "نسبة صرف الميزانية", label_en: "Budget Utilization", metadata: { icon: "DollarSign", color: "emerald", unit: "%", trend: "up", change: 5 } },
   { kpi_key: "quality_score", value: 89, label_ar: "مؤشر الجودة", label_en: "Quality Score", metadata: { icon: "Shield", color: "indigo", unit: "%", trend: "up", change: 3 } },
 ];
@@ -288,6 +311,84 @@ export const MOCK_TRAINEES = [
   { id: "t-98", name_ar: "أحمد الزهراني", name_en: "Ahmed Al-Zahrani", program_ar: "المحاسبة", program_en: "Accounting", level: 4, gpa: 3.95, status_ar: "منتظم", status_en: "Active" },
   { id: "t-99", name_ar: "خليل الدوسري", name_en: "Khalil Al-Dosari", program_ar: "القوى الكهربائية", program_en: "Electrical Power", level: 3, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
   { id: "t-100", name_ar: "نواف الشهري", name_en: "Nawaf Al-Shahri", program_ar: "التبريد والتكييف", program_en: "HVAC", level: 4, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
+  // ─── INET trainees (تقنية شبكات الحاسب) ── t-101 to t-125
+  { id: "t-101", name_ar: "رائد الشهراني", name_en: "Raed Al-Shahrani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 1, gpa: 3.75, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-102", name_ar: "وائل الزبيدي", name_en: "Wael Al-Zubaidi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 1, gpa: 3.20, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-103", name_ar: "أيمن القحطاني", name_en: "Ayman Al-Qahtani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 1, gpa: 4.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-104", name_ar: "حسام الغامدي", name_en: "Hussam Al-Ghamdi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 1, gpa: 2.55, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-105", name_ar: "فارس الحربي", name_en: "Fares Al-Harbi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 1, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-106", name_ar: "معاذ العمري", name_en: "Muath Al-Amri", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 2, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-107", name_ar: "ثامر البلوي", name_en: "Thamer Al-Balawi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 2, gpa: 4.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-108", name_ar: "أكرم الرشيدي", name_en: "Akram Al-Rashidi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 2, gpa: 3.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-109", name_ar: "نادر الدوسري", name_en: "Nader Al-Dosari", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 2, gpa: 2.80, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-110", name_ar: "طلال المطيري", name_en: "Talal Al-Mutairi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 2, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-111", name_ar: "عادل الزهراني", name_en: "Adel Al-Zahrani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 3, gpa: 4.40, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-112", name_ar: "كمال السعدي", name_en: "Kamal Al-Saadi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 3, gpa: 3.65, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-113", name_ar: "هشام الحازمي", name_en: "Hisham Al-Hazmi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 3, gpa: 3.90, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-114", name_ar: "زكريا العنزي", name_en: "Zakariya Al-Anazi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 3, gpa: 2.40, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-115", name_ar: "ماجد القرني", name_en: "Majed Al-Qarni", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 3, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-116", name_ar: "عمار الشريف", name_en: "Ammar Al-Sharif", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 4, gpa: 4.60, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-117", name_ar: "أنور المحمدي", name_en: "Anwar Al-Mohammadi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 4, gpa: 3.85, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-118", name_ar: "هيثم العتيبي", name_en: "Haitham Al-Otaibi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 4, gpa: 4.15, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-119", name_ar: "رامي السلمي", name_en: "Rami Al-Sulami", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 4, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-120", name_ar: "جمال الشمراني", name_en: "Jamal Al-Shamrani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 4, gpa: 2.90, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-121", name_ar: "إلياس الحربي", name_en: "Elias Al-Harbi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 5, gpa: 4.70, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-122", name_ar: "عصام البلوي", name_en: "Essam Al-Balawi", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 5, gpa: 4.30, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-123", name_ar: "ضياء القحطاني", name_en: "Dhia Al-Qahtani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 5, gpa: 3.95, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-124", name_ar: "شريف الدوسري", name_en: "Shareef Al-Dosari", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 5, gpa: 4.50, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-125", name_ar: "سامر الجهني", name_en: "Samer Al-Juhani", program_ar: "تقنية شبكات الحاسب", program_en: "Computer Networks", level: 5, gpa: 3.70, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  // ─── IPRG trainees (تقنية البرمجة وتطوير الويب) ── t-126 to t-150
+  { id: "t-126", name_ar: "عبدالله الشيخ", name_en: "Abdullah Al-Sheikh", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 1, gpa: 4.20, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-127", name_ar: "صهيب العتيبي", name_en: "Suhaib Al-Otaibi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 1, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-128", name_ar: "آدم المالكي", name_en: "Adam Al-Malki", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 1, gpa: 3.85, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-129", name_ar: "نايل الحربي", name_en: "Nail Al-Harbi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 1, gpa: 2.60, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-130", name_ar: "حمزة الثبيتي", name_en: "Hamza Al-Thubaiti", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 1, gpa: 3.30, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-131", name_ar: "كريم الرشيدي", name_en: "Kareem Al-Rashidi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 2, gpa: 4.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-132", name_ar: "أسامة الغامدي", name_en: "Osama Al-Ghamdi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 2, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-133", name_ar: "وسام الشهري", name_en: "Wesam Al-Shahri", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 2, gpa: 3.15, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-134", name_ar: "أشرف المطيري", name_en: "Ashraf Al-Mutairi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 2, gpa: 2.75, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-135", name_ar: "مؤيد الزهراني", name_en: "Muayed Al-Zahrani", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 2, gpa: 3.95, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-136", name_ar: "غسان القرشي", name_en: "Ghassan Al-Qurashi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 3, gpa: 4.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-137", name_ar: "لؤي العمري", name_en: "Louay Al-Amri", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 3, gpa: 3.40, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-138", name_ar: "ضاري الدوسري", name_en: "Dhari Al-Dosari", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 3, gpa: 4.00, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-139", name_ar: "نوح السبيعي", name_en: "Nooh Al-Subai'i", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 3, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-140", name_ar: "إياد الخثعمي", name_en: "Eyad Al-Khathami", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 3, gpa: 2.50, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-141", name_ar: "سالم الحارثي", name_en: "Salem Al-Harthi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 4, gpa: 4.65, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-142", name_ar: "يونس الشهراني", name_en: "Younes Al-Shahrani", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 4, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-143", name_ar: "عبدالعزيز البقمي", name_en: "Abdulaziz Al-Bugami", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 4, gpa: 4.20, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-144", name_ar: "عمرو السلمي", name_en: "Amr Al-Sulami", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 4, gpa: 3.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-145", name_ar: "خليل الجهني", name_en: "Khalil Al-Juhani", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 4, gpa: 3.55, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-146", name_ar: "بلال العنزي", name_en: "Bilal Al-Anazi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 5, gpa: 4.75, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-147", name_ar: "حازم المحمدي", name_en: "Hazem Al-Mohammadi", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 5, gpa: 4.35, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-148", name_ar: "عدي الرويلي", name_en: "Oday Al-Ruwaili", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 5, gpa: 4.00, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-149", name_ar: "معتصم القرني", name_en: "Mutasem Al-Qarni", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 5, gpa: 4.50, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-150", name_ar: "يحيى الشمراني", name_en: "Yahya Al-Shamrani", program_ar: "تقنية البرمجة وتطوير الويب", program_en: "Programming & Web Dev", level: 5, gpa: 3.85, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  // ─── NAMD trainees (التطبيقات المكتبية - ذوي الإعاقة السمعية) ── t-151 to t-175
+  { id: "t-151", name_ar: "حمد الفيفي", name_en: "Hamad Al-Faifi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 1, gpa: 3.40, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-152", name_ar: "مشاري الشلهوب", name_en: "Mishari Al-Shalhub", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 1, gpa: 3.00, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-153", name_ar: "تميم البلوي", name_en: "Tameem Al-Balawi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 1, gpa: 3.70, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-154", name_ar: "واصل الخثلان", name_en: "Wasel Al-Khathlan", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 1, gpa: 2.30, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-155", name_ar: "فراس المزيني", name_en: "Firas Al-Muzaini", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 1, gpa: 3.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-156", name_ar: "حبيب الرحيلي", name_en: "Habeeb Al-Ruhaili", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 2, gpa: 3.60, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-157", name_ar: "داود الحازمي", name_en: "Dawood Al-Hazmi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 2, gpa: 4.10, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-158", name_ar: "أنس الشريف", name_en: "Anas Al-Sharif", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 2, gpa: 2.85, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-159", name_ar: "رائف الدهام", name_en: "Raef Al-Dahham", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 2, gpa: 3.15, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-160", name_ar: "صقر العمري", name_en: "Saqr Al-Amri", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 2, gpa: 3.80, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-161", name_ar: "جاسم القحطاني", name_en: "Jasem Al-Qahtani", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 3, gpa: 4.25, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-162", name_ar: "نبراس الغامدي", name_en: "Nibras Al-Ghamdi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 3, gpa: 3.45, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-163", name_ar: "مصعب الشهري", name_en: "Musab Al-Shahri", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 3, gpa: 3.90, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-164", name_ar: "هاشم المطيري", name_en: "Hashim Al-Mutairi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 3, gpa: 2.65, status_ar: "إنذار أكاديمي", status_en: "Academic Warning" },
+  { id: "t-165", name_ar: "نزار الدوسري", name_en: "Nizar Al-Dosari", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 3, gpa: 3.35, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-166", name_ar: "أمين الزهراني", name_en: "Ameen Al-Zahrani", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 4, gpa: 4.40, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-167", name_ar: "وقاص الحربي", name_en: "Waqqas Al-Harbi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 4, gpa: 3.75, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-168", name_ar: "سهيل العتيبي", name_en: "Suhail Al-Otaibi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 4, gpa: 4.05, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-169", name_ar: "عارف الرشيدي", name_en: "Aref Al-Rashidi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 4, gpa: 3.50, status_ar: "منتظم", status_en: "Active" },
+  { id: "t-170", name_ar: "مجدي السلمي", name_en: "Majdi Al-Sulami", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 4, gpa: 2.95, status_ar: "مؤجل", status_en: "Deferred" },
+  { id: "t-171", name_ar: "رشاد الجهني", name_en: "Rashad Al-Juhani", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 5, gpa: 4.55, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-172", name_ar: "نواف العنزي", name_en: "Nawaf Al-Anazi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 5, gpa: 4.15, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-173", name_ar: "عبدالملك القرني", name_en: "Abdulmalek Al-Qarni", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 5, gpa: 3.80, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-174", name_ar: "سلمان الشمراني", name_en: "Salman Al-Shamrani", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 5, gpa: 4.30, status_ar: "متدرب تعاوني", status_en: "Coop" },
+  { id: "t-175", name_ar: "محسن المحمدي", name_en: "Mohsen Al-Mohammadi", program_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", program_en: "Office Apps (HI)", level: 5, gpa: 3.65, status_ar: "متدرب تعاوني", status_en: "Coop" },
 ];
 
 // ─── Finance ────────────────────────────────────────────
@@ -432,6 +533,33 @@ export const MOCK_TRAINING_SECTIONS = [
   { id: "sec-24", section_code: "AC-3-B", course_ar: "أنظمة التبريد", course_en: "Refrigeration Systems", trainer_ar: "م. ناصر العتيبي", trainer_id: "tr-9", specialization_ar: "التبريد والتكييف", level: 3, day_ar: "الأحد", time_start: "12:00", time_end: "13:40", room: "WORK-1", capacity: 20, enrolled: 18, semester: "1447-2" },
   // اللحام والتشكيل
   { id: "sec-25", section_code: "WD-3-A", course_ar: "اللحام بالقوس الكهربائي", course_en: "Arc Welding", trainer_ar: "م. بندر القرني", trainer_id: "tr-14", specialization_ar: "اللحام والتشكيل", level: 3, day_ar: "الثلاثاء", time_start: "12:00", time_end: "13:40", room: "WORK-2", capacity: 15, enrolled: 12, semester: "1447-2" },
+  // ─── تقنية شبكات الحاسب (INET) ───
+  { id: "sec-26", section_code: "CN-1-A", course_ar: "مبادئ شبكات الحاسب", course_en: "Network Fundamentals", trainer_ar: "م. تركي الحارثي", trainer_id: "tr-36", specialization_ar: "تقنية شبكات الحاسب", level: 1, day_ar: "الأحد", time_start: "08:00", time_end: "09:40", room: "LAB-4", capacity: 25, enrolled: 24, semester: "1447-2" },
+  { id: "sec-27", section_code: "CN-1-B", course_ar: "تجميع الحاسب وتشغيله", course_en: "Computer Assembly and Operating", trainer_ar: "م. سلطان العمري", trainer_id: "tr-37", specialization_ar: "تقنية شبكات الحاسب", level: 1, day_ar: "الاثنين", time_start: "08:00", time_end: "09:40", room: "WORK-1", capacity: 20, enrolled: 20, semester: "1447-2" },
+  { id: "sec-28", section_code: "CN-2-A", course_ar: "التوجيه والتحويل (1)", course_en: "Routing and Switching-1", trainer_ar: "م. نايف الجهني", trainer_id: "tr-38", specialization_ar: "تقنية شبكات الحاسب", level: 2, day_ar: "الثلاثاء", time_start: "10:00", time_end: "11:40", room: "LAB-4", capacity: 25, enrolled: 22, semester: "1447-2" },
+  { id: "sec-29", section_code: "CN-2-B", course_ar: "نظم التشغيل (1)", course_en: "Operating System-1", trainer_ar: "م. تركي الحارثي", trainer_id: "tr-36", specialization_ar: "تقنية شبكات الحاسب", level: 2, day_ar: "الأربعاء", time_start: "08:00", time_end: "09:40", room: "LAB-4", capacity: 25, enrolled: 23, semester: "1447-2" },
+  { id: "sec-30", section_code: "CN-3-A", course_ar: "مقدمة في أمن الشبكات", course_en: "Introduction to Network Security", trainer_ar: "م. عبدالرحمن الثبيتي", trainer_id: "tr-39", specialization_ar: "تقنية شبكات الحاسب", level: 3, day_ar: "الأحد", time_start: "10:00", time_end: "11:40", room: "LAB-4", capacity: 25, enrolled: 21, semester: "1447-2" },
+  { id: "sec-31", section_code: "CN-3-B", course_ar: "التوجيه والتحويل (2)", course_en: "Routing and Switching-2", trainer_ar: "م. نايف الجهني", trainer_id: "tr-38", specialization_ar: "تقنية شبكات الحاسب", level: 3, day_ar: "الاثنين", time_start: "10:00", time_end: "11:40", room: "LAB-4", capacity: 25, enrolled: 20, semester: "1447-2" },
+  { id: "sec-32", section_code: "CN-4-A", course_ar: "أمن الشبكات المتقدم", course_en: "Advance Network Security", trainer_ar: "م. عبدالرحمن الثبيتي", trainer_id: "tr-39", specialization_ar: "تقنية شبكات الحاسب", level: 4, day_ar: "الثلاثاء", time_start: "08:00", time_end: "09:40", room: "LAB-4", capacity: 25, enrolled: 19, semester: "1447-2" },
+  { id: "sec-33", section_code: "CN-4-B", course_ar: "ربط الشبكات", course_en: "Connecting Networks", trainer_ar: "م. مشعل الرويلي", trainer_id: "tr-40", specialization_ar: "تقنية شبكات الحاسب", level: 4, day_ar: "الخميس", time_start: "08:00", time_end: "09:40", room: "LAB-4", capacity: 25, enrolled: 18, semester: "1447-2" },
+  // ─── تقنية البرمجة وتطوير الويب (IPRG) ───
+  { id: "sec-34", section_code: "PW-1-A", course_ar: "الخوارزميات والمنطق", course_en: "Logic and Algorithms", trainer_ar: "م. عبدالمجيد الشلهوب", trainer_id: "tr-41", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 1, day_ar: "الأحد", time_start: "12:00", time_end: "13:40", room: "LAB-5", capacity: 25, enrolled: 25, semester: "1447-2" },
+  { id: "sec-35", section_code: "PW-2-A", course_ar: "أساسيات برمجة الحاسب", course_en: "Programming Fundamentals", trainer_ar: "م. بدر الصقر", trainer_id: "tr-42", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 2, day_ar: "الاثنين", time_start: "12:00", time_end: "13:40", room: "LAB-5", capacity: 25, enrolled: 24, semester: "1447-2" },
+  { id: "sec-36", section_code: "PW-2-B", course_ar: "مبادئ برمجة صفحات الانترنت", course_en: "Web Programming Fundamentals", trainer_ar: "م. أنس القرشي", trainer_id: "tr-43", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 2, day_ar: "الثلاثاء", time_start: "12:00", time_end: "13:40", room: "LAB-5", capacity: 25, enrolled: 23, semester: "1447-2" },
+  { id: "sec-37", section_code: "PW-3-A", course_ar: "برمجة الانترنت", course_en: "Web Programming", trainer_ar: "م. أنس القرشي", trainer_id: "tr-43", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 3, day_ar: "الأربعاء", time_start: "08:00", time_end: "09:40", room: "LAB-5", capacity: 25, enrolled: 22, semester: "1447-2" },
+  { id: "sec-38", section_code: "PW-3-B", course_ar: "برمجة قواعد البيانات", course_en: "Database Programming", trainer_ar: "م. إبراهيم المزيني", trainer_id: "tr-44", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 3, day_ar: "الخميس", time_start: "08:00", time_end: "09:40", room: "LAB-5", capacity: 25, enrolled: 21, semester: "1447-2" },
+  { id: "sec-39", section_code: "PW-3-C", course_ar: "هندسة البرمجيات", course_en: "Software Engineering", trainer_ar: "م. عبدالمجيد الشلهوب", trainer_id: "tr-41", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 3, day_ar: "الأحد", time_start: "10:00", time_end: "11:40", room: "LAB-5", capacity: 25, enrolled: 20, semester: "1447-2" },
+  { id: "sec-40", section_code: "PW-4-A", course_ar: "تقنيات الانترنت المتقدمة", course_en: "Advanced Internet Technologies", trainer_ar: "م. هاني العنزي", trainer_id: "tr-45", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 4, day_ar: "الاثنين", time_start: "10:00", time_end: "11:40", room: "LAB-5", capacity: 25, enrolled: 19, semester: "1447-2" },
+  { id: "sec-41", section_code: "PW-4-B", course_ar: "برمجة الأجهزة الذكية", course_en: "Smart Devices Programming", trainer_ar: "م. إبراهيم المزيني", trainer_id: "tr-44", specialization_ar: "تقنية البرمجة وتطوير الويب", level: 4, day_ar: "الثلاثاء", time_start: "10:00", time_end: "11:40", room: "LAB-5", capacity: 25, enrolled: 18, semester: "1447-2" },
+  // ─── التطبيقات المكتبية وصيانة الحاسب - ذوي الإعاقة السمعية (NAMD) ───
+  { id: "sec-42", section_code: "OI-1-A", course_ar: "لوحة مفاتيح عربي", course_en: "Keyboard - Arabic", trainer_ar: "أ. فاطمة الزهراني", trainer_id: "tr-46", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 1, day_ar: "الأحد", time_start: "08:00", time_end: "09:40", room: "LAB-6", capacity: 20, enrolled: 18, semester: "1447-2" },
+  { id: "sec-43", section_code: "OI-1-B", course_ar: "نظام تشغيل الحاسب", course_en: "Computer Operating System", trainer_ar: "أ. مها الخثلان", trainer_id: "tr-47", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 1, day_ar: "الاثنين", time_start: "08:00", time_end: "09:40", room: "LAB-6", capacity: 20, enrolled: 17, semester: "1447-2" },
+  { id: "sec-44", section_code: "OI-2-A", course_ar: "بنية الحاسب", course_en: "Computer Assembly", trainer_ar: "م. صالح البقمي", trainer_id: "tr-48", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 2, day_ar: "الثلاثاء", time_start: "08:00", time_end: "09:40", room: "WORK-1", capacity: 15, enrolled: 14, semester: "1447-2" },
+  { id: "sec-45", section_code: "OI-2-B", course_ar: "معالجة نصوص (1)", course_en: "Word Processing-1", trainer_ar: "أ. فاطمة الزهراني", trainer_id: "tr-46", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 2, day_ar: "الأربعاء", time_start: "08:00", time_end: "09:40", room: "LAB-6", capacity: 20, enrolled: 15, semester: "1447-2" },
+  { id: "sec-46", section_code: "OI-3-A", course_ar: "صيانة الحاسب", course_en: "Computer Maintenance", trainer_ar: "م. صالح البقمي", trainer_id: "tr-48", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 3, day_ar: "الأحد", time_start: "10:00", time_end: "11:40", room: "WORK-1", capacity: 15, enrolled: 13, semester: "1447-2" },
+  { id: "sec-47", section_code: "OI-3-B", course_ar: "تصميم العروض التقديمية", course_en: "Design Using PowerPoint", trainer_ar: "أ. لمياء الشمري", trainer_id: "tr-49", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 3, day_ar: "الاثنين", time_start: "10:00", time_end: "11:40", room: "LAB-6", capacity: 20, enrolled: 12, semester: "1447-2" },
+  { id: "sec-48", section_code: "OI-4-A", course_ar: "الجداول الإلكترونية", course_en: "Spread Sheets", trainer_ar: "أ. لمياء الشمري", trainer_id: "tr-49", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 4, day_ar: "الثلاثاء", time_start: "10:00", time_end: "11:40", room: "LAB-6", capacity: 20, enrolled: 11, semester: "1447-2" },
+  { id: "sec-49", section_code: "OI-4-B", course_ar: "تطبيقات الحوسبة السحابية", course_en: "Cloud Computing Applications", trainer_ar: "م. عمار الفيفي", trainer_id: "tr-50", specialization_ar: "التطبيقات المكتبية (ذوي الإعاقة السمعية)", level: 4, day_ar: "الأربعاء", time_start: "10:00", time_end: "11:40", room: "LAB-6", capacity: 20, enrolled: 10, semester: "1447-2" },
 ];
 
 // ─── Weekly Attendance Summary (ملخص الحضور الأسبوعي) ───
@@ -512,9 +640,9 @@ export const MOCK_INSTITUTION = {
   accreditation_status_ar: "معتمد مؤسسياً",
   accreditation_status_en: "Institutionally Accredited",
   departments_count: 6,
-  specializations_count: 12,
-  total_trainers: 35,
-  total_trainees: 1890,
+  specializations_count: 15,
+  total_trainers: 50,
+  total_trainees: 598, // sum of MOCK_DEPARTMENTS.trainees
 };
 
 // ─── Recent Activity ────────────────────────────────────

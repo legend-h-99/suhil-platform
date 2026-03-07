@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
+import { TruncatedTick } from "@/components/shared/truncated-tick";
 
 interface QualityKPIs {
   overall_quality_score: number;
@@ -28,36 +29,6 @@ interface StandardData {
   name_ar: string;
   score: number;
   status_ar: string;
-}
-
-/* ── Custom Y-axis tick: truncate long Arabic names ──────── */
-const MAX_LABEL_CHARS = 16;
-
-function TruncatedTick({
-  x,
-  y,
-  payload,
-}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
-any) {
-  const fullName: string = payload?.value ?? "";
-  const display =
-    fullName.length > MAX_LABEL_CHARS
-      ? fullName.slice(0, MAX_LABEL_CHARS) + "…"
-      : fullName;
-
-  return (
-    <text
-      x={x}
-      y={y}
-      dy={4}
-      textAnchor="end"
-      fill="#555"
-      fontSize={11}
-      fontWeight={400}
-    >
-      {display}
-    </text>
-  );
 }
 
 export function QualityOverview({
@@ -124,11 +95,11 @@ export function QualityOverview({
               />
               <Tooltip
                 contentStyle={{ direction: "rtl", textAlign: "right" }}
-                formatter={(value: number, _name: string, props: any) => [
-                  `${value}% — ${props.payload.status}`,
-                  props.payload.name,
+                formatter={(value, _name, props: any) => [
+                  `${value ?? 0}% — ${props?.payload?.status ?? ''}`,
+                  props?.payload?.name ?? '',
                 ]}
-                labelFormatter={(label: string) => label}
+                labelFormatter={(label) => String(label)}
               />
               <Bar dataKey="score" barSize={24} radius={[0, 4, 4, 0]}>
                 {chartData.map((entry, index) => (

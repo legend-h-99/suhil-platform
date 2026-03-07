@@ -3,6 +3,7 @@ import { Cairo } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
+import { DirectionProvider } from "@/components/ui/direction";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -22,8 +23,10 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="font-cairo antialiased">
-        <Providers>{children}</Providers>
-        <Toaster position="top-center" dir="rtl" />
+        <DirectionProvider dir="rtl">
+          <Providers>{children}</Providers>
+          <Toaster position="top-center" dir="rtl" />
+        </DirectionProvider>
       </body>
     </html>
   );

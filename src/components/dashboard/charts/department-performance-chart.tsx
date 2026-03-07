@@ -10,41 +10,12 @@ import {
   LabelList,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { TruncatedTick } from "@/components/shared/truncated-tick";
 
 interface DepartmentPerformanceData {
   name: string;
   trainees: number;
   avgGpa: number;
-}
-
-/* ── Custom Y-axis tick: truncate long Arabic names ──────── */
-const MAX_LABEL_CHARS = 16;
-
-function TruncatedTick({
-  x,
-  y,
-  payload,
-}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
-any) {
-  const fullName: string = payload?.value ?? "";
-  const display =
-    fullName.length > MAX_LABEL_CHARS
-      ? fullName.slice(0, MAX_LABEL_CHARS) + "…"
-      : fullName;
-
-  return (
-    <text
-      x={x}
-      y={y}
-      dy={4}
-      textAnchor="end"
-      fill="#555"
-      fontSize={11}
-      fontWeight={400}
-    >
-      {display}
-    </text>
-  );
 }
 
 export default function DepartmentPerformanceChart({
@@ -73,8 +44,8 @@ export default function DepartmentPerformanceChart({
             />
             <Tooltip
               contentStyle={{ direction: "rtl", textAlign: "right" }}
-              formatter={(value: number) => [`${value} متدرب`, "عدد المتدربين"]}
-              labelFormatter={(label: string) => label}
+              formatter={(value: number | undefined) => [`${value ?? 0} متدرب`, "عدد المتدربين"]}
+              labelFormatter={(label) => String(label)}
             />
             <Bar
               dataKey="trainees"

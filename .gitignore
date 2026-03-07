@@ -40,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firebase
+firebase-debug.log
+
+# claude code
+.claude/
+
+# curriculum source data (extracted from PDFs, not needed at runtime)
+docs/curriculum-data/
